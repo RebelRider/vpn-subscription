@@ -15,7 +15,7 @@
       "attempted_address_count": 1,
       "endpoint_attempts": [
         {
-          "address_id": "456d7590e46e8f38",
+          "address_id": "4986e0bd681f2a3a",
           "attempt": 1,
           "engine_errors": {
             "timeout": 1
@@ -33,18 +33,18 @@
         "attempts": [
           {
             "curl_exit": 97,
-            "elapsed_ms": 5072.3,
+            "elapsed_ms": 5088.9,
             "endpoint": "cloudflare-trace",
             "http_status": null,
             "reason": "socks-connection-failed"
           }
         ],
-        "checked_at": "2026-12-04T11:10:52.770458+00:00",
+        "checked_at": "2026-12-04T12:09:05.831412+00:00",
         "country": null,
         "observations": [],
         "reason": "required-exit-country-unconfirmed-inconclusive"
       },
-      "id": "a842c757c010a22f51eee721ae7bf93f8ae248ab7b9fad179c901c6bb20f5328",
+      "id": "f541514db6755a6bba986a7f3126ea8211f2149e4b5422e1e8eaa2f043070e72",
       "latency_checks": [],
       "latency_samples_ms": [],
       "median_latency": null,
@@ -80,14 +80,14 @@
           "reasons": []
         }
       },
-      "tested_server_ip": "169.40.42.74",
+      "tested_server_ip": "45.138.100.248",
       "upstream_rank": 1
     },
     {
       "attempted_address_count": 1,
       "endpoint_attempts": [
         {
-          "address_id": "a7a34133e8182bb3",
+          "address_id": "3a228dcefc242a60",
           "attempt": 1,
           "engine_errors": {
             "timeout": 1
@@ -105,18 +105,18 @@
         "attempts": [
           {
             "curl_exit": 97,
-            "elapsed_ms": 5065.9,
+            "elapsed_ms": 5105.4,
             "endpoint": "cloudflare-trace",
             "http_status": null,
             "reason": "socks-connection-failed"
           }
         ],
-        "checked_at": "2026-12-04T11:10:52.811983+00:00",
+        "checked_at": "2026-12-04T12:09:05.865628+00:00",
         "country": null,
         "observations": [],
         "reason": "required-exit-country-unconfirmed-inconclusive"
       },
-      "id": "4cf2143084c87fc11c16516365f2a84fb8ce5469aac908aefb8154ba20114b16",
+      "id": "23f0d965632305effae2ea59795e9deb7f8529c63939135a1fe7fc5534a9313b",
       "latency_checks": [],
       "latency_samples_ms": [],
       "median_latency": null,
@@ -152,14 +152,88 @@
           "reasons": []
         }
       },
-      "tested_server_ip": "23.191.200.207",
+      "tested_server_ip": "38.145.220.193",
       "upstream_rank": 2
     },
     {
       "attempted_address_count": 1,
       "endpoint_attempts": [
         {
-          "address_id": "3ae19b4b813c5a6a",
+          "address_id": "58f15649638938cc",
+          "attempt": 1,
+          "engine_errors": {},
+          "https_response": false,
+          "rejection_reasons": [
+            "observed-exit-country-mismatch"
+          ]
+        }
+      ],
+      "engine_errors": {},
+      "exit_country_evidence": {
+        "attempts": [
+          {
+            "curl_exit": 0,
+            "elapsed_ms": 564.3,
+            "endpoint": "cloudflare-trace",
+            "http_status": 200,
+            "reason": "ok"
+          }
+        ],
+        "checked_at": "2026-12-04T12:09:01.482545+00:00",
+        "country": "DE",
+        "observations": [
+          {
+            "country": "DE",
+            "ip": "91.107.151.32",
+            "source": "cloudflare-trace"
+          }
+        ],
+        "reason": "observed-exit-country-mismatch"
+      },
+      "id": "be98d51a5ecc9f7ce706846bf8b135a0158aaccd9c954b9480f634432c04fcf0",
+      "latency_checks": [],
+      "latency_samples_ms": [],
+      "median_latency": null,
+      "outcome": "fail",
+      "protocol": "vless",
+      "qualified": false,
+      "rejection_reasons": [
+        "observed-exit-country-mismatch"
+      ],
+      "services": {
+        "chatgpt": {
+          "attempts": 0,
+          "evidence": [],
+          "passed": 0,
+          "reasons": []
+        },
+        "instagram": {
+          "attempts": 0,
+          "evidence": [],
+          "passed": 0,
+          "reasons": []
+        },
+        "spotify": {
+          "attempts": 0,
+          "evidence": [],
+          "passed": 0,
+          "reasons": []
+        },
+        "youtube": {
+          "attempts": 0,
+          "evidence": [],
+          "passed": 0,
+          "reasons": []
+        }
+      },
+      "tested_server_ip": "167.233.187.38",
+      "upstream_rank": 3
+    },
+    {
+      "attempted_address_count": 1,
+      "endpoint_attempts": [
+        {
+          "address_id": "e3a78ce053e5d5c4",
           "attempt": 1,
           "engine_errors": {
             "timeout": 1
@@ -176,19 +250,87 @@
       "exit_country_evidence": {
         "attempts": [
           {
+            "curl_exit": 97,
+            "elapsed_ms": 5090.1,
+            "endpoint": "cloudflare-trace",
+            "http_status": null,
+            "reason": "socks-connection-failed"
+          }
+        ],
+        "checked_at": "2026-12-04T12:09:05.899857+00:00",
+        "country": null,
+        "observations": [],
+        "reason": "required-exit-country-unconfirmed-inconclusive"
+      },
+      "id": "8c36f4ebca9fce2bc0c7b035236fee51eab0f8cd3f99bfb47ee9dc3d0e3c2538",
+      "latency_checks": [],
+      "latency_samples_ms": [],
+      "median_latency": null,
+      "outcome": "inconclusive",
+      "protocol": "vless",
+      "qualified": false,
+      "rejection_reasons": [
+        "required-exit-country-unconfirmed-inconclusive"
+      ],
+      "services": {
+        "chatgpt": {
+          "attempts": 0,
+          "evidence": [],
+          "passed": 0,
+          "reasons": []
+        },
+        "instagram": {
+          "attempts": 0,
+          "evidence": [],
+          "passed": 0,
+          "reasons": []
+        },
+        "spotify": {
+          "attempts": 0,
+          "evidence": [],
+          "passed": 0,
+          "reasons": []
+        },
+        "youtube": {
+          "attempts": 0,
+          "evidence": [],
+          "passed": 0,
+          "reasons": []
+        }
+      },
+      "tested_server_ip": "192.255.149.219",
+      "upstream_rank": 4
+    },
+    {
+      "attempted_address_count": 1,
+      "endpoint_attempts": [
+        {
+          "address_id": "6e1e7f9181ae06fd",
+          "attempt": 1,
+          "engine_errors": {},
+          "https_response": false,
+          "rejection_reasons": [
+            "required-exit-country-unconfirmed-inconclusive"
+          ]
+        }
+      ],
+      "engine_errors": {},
+      "exit_country_evidence": {
+        "attempts": [
+          {
             "curl_exit": 28,
-            "elapsed_ms": 5093.7,
+            "elapsed_ms": 5056.8,
             "endpoint": "cloudflare-trace",
             "http_status": null,
             "reason": "proxy-request-timeout"
           }
         ],
-        "checked_at": "2026-12-04T11:10:52.806057+00:00",
+        "checked_at": "2026-12-04T12:09:06.679141+00:00",
         "country": null,
         "observations": [],
         "reason": "required-exit-country-unconfirmed-inconclusive"
       },
-      "id": "3eefb1de5542a967571b8b4b518685994d397c8f39792d0054ec866f478cddc4",
+      "id": "6824f45fe26df41122e29823908ec92dd8ae8175d654cfd01804964511571ea5",
       "latency_checks": [],
       "latency_samples_ms": [],
       "median_latency": null,
@@ -224,14 +366,14 @@
           "reasons": []
         }
       },
-      "tested_server_ip": "38.114.120.221",
-      "upstream_rank": 3
+      "tested_server_ip": "47.254.175.2",
+      "upstream_rank": 5
     },
     {
       "attempted_address_count": 1,
       "endpoint_attempts": [
         {
-          "address_id": "c0adab805a1da959",
+          "address_id": "61433542df7877fa",
           "attempt": 1,
           "engine_errors": {
             "timeout": 1
@@ -249,90 +391,18 @@
         "attempts": [
           {
             "curl_exit": 97,
-            "elapsed_ms": 5083.0,
+            "elapsed_ms": 5055.6,
             "endpoint": "cloudflare-trace",
             "http_status": null,
             "reason": "socks-connection-failed"
           }
         ],
-        "checked_at": "2026-12-04T11:10:52.811888+00:00",
+        "checked_at": "2026-12-04T12:09:11.043835+00:00",
         "country": null,
         "observations": [],
         "reason": "required-exit-country-unconfirmed-inconclusive"
       },
-      "id": "a4026d35189291886cf569b6de9ea35dce356202b84d56d732a96c6a22e48ab7",
-      "latency_checks": [],
-      "latency_samples_ms": [],
-      "median_latency": null,
-      "outcome": "inconclusive",
-      "protocol": "vless",
-      "qualified": false,
-      "rejection_reasons": [
-        "required-exit-country-unconfirmed-inconclusive"
-      ],
-      "services": {
-        "chatgpt": {
-          "attempts": 0,
-          "evidence": [],
-          "passed": 0,
-          "reasons": []
-        },
-        "instagram": {
-          "attempts": 0,
-          "evidence": [],
-          "passed": 0,
-          "reasons": []
-        },
-        "spotify": {
-          "attempts": 0,
-          "evidence": [],
-          "passed": 0,
-          "reasons": []
-        },
-        "youtube": {
-          "attempts": 0,
-          "evidence": [],
-          "passed": 0,
-          "reasons": []
-        }
-      },
-      "tested_server_ip": "15.204.97.216",
-      "upstream_rank": 4
-    },
-    {
-      "attempted_address_count": 1,
-      "endpoint_attempts": [
-        {
-          "address_id": "ed50d272c0298eb0",
-          "attempt": 1,
-          "engine_errors": {
-            "timeout": 1
-          },
-          "https_response": false,
-          "rejection_reasons": [
-            "required-exit-country-unconfirmed-inconclusive"
-          ]
-        }
-      ],
-      "engine_errors": {
-        "timeout": 1
-      },
-      "exit_country_evidence": {
-        "attempts": [
-          {
-            "curl_exit": 97,
-            "elapsed_ms": 5110.1,
-            "endpoint": "cloudflare-trace",
-            "http_status": null,
-            "reason": "socks-connection-failed"
-          }
-        ],
-        "checked_at": "2026-12-04T11:10:58.006632+00:00",
-        "country": null,
-        "observations": [],
-        "reason": "required-exit-country-unconfirmed-inconclusive"
-      },
-      "id": "fb93a8065936944764e2999f19955bad43b4839e3e904563937dfa5643a5a674",
+      "id": "04207f9d3594c1269992dfce99e48c2eaf1b030e74b1eaa59fdc7dd75e39b3ca",
       "latency_checks": [],
       "latency_samples_ms": [],
       "median_latency": null,
@@ -368,8 +438,8 @@
           "reasons": []
         }
       },
-      "tested_server_ip": "38.64.138.135",
-      "upstream_rank": 5
+      "tested_server_ip": "67.220.85.46",
+      "upstream_rank": 6
     },
     {
       "attempted_address_count": 1,
@@ -393,18 +463,18 @@
         "attempts": [
           {
             "curl_exit": 97,
-            "elapsed_ms": 5072.5,
+            "elapsed_ms": 5067.8,
             "endpoint": "cloudflare-trace",
             "http_status": null,
             "reason": "socks-connection-failed"
           }
         ],
-        "checked_at": "2026-12-04T11:10:58.042185+00:00",
+        "checked_at": "2026-12-04T12:09:11.076042+00:00",
         "country": null,
         "observations": [],
         "reason": "required-exit-country-unconfirmed-inconclusive"
       },
-      "id": "3dab6b30beb08477bf16b81dca28da9e24b2d971a7d253ccd49d4d202ca6a729",
+      "id": "bc3bd0b450fced324d077fb90a144b47ab8e5585379b968dc664d1e420bacbf9",
       "latency_checks": [],
       "latency_samples_ms": [],
       "median_latency": null,
@@ -441,13 +511,13 @@
         }
       },
       "tested_server_ip": "136.176.68.34",
-      "upstream_rank": 6
+      "upstream_rank": 7
     },
     {
       "attempted_address_count": 1,
       "endpoint_attempts": [
         {
-          "address_id": "5159f5864cda47f7",
+          "address_id": "e61a0d0a4b603d20",
           "attempt": 1,
           "engine_errors": {
             "timeout": 1
@@ -465,18 +535,18 @@
         "attempts": [
           {
             "curl_exit": 97,
-            "elapsed_ms": 5056.1,
+            "elapsed_ms": 5077.7,
             "endpoint": "cloudflare-trace",
             "http_status": null,
             "reason": "socks-connection-failed"
           }
         ],
-        "checked_at": "2026-12-04T11:10:58.075017+00:00",
+        "checked_at": "2026-12-04T12:09:11.118519+00:00",
         "country": null,
         "observations": [],
         "reason": "required-exit-country-unconfirmed-inconclusive"
       },
-      "id": "6cba3cd438d846dc32dd49c9ba5ffa7410c35cf77c5ffc24fd1234a12525d8db",
+      "id": "624ccb49bf0dc75f2375bec87d18c63cd136223b0fd5056755bb9e5a915c626f",
       "latency_checks": [],
       "latency_samples_ms": [],
       "median_latency": null,
@@ -512,86 +582,14 @@
           "reasons": []
         }
       },
-      "tested_server_ip": "38.91.106.247",
-      "upstream_rank": 7
-    },
-    {
-      "attempted_address_count": 1,
-      "endpoint_attempts": [
-        {
-          "address_id": "d84b6108b7e1a23a",
-          "attempt": 1,
-          "engine_errors": {
-            "timeout": 1
-          },
-          "https_response": false,
-          "rejection_reasons": [
-            "required-exit-country-unconfirmed-inconclusive"
-          ]
-        }
-      ],
-      "engine_errors": {
-        "timeout": 1
-      },
-      "exit_country_evidence": {
-        "attempts": [
-          {
-            "curl_exit": 97,
-            "elapsed_ms": 5077.8,
-            "endpoint": "cloudflare-trace",
-            "http_status": null,
-            "reason": "socks-connection-failed"
-          }
-        ],
-        "checked_at": "2026-12-04T11:10:58.110245+00:00",
-        "country": null,
-        "observations": [],
-        "reason": "required-exit-country-unconfirmed-inconclusive"
-      },
-      "id": "2a420f0f0eda1d2554d686440438f3d56dd6978f17d2e013502c2994df9cfb71",
-      "latency_checks": [],
-      "latency_samples_ms": [],
-      "median_latency": null,
-      "outcome": "inconclusive",
-      "protocol": "shadowsocks",
-      "qualified": false,
-      "rejection_reasons": [
-        "required-exit-country-unconfirmed-inconclusive"
-      ],
-      "services": {
-        "chatgpt": {
-          "attempts": 0,
-          "evidence": [],
-          "passed": 0,
-          "reasons": []
-        },
-        "instagram": {
-          "attempts": 0,
-          "evidence": [],
-          "passed": 0,
-          "reasons": []
-        },
-        "spotify": {
-          "attempts": 0,
-          "evidence": [],
-          "passed": 0,
-          "reasons": []
-        },
-        "youtube": {
-          "attempts": 0,
-          "evidence": [],
-          "passed": 0,
-          "reasons": []
-        }
-      },
-      "tested_server_ip": "91.238.180.133",
+      "tested_server_ip": "152.53.182.222",
       "upstream_rank": 8
     },
     {
       "attempted_address_count": 1,
       "endpoint_attempts": [
         {
-          "address_id": "6060416eae682838",
+          "address_id": "b563fd48c5a7e96a",
           "attempt": 1,
           "engine_errors": {
             "timeout": 1
@@ -609,18 +607,18 @@
         "attempts": [
           {
             "curl_exit": 97,
-            "elapsed_ms": 5063.6,
+            "elapsed_ms": 5038.9,
             "endpoint": "cloudflare-trace",
             "http_status": null,
             "reason": "socks-connection-failed"
           }
         ],
-        "checked_at": "2026-12-04T11:11:03.231101+00:00",
+        "checked_at": "2026-12-04T12:09:11.858012+00:00",
         "country": null,
         "observations": [],
         "reason": "required-exit-country-unconfirmed-inconclusive"
       },
-      "id": "9cf00234a1d6af1da6727bae455e8dafa6184a284ba5ea9dd7fce6af5babfcf5",
+      "id": "f98c11e3a6afac669949b00ea1e46f76a201587c5f7c0aab2bc9d89720ccd9e9",
       "latency_checks": [],
       "latency_samples_ms": [],
       "median_latency": null,
@@ -656,14 +654,86 @@
           "reasons": []
         }
       },
-      "tested_server_ip": "82.38.31.183",
+      "tested_server_ip": "15.204.246.107",
       "upstream_rank": 9
     },
     {
       "attempted_address_count": 1,
       "endpoint_attempts": [
         {
-          "address_id": "c38d8118a1d842c6",
+          "address_id": "4ee01b25c676b263",
+          "attempt": 1,
+          "engine_errors": {
+            "timeout": 1
+          },
+          "https_response": false,
+          "rejection_reasons": [
+            "required-exit-country-unconfirmed-inconclusive"
+          ]
+        }
+      ],
+      "engine_errors": {
+        "timeout": 1
+      },
+      "exit_country_evidence": {
+        "attempts": [
+          {
+            "curl_exit": 97,
+            "elapsed_ms": 5071.1,
+            "endpoint": "cloudflare-trace",
+            "http_status": null,
+            "reason": "socks-connection-failed"
+          }
+        ],
+        "checked_at": "2026-12-04T12:09:16.258602+00:00",
+        "country": null,
+        "observations": [],
+        "reason": "required-exit-country-unconfirmed-inconclusive"
+      },
+      "id": "b3bff0c411f08e5e86398af628a8134ea8fa379788e285bdaf406e311e29ad4c",
+      "latency_checks": [],
+      "latency_samples_ms": [],
+      "median_latency": null,
+      "outcome": "inconclusive",
+      "protocol": "vless",
+      "qualified": false,
+      "rejection_reasons": [
+        "required-exit-country-unconfirmed-inconclusive"
+      ],
+      "services": {
+        "chatgpt": {
+          "attempts": 0,
+          "evidence": [],
+          "passed": 0,
+          "reasons": []
+        },
+        "instagram": {
+          "attempts": 0,
+          "evidence": [],
+          "passed": 0,
+          "reasons": []
+        },
+        "spotify": {
+          "attempts": 0,
+          "evidence": [],
+          "passed": 0,
+          "reasons": []
+        },
+        "youtube": {
+          "attempts": 0,
+          "evidence": [],
+          "passed": 0,
+          "reasons": []
+        }
+      },
+      "tested_server_ip": "111.235.151.68",
+      "upstream_rank": 10
+    },
+    {
+      "attempted_address_count": 1,
+      "endpoint_attempts": [
+        {
+          "address_id": "494c1f601cd944c5",
           "attempt": 1,
           "engine_errors": {
             "unclassified-error": 1
@@ -681,18 +751,18 @@
         "attempts": [
           {
             "curl_exit": 28,
-            "elapsed_ms": 5065.3,
+            "elapsed_ms": 5160.6,
             "endpoint": "cloudflare-trace",
             "http_status": null,
             "reason": "proxy-request-timeout"
           }
         ],
-        "checked_at": "2026-12-04T11:11:03.266254+00:00",
+        "checked_at": "2026-12-04T12:09:16.332550+00:00",
         "country": null,
         "observations": [],
         "reason": "required-exit-country-unconfirmed-inconclusive"
       },
-      "id": "94f2442a5e38557431d306506b2aed581c6f3e40e708cac70416dd3fee788a7d",
+      "id": "2e70ec35536deaa3b8411bbd47fc5b9e735393ed705d90eff2f750b237a5bd9a",
       "latency_checks": [],
       "latency_samples_ms": [],
       "median_latency": null,
@@ -728,79 +798,7 @@
           "reasons": []
         }
       },
-      "tested_server_ip": "153.56.229.218",
-      "upstream_rank": 10
-    },
-    {
-      "attempted_address_count": 1,
-      "endpoint_attempts": [
-        {
-          "address_id": "101f847e02529241",
-          "attempt": 1,
-          "engine_errors": {
-            "timeout": 1
-          },
-          "https_response": false,
-          "rejection_reasons": [
-            "required-exit-country-unconfirmed-inconclusive"
-          ]
-        }
-      ],
-      "engine_errors": {
-        "timeout": 1
-      },
-      "exit_country_evidence": {
-        "attempts": [
-          {
-            "curl_exit": 97,
-            "elapsed_ms": 5058.9,
-            "endpoint": "cloudflare-trace",
-            "http_status": null,
-            "reason": "socks-connection-failed"
-          }
-        ],
-        "checked_at": "2026-12-04T11:11:03.278842+00:00",
-        "country": null,
-        "observations": [],
-        "reason": "required-exit-country-unconfirmed-inconclusive"
-      },
-      "id": "2cae4ea1d10f4dab901279de5777c6d599ccd182dee75c7e76d9dd0b868bd881",
-      "latency_checks": [],
-      "latency_samples_ms": [],
-      "median_latency": null,
-      "outcome": "inconclusive",
-      "protocol": "vless",
-      "qualified": false,
-      "rejection_reasons": [
-        "required-exit-country-unconfirmed-inconclusive"
-      ],
-      "services": {
-        "chatgpt": {
-          "attempts": 0,
-          "evidence": [],
-          "passed": 0,
-          "reasons": []
-        },
-        "instagram": {
-          "attempts": 0,
-          "evidence": [],
-          "passed": 0,
-          "reasons": []
-        },
-        "spotify": {
-          "attempts": 0,
-          "evidence": [],
-          "passed": 0,
-          "reasons": []
-        },
-        "youtube": {
-          "attempts": 0,
-          "evidence": [],
-          "passed": 0,
-          "reasons": []
-        }
-      },
-      "tested_server_ip": "48.103.133.47",
+      "tested_server_ip": "187.55.169.216",
       "upstream_rank": 11
     },
     {
@@ -821,13 +819,13 @@
         "attempts": [
           {
             "curl_exit": 35,
-            "elapsed_ms": 273.5,
+            "elapsed_ms": 281.8,
             "endpoint": "cloudflare-trace",
             "http_status": null,
             "reason": "destination-tls-failed"
           }
         ],
-        "checked_at": "2026-12-04T11:10:58.527329+00:00",
+        "checked_at": "2026-12-04T12:09:11.513669+00:00",
         "country": null,
         "observations": [],
         "reason": "required-exit-country-unconfirmed-inconclusive"
@@ -893,13 +891,13 @@
         "attempts": [
           {
             "curl_exit": 97,
-            "elapsed_ms": 5056.3,
+            "elapsed_ms": 5058.9,
             "endpoint": "cloudflare-trace",
             "http_status": null,
             "reason": "socks-connection-failed"
           }
         ],
-        "checked_at": "2026-12-04T11:11:03.720792+00:00",
+        "checked_at": "2026-12-04T12:09:16.712963+00:00",
         "country": null,
         "observations": [],
         "reason": "required-exit-country-unconfirmed-inconclusive"
@@ -947,74 +945,6 @@
       "attempted_address_count": 1,
       "endpoint_attempts": [
         {
-          "address_id": "494c1f601cd944c5",
-          "attempt": 1,
-          "engine_errors": {},
-          "https_response": false,
-          "rejection_reasons": [
-            "required-exit-country-unconfirmed-inconclusive"
-          ]
-        }
-      ],
-      "engine_errors": {},
-      "exit_country_evidence": {
-        "attempts": [
-          {
-            "curl_exit": 28,
-            "elapsed_ms": 5162.6,
-            "endpoint": "cloudflare-trace",
-            "http_status": null,
-            "reason": "proxy-request-timeout"
-          }
-        ],
-        "checked_at": "2026-12-04T11:11:08.533605+00:00",
-        "country": null,
-        "observations": [],
-        "reason": "required-exit-country-unconfirmed-inconclusive"
-      },
-      "id": "287e325092f6f895e198b882d2c4ce12d9bd884be6cae0f5bea21a277b9cdf12",
-      "latency_checks": [],
-      "latency_samples_ms": [],
-      "median_latency": null,
-      "outcome": "inconclusive",
-      "protocol": "vless",
-      "qualified": false,
-      "rejection_reasons": [
-        "required-exit-country-unconfirmed-inconclusive"
-      ],
-      "services": {
-        "chatgpt": {
-          "attempts": 0,
-          "evidence": [],
-          "passed": 0,
-          "reasons": []
-        },
-        "instagram": {
-          "attempts": 0,
-          "evidence": [],
-          "passed": 0,
-          "reasons": []
-        },
-        "spotify": {
-          "attempts": 0,
-          "evidence": [],
-          "passed": 0,
-          "reasons": []
-        },
-        "youtube": {
-          "attempts": 0,
-          "evidence": [],
-          "passed": 0,
-          "reasons": []
-        }
-      },
-      "tested_server_ip": "187.55.169.216",
-      "upstream_rank": 14
-    },
-    {
-      "attempted_address_count": 1,
-      "endpoint_attempts": [
-        {
           "address_id": "a247b53d58fd095f",
           "attempt": 1,
           "engine_errors": {},
@@ -1029,13 +959,13 @@
         "attempts": [
           {
             "curl_exit": 28,
-            "elapsed_ms": 5177.3,
+            "elapsed_ms": 5222.1,
             "endpoint": "cloudflare-trace",
             "http_status": null,
             "reason": "proxy-request-timeout"
           }
         ],
-        "checked_at": "2026-12-04T11:11:10.061778+00:00",
+        "checked_at": "2026-12-04T12:09:18.089532+00:00",
         "country": null,
         "observations": [],
         "reason": "required-exit-country-unconfirmed-inconclusive"
@@ -1077,7 +1007,7 @@
         }
       },
       "tested_server_ip": "187.55.172.26",
-      "upstream_rank": 15
+      "upstream_rank": 14
     },
     {
       "attempted_address_count": 1,
@@ -1101,13 +1031,13 @@
         "attempts": [
           {
             "curl_exit": 97,
-            "elapsed_ms": 1400.3,
+            "elapsed_ms": 136.8,
             "endpoint": "cloudflare-trace",
             "http_status": null,
             "reason": "socks-connection-failed"
           }
         ],
-        "checked_at": "2026-12-04T11:11:04.817623+00:00",
+        "checked_at": "2026-12-04T12:09:16.502920+00:00",
         "country": null,
         "observations": [],
         "reason": "required-exit-country-unconfirmed-inconclusive"
@@ -1149,6 +1079,78 @@
         }
       },
       "tested_server_ip": "45.130.125.201",
+      "upstream_rank": 15
+    },
+    {
+      "attempted_address_count": 1,
+      "endpoint_attempts": [
+        {
+          "address_id": "101f847e02529241",
+          "attempt": 1,
+          "engine_errors": {
+            "timeout": 1
+          },
+          "https_response": false,
+          "rejection_reasons": [
+            "required-exit-country-unconfirmed-inconclusive"
+          ]
+        }
+      ],
+      "engine_errors": {
+        "timeout": 1
+      },
+      "exit_country_evidence": {
+        "attempts": [
+          {
+            "curl_exit": 97,
+            "elapsed_ms": 5061.8,
+            "endpoint": "cloudflare-trace",
+            "http_status": null,
+            "reason": "socks-connection-failed"
+          }
+        ],
+        "checked_at": "2026-12-04T12:09:21.535317+00:00",
+        "country": null,
+        "observations": [],
+        "reason": "required-exit-country-unconfirmed-inconclusive"
+      },
+      "id": "2cae4ea1d10f4dab901279de5777c6d599ccd182dee75c7e76d9dd0b868bd881",
+      "latency_checks": [],
+      "latency_samples_ms": [],
+      "median_latency": null,
+      "outcome": "inconclusive",
+      "protocol": "vless",
+      "qualified": false,
+      "rejection_reasons": [
+        "required-exit-country-unconfirmed-inconclusive"
+      ],
+      "services": {
+        "chatgpt": {
+          "attempts": 0,
+          "evidence": [],
+          "passed": 0,
+          "reasons": []
+        },
+        "instagram": {
+          "attempts": 0,
+          "evidence": [],
+          "passed": 0,
+          "reasons": []
+        },
+        "spotify": {
+          "attempts": 0,
+          "evidence": [],
+          "passed": 0,
+          "reasons": []
+        },
+        "youtube": {
+          "attempts": 0,
+          "evidence": [],
+          "passed": 0,
+          "reasons": []
+        }
+      },
+      "tested_server_ip": "48.103.133.47",
       "upstream_rank": 16
     },
     {
@@ -1157,25 +1159,29 @@
         {
           "address_id": "494c1f601cd944c5",
           "attempt": 1,
-          "engine_errors": {},
+          "engine_errors": {
+            "unclassified-error": 1
+          },
           "https_response": false,
           "rejection_reasons": [
             "required-exit-country-unconfirmed-inconclusive"
           ]
         }
       ],
-      "engine_errors": {},
+      "engine_errors": {
+        "unclassified-error": 1
+      },
       "exit_country_evidence": {
         "attempts": [
           {
             "curl_exit": 28,
-            "elapsed_ms": 5209.7,
+            "elapsed_ms": 5115.2,
             "endpoint": "cloudflare-trace",
             "http_status": null,
             "reason": "proxy-request-timeout"
           }
         ],
-        "checked_at": "2026-12-04T11:11:10.149982+00:00",
+        "checked_at": "2026-12-04T12:09:21.828675+00:00",
         "country": null,
         "observations": [],
         "reason": "required-exit-country-unconfirmed-inconclusive"
@@ -1241,18 +1247,18 @@
         "attempts": [
           {
             "curl_exit": 28,
-            "elapsed_ms": 5201.3,
+            "elapsed_ms": 5144.7,
             "endpoint": "cloudflare-trace",
             "http_status": null,
             "reason": "proxy-request-timeout"
           }
         ],
-        "checked_at": "2026-12-04T11:11:10.196879+00:00",
+        "checked_at": "2026-12-04T12:09:22.009177+00:00",
         "country": null,
         "observations": [],
         "reason": "required-exit-country-unconfirmed-inconclusive"
       },
-      "id": "2e70ec35536deaa3b8411bbd47fc5b9e735393ed705d90eff2f750b237a5bd9a",
+      "id": "684796d69abfe2cdc217ddd9a5c73743ceadac94657b972f833ee864c34941df",
       "latency_checks": [],
       "latency_samples_ms": [],
       "median_latency": null,
@@ -1309,13 +1315,13 @@
         "attempts": [
           {
             "curl_exit": 28,
-            "elapsed_ms": 5239.8,
+            "elapsed_ms": 5204.7,
             "endpoint": "cloudflare-trace",
             "http_status": null,
             "reason": "proxy-request-timeout"
           }
         ],
-        "checked_at": "2026-12-04T11:11:13.916251+00:00",
+        "checked_at": "2026-12-04T12:09:23.439532+00:00",
         "country": null,
         "observations": [],
         "reason": "required-exit-country-unconfirmed-inconclusive"
@@ -1365,34 +1371,30 @@
         {
           "address_id": "494c1f601cd944c5",
           "attempt": 1,
-          "engine_errors": {
-            "unclassified-error": 1
-          },
+          "engine_errors": {},
           "https_response": false,
           "rejection_reasons": [
             "required-exit-country-unconfirmed-inconclusive"
           ]
         }
       ],
-      "engine_errors": {
-        "unclassified-error": 1
-      },
+      "engine_errors": {},
       "exit_country_evidence": {
         "attempts": [
           {
             "curl_exit": 28,
-            "elapsed_ms": 5235.9,
+            "elapsed_ms": 5246.3,
             "endpoint": "cloudflare-trace",
             "http_status": null,
             "reason": "proxy-request-timeout"
           }
         ],
-        "checked_at": "2026-12-04T11:11:15.436801+00:00",
+        "checked_at": "2026-12-04T12:09:26.878415+00:00",
         "country": null,
         "observations": [],
         "reason": "required-exit-country-unconfirmed-inconclusive"
       },
-      "id": "684796d69abfe2cdc217ddd9a5c73743ceadac94657b972f833ee864c34941df",
+      "id": "1ce7e0dd38899cf315e02997df5c2999ca609e2d42980e4cbd851bc34098fe9d",
       "latency_checks": [],
       "latency_samples_ms": [],
       "median_latency": null,
@@ -1437,34 +1439,30 @@
         {
           "address_id": "494c1f601cd944c5",
           "attempt": 1,
-          "engine_errors": {
-            "unclassified-error": 1
-          },
+          "engine_errors": {},
           "https_response": false,
           "rejection_reasons": [
             "required-exit-country-unconfirmed-inconclusive"
           ]
         }
       ],
-      "engine_errors": {
-        "unclassified-error": 1
-      },
+      "engine_errors": {},
       "exit_country_evidence": {
         "attempts": [
           {
             "curl_exit": 28,
-            "elapsed_ms": 5056.5,
+            "elapsed_ms": 5209.6,
             "endpoint": "cloudflare-trace",
             "http_status": null,
             "reason": "proxy-request-timeout"
           }
         ],
-        "checked_at": "2026-12-04T11:11:15.355342+00:00",
+        "checked_at": "2026-12-04T12:09:27.122730+00:00",
         "country": null,
         "observations": [],
         "reason": "required-exit-country-unconfirmed-inconclusive"
       },
-      "id": "1ce7e0dd38899cf315e02997df5c2999ca609e2d42980e4cbd851bc34098fe9d",
+      "id": "287e325092f6f895e198b882d2c4ce12d9bd884be6cae0f5bea21a277b9cdf12",
       "latency_checks": [],
       "latency_samples_ms": [],
       "median_latency": null,
@@ -1507,36 +1505,32 @@
       "attempted_address_count": 1,
       "endpoint_attempts": [
         {
-          "address_id": "2bb91af6a2406d8c",
+          "address_id": "a6a1821185f171a2",
           "attempt": 1,
-          "engine_errors": {
-            "timeout": 1
-          },
+          "engine_errors": {},
           "https_response": false,
           "rejection_reasons": [
             "required-exit-country-unconfirmed-inconclusive"
           ]
         }
       ],
-      "engine_errors": {
-        "timeout": 1
-      },
+      "engine_errors": {},
       "exit_country_evidence": {
         "attempts": [
           {
-            "curl_exit": 97,
-            "elapsed_ms": 5050.8,
+            "curl_exit": 28,
+            "elapsed_ms": 5123.1,
             "endpoint": "cloudflare-trace",
             "http_status": null,
-            "reason": "socks-connection-failed"
+            "reason": "proxy-request-timeout"
           }
         ],
-        "checked_at": "2026-12-04T11:11:15.401977+00:00",
+        "checked_at": "2026-12-04T12:09:27.221417+00:00",
         "country": null,
         "observations": [],
         "reason": "required-exit-country-unconfirmed-inconclusive"
       },
-      "id": "002104bb0f10d6ebe20b7ab65c1f47594d3547364eebd8a05c95ce14052ff131",
+      "id": "00397b24744544f2616f7732066865a962fbb97355dee4ed4eb329957a13ba06",
       "latency_checks": [],
       "latency_samples_ms": [],
       "median_latency": null,
@@ -1572,80 +1566,8 @@
           "reasons": []
         }
       },
-      "tested_server_ip": "212.46.33.5",
+      "tested_server_ip": "144.31.174.2",
       "upstream_rank": 22
-    },
-    {
-      "attempted_address_count": 1,
-      "endpoint_attempts": [
-        {
-          "address_id": "77c596b985f880a4",
-          "attempt": 1,
-          "engine_errors": {
-            "timeout": 1
-          },
-          "https_response": false,
-          "rejection_reasons": [
-            "required-exit-country-unconfirmed-inconclusive"
-          ]
-        }
-      ],
-      "engine_errors": {
-        "timeout": 1
-      },
-      "exit_country_evidence": {
-        "attempts": [
-          {
-            "curl_exit": 97,
-            "elapsed_ms": 5053.6,
-            "endpoint": "cloudflare-trace",
-            "http_status": null,
-            "reason": "socks-connection-failed"
-          }
-        ],
-        "checked_at": "2026-12-04T11:11:19.110345+00:00",
-        "country": null,
-        "observations": [],
-        "reason": "required-exit-country-unconfirmed-inconclusive"
-      },
-      "id": "0037f5e39f2c6441a27e1ed8b8287e18910ee93ce3817164bd1e7caeaa9f4c09",
-      "latency_checks": [],
-      "latency_samples_ms": [],
-      "median_latency": null,
-      "outcome": "inconclusive",
-      "protocol": "shadowsocks",
-      "qualified": false,
-      "rejection_reasons": [
-        "required-exit-country-unconfirmed-inconclusive"
-      ],
-      "services": {
-        "chatgpt": {
-          "attempts": 0,
-          "evidence": [],
-          "passed": 0,
-          "reasons": []
-        },
-        "instagram": {
-          "attempts": 0,
-          "evidence": [],
-          "passed": 0,
-          "reasons": []
-        },
-        "spotify": {
-          "attempts": 0,
-          "evidence": [],
-          "passed": 0,
-          "reasons": []
-        },
-        "youtube": {
-          "attempts": 0,
-          "evidence": [],
-          "passed": 0,
-          "reasons": []
-        }
-      },
-      "tested_server_ip": "38.68.135.19",
-      "upstream_rank": 23
     },
     {
       "attempted_address_count": 1,
@@ -1669,13 +1591,13 @@
         "attempts": [
           {
             "curl_exit": 97,
-            "elapsed_ms": 5085.6,
+            "elapsed_ms": 5061.8,
             "endpoint": "cloudflare-trace",
             "http_status": null,
             "reason": "socks-connection-failed"
           }
         ],
-        "checked_at": "2026-12-04T11:11:20.584401+00:00",
+        "checked_at": "2026-12-04T12:09:28.644938+00:00",
         "country": null,
         "observations": [],
         "reason": "required-exit-country-unconfirmed-inconclusive"
@@ -1717,16 +1639,16 @@
         }
       },
       "tested_server_ip": "92.118.205.239",
-      "upstream_rank": 24
+      "upstream_rank": 23
     },
     {
       "attempted_address_count": 1,
       "endpoint_attempts": [
         {
-          "address_id": "dfea92c6d2444619",
+          "address_id": "9ecfa64cfa07d2e3",
           "attempt": 1,
           "engine_errors": {
-            "timeout": 1
+            "tls-certificate-invalid": 1
           },
           "https_response": false,
           "rejection_reasons": [
@@ -1735,24 +1657,24 @@
         }
       ],
       "engine_errors": {
-        "timeout": 1
+        "tls-certificate-invalid": 1
       },
       "exit_country_evidence": {
         "attempts": [
           {
             "curl_exit": 97,
-            "elapsed_ms": 5074.3,
+            "elapsed_ms": 657.7,
             "endpoint": "cloudflare-trace",
             "http_status": null,
             "reason": "socks-connection-failed"
           }
         ],
-        "checked_at": "2026-12-04T11:11:20.617403+00:00",
+        "checked_at": "2026-12-04T12:09:27.676613+00:00",
         "country": null,
         "observations": [],
         "reason": "required-exit-country-unconfirmed-inconclusive"
       },
-      "id": "00f6aa30dd93c407e497bcddb31a163c07521759a6f0401804f2edd795a5ef93",
+      "id": "022675f281b081edab9ae715e0edfa28b63a60cdfd2b159bf9d1dd664104eb78",
       "latency_checks": [],
       "latency_samples_ms": [],
       "median_latency": null,
@@ -1788,86 +1710,14 @@
           "reasons": []
         }
       },
-      "tested_server_ip": "63.177.205.118",
-      "upstream_rank": 25
+      "tested_server_ip": "184.168.127.50",
+      "upstream_rank": 24
     },
     {
       "attempted_address_count": 1,
       "endpoint_attempts": [
         {
-          "address_id": "62e1167d70d3bb3a",
-          "attempt": 1,
-          "engine_errors": {
-            "unclassified-error": 1
-          },
-          "https_response": false,
-          "rejection_reasons": [
-            "required-exit-country-unconfirmed-inconclusive"
-          ]
-        }
-      ],
-      "engine_errors": {
-        "unclassified-error": 1
-      },
-      "exit_country_evidence": {
-        "attempts": [
-          {
-            "curl_exit": 28,
-            "elapsed_ms": 5239.6,
-            "endpoint": "cloudflare-trace",
-            "http_status": null,
-            "reason": "proxy-request-timeout"
-          }
-        ],
-        "checked_at": "2026-12-04T11:11:20.832629+00:00",
-        "country": null,
-        "observations": [],
-        "reason": "required-exit-country-unconfirmed-inconclusive"
-      },
-      "id": "047e0ce4c450b1165e0d2932de78231315145a63894cbac00a594ace12a2f007",
-      "latency_checks": [],
-      "latency_samples_ms": [],
-      "median_latency": null,
-      "outcome": "inconclusive",
-      "protocol": "socks",
-      "qualified": false,
-      "rejection_reasons": [
-        "required-exit-country-unconfirmed-inconclusive"
-      ],
-      "services": {
-        "chatgpt": {
-          "attempts": 0,
-          "evidence": [],
-          "passed": 0,
-          "reasons": []
-        },
-        "instagram": {
-          "attempts": 0,
-          "evidence": [],
-          "passed": 0,
-          "reasons": []
-        },
-        "spotify": {
-          "attempts": 0,
-          "evidence": [],
-          "passed": 0,
-          "reasons": []
-        },
-        "youtube": {
-          "attempts": 0,
-          "evidence": [],
-          "passed": 0,
-          "reasons": []
-        }
-      },
-      "tested_server_ip": "91.199.137.21",
-      "upstream_rank": 26
-    },
-    {
-      "attempted_address_count": 1,
-      "endpoint_attempts": [
-        {
-          "address_id": "b93df030be132777",
+          "address_id": "b763ccb64a54fdb1",
           "attempt": 1,
           "engine_errors": {
             "timeout": 1
@@ -1885,18 +1735,18 @@
         "attempts": [
           {
             "curl_exit": 97,
-            "elapsed_ms": 5051.9,
+            "elapsed_ms": 5058.8,
             "endpoint": "cloudflare-trace",
             "http_status": null,
             "reason": "socks-connection-failed"
           }
         ],
-        "checked_at": "2026-12-04T11:11:24.300510+00:00",
+        "checked_at": "2026-12-04T12:09:32.321262+00:00",
         "country": null,
         "observations": [],
         "reason": "required-exit-country-unconfirmed-inconclusive"
       },
-      "id": "05ba271949b8bdcfa1e92534c9858f8d5d4987932fdbfac1647d33f56c63594d",
+      "id": "026bea4c4ae5048bcf6b233a4d252e51a321984909837e8f88a7b4e1ddcb06d8",
       "latency_checks": [],
       "latency_samples_ms": [],
       "median_latency": null,
@@ -1932,14 +1782,14 @@
           "reasons": []
         }
       },
-      "tested_server_ip": "164.92.157.232",
-      "upstream_rank": 27
+      "tested_server_ip": "5.75.205.166",
+      "upstream_rank": 25
     },
     {
       "attempted_address_count": 1,
       "endpoint_attempts": [
         {
-          "address_id": "5886f485fbc4b71d",
+          "address_id": "d968c32d0170982c",
           "attempt": 1,
           "engine_errors": {
             "timeout": 1
@@ -1957,18 +1807,18 @@
         "attempts": [
           {
             "curl_exit": 97,
-            "elapsed_ms": 5054.4,
+            "elapsed_ms": 5053.4,
             "endpoint": "cloudflare-trace",
             "http_status": null,
             "reason": "socks-connection-failed"
           }
         ],
-        "checked_at": "2026-12-04T11:11:25.778957+00:00",
+        "checked_at": "2026-12-04T12:09:32.413476+00:00",
         "country": null,
         "observations": [],
         "reason": "required-exit-country-unconfirmed-inconclusive"
       },
-      "id": "00557bf1fb58608c848be55b6fc6abf3a9e5545c75ca1998816dd390449dfbcd",
+      "id": "03fe3327a836bac1b30a8ac329ee569cf5344e6a5e890b49c42dbdb80c6838c6",
       "latency_checks": [],
       "latency_samples_ms": [],
       "median_latency": null,
@@ -2004,296 +1854,8 @@
           "reasons": []
         }
       },
-      "tested_server_ip": "141.95.0.23",
-      "upstream_rank": 28
-    },
-    {
-      "attempted_address_count": 1,
-      "endpoint_attempts": [
-        {
-          "address_id": "19b004f64ed01f4a",
-          "attempt": 1,
-          "engine_errors": {
-            "timeout": 1
-          },
-          "https_response": false,
-          "rejection_reasons": [
-            "required-exit-country-unconfirmed-inconclusive"
-          ]
-        }
-      ],
-      "engine_errors": {
-        "timeout": 1
-      },
-      "exit_country_evidence": {
-        "attempts": [
-          {
-            "curl_exit": 97,
-            "elapsed_ms": 5052.0,
-            "endpoint": "cloudflare-trace",
-            "http_status": null,
-            "reason": "socks-connection-failed"
-          }
-        ],
-        "checked_at": "2026-12-04T11:11:25.801355+00:00",
-        "country": null,
-        "observations": [],
-        "reason": "required-exit-country-unconfirmed-inconclusive"
-      },
-      "id": "0096cf790b216142401f74700eb27624e685f27d29ee3fa81b20590cd898fdb9",
-      "latency_checks": [],
-      "latency_samples_ms": [],
-      "median_latency": null,
-      "outcome": "inconclusive",
-      "protocol": "vless",
-      "qualified": false,
-      "rejection_reasons": [
-        "required-exit-country-unconfirmed-inconclusive"
-      ],
-      "services": {
-        "chatgpt": {
-          "attempts": 0,
-          "evidence": [],
-          "passed": 0,
-          "reasons": []
-        },
-        "instagram": {
-          "attempts": 0,
-          "evidence": [],
-          "passed": 0,
-          "reasons": []
-        },
-        "spotify": {
-          "attempts": 0,
-          "evidence": [],
-          "passed": 0,
-          "reasons": []
-        },
-        "youtube": {
-          "attempts": 0,
-          "evidence": [],
-          "passed": 0,
-          "reasons": []
-        }
-      },
-      "tested_server_ip": "51.45.71.70",
-      "upstream_rank": 29
-    },
-    {
-      "attempted_address_count": 1,
-      "endpoint_attempts": [
-        {
-          "address_id": "95261e49328dd416",
-          "attempt": 1,
-          "engine_errors": {
-            "timeout": 1
-          },
-          "https_response": false,
-          "rejection_reasons": [
-            "required-exit-country-unconfirmed-inconclusive"
-          ]
-        }
-      ],
-      "engine_errors": {
-        "timeout": 1
-      },
-      "exit_country_evidence": {
-        "attempts": [
-          {
-            "curl_exit": 28,
-            "elapsed_ms": 5047.8,
-            "endpoint": "cloudflare-trace",
-            "http_status": null,
-            "reason": "proxy-request-timeout"
-          }
-        ],
-        "checked_at": "2026-12-04T11:11:26.018049+00:00",
-        "country": null,
-        "observations": [],
-        "reason": "required-exit-country-unconfirmed-inconclusive"
-      },
-      "id": "013ea96b602d4b5d3f00dbd93b7e69b59139c21b7cbb3bec96230384ee9a7776",
-      "latency_checks": [],
-      "latency_samples_ms": [],
-      "median_latency": null,
-      "outcome": "inconclusive",
-      "protocol": "hysteria2",
-      "qualified": false,
-      "rejection_reasons": [
-        "required-exit-country-unconfirmed-inconclusive"
-      ],
-      "services": {
-        "chatgpt": {
-          "attempts": 0,
-          "evidence": [],
-          "passed": 0,
-          "reasons": []
-        },
-        "instagram": {
-          "attempts": 0,
-          "evidence": [],
-          "passed": 0,
-          "reasons": []
-        },
-        "spotify": {
-          "attempts": 0,
-          "evidence": [],
-          "passed": 0,
-          "reasons": []
-        },
-        "youtube": {
-          "attempts": 0,
-          "evidence": [],
-          "passed": 0,
-          "reasons": []
-        }
-      },
-      "tested_server_ip": "45.196.182.236",
-      "upstream_rank": 30
-    },
-    {
-      "attempted_address_count": 1,
-      "endpoint_attempts": [
-        {
-          "address_id": "3a74adede723cc83",
-          "attempt": 1,
-          "engine_errors": {
-            "tls-handshake-failed": 1
-          },
-          "https_response": false,
-          "rejection_reasons": [
-            "required-exit-country-unconfirmed-inconclusive"
-          ]
-        }
-      ],
-      "engine_errors": {
-        "tls-handshake-failed": 1
-      },
-      "exit_country_evidence": {
-        "attempts": [
-          {
-            "curl_exit": 97,
-            "elapsed_ms": 429.9,
-            "endpoint": "cloudflare-trace",
-            "http_status": null,
-            "reason": "socks-connection-failed"
-          }
-        ],
-        "checked_at": "2026-12-04T11:11:24.869872+00:00",
-        "country": null,
-        "observations": [],
-        "reason": "required-exit-country-unconfirmed-inconclusive"
-      },
-      "id": "052a1d42dc9b78708585d31c8b2468aab98868f16f747c9f022cbca09bc9a5f7",
-      "latency_checks": [],
-      "latency_samples_ms": [],
-      "median_latency": null,
-      "outcome": "inconclusive",
-      "protocol": "trojan",
-      "qualified": false,
-      "rejection_reasons": [
-        "required-exit-country-unconfirmed-inconclusive"
-      ],
-      "services": {
-        "chatgpt": {
-          "attempts": 0,
-          "evidence": [],
-          "passed": 0,
-          "reasons": []
-        },
-        "instagram": {
-          "attempts": 0,
-          "evidence": [],
-          "passed": 0,
-          "reasons": []
-        },
-        "spotify": {
-          "attempts": 0,
-          "evidence": [],
-          "passed": 0,
-          "reasons": []
-        },
-        "youtube": {
-          "attempts": 0,
-          "evidence": [],
-          "passed": 0,
-          "reasons": []
-        }
-      },
-      "tested_server_ip": "62.72.166.140",
-      "upstream_rank": 31
-    },
-    {
-      "attempted_address_count": 1,
-      "endpoint_attempts": [
-        {
-          "address_id": "f192ddcce2258e07",
-          "attempt": 1,
-          "engine_errors": {
-            "timeout": 1
-          },
-          "https_response": false,
-          "rejection_reasons": [
-            "required-exit-country-unconfirmed-inconclusive"
-          ]
-        }
-      ],
-      "engine_errors": {
-        "timeout": 1
-      },
-      "exit_country_evidence": {
-        "attempts": [
-          {
-            "curl_exit": 97,
-            "elapsed_ms": 5039.3,
-            "endpoint": "cloudflare-trace",
-            "http_status": null,
-            "reason": "socks-connection-failed"
-          }
-        ],
-        "checked_at": "2026-12-04T11:11:30.043300+00:00",
-        "country": null,
-        "observations": [],
-        "reason": "required-exit-country-unconfirmed-inconclusive"
-      },
-      "id": "077e363e140d95feedb72170499b1ecc869002b06fb308c7557802def4d6f88c",
-      "latency_checks": [],
-      "latency_samples_ms": [],
-      "median_latency": null,
-      "outcome": "inconclusive",
-      "protocol": "vmess",
-      "qualified": false,
-      "rejection_reasons": [
-        "required-exit-country-unconfirmed-inconclusive"
-      ],
-      "services": {
-        "chatgpt": {
-          "attempts": 0,
-          "evidence": [],
-          "passed": 0,
-          "reasons": []
-        },
-        "instagram": {
-          "attempts": 0,
-          "evidence": [],
-          "passed": 0,
-          "reasons": []
-        },
-        "spotify": {
-          "attempts": 0,
-          "evidence": [],
-          "passed": 0,
-          "reasons": []
-        },
-        "youtube": {
-          "attempts": 0,
-          "evidence": [],
-          "passed": 0,
-          "reasons": []
-        }
-      },
-      "tested_server_ip": "91.107.169.224",
-      "upstream_rank": 32
+      "tested_server_ip": "108.181.121.226",
+      "upstream_rank": 26
     },
     {
       "attempted_address_count": 1,
@@ -2317,13 +1879,13 @@
         "attempts": [
           {
             "curl_exit": 97,
-            "elapsed_ms": 1353.5,
+            "elapsed_ms": 1818.8,
             "endpoint": "cloudflare-trace",
             "http_status": null,
             "reason": "socks-connection-failed"
           }
         ],
-        "checked_at": "2026-12-04T11:11:27.269322+00:00",
+        "checked_at": "2026-12-04T12:09:29.636617+00:00",
         "country": null,
         "observations": [],
         "reason": "required-exit-country-unconfirmed-inconclusive"
@@ -2365,42 +1927,38 @@
         }
       },
       "tested_server_ip": "144.225.47.106",
-      "upstream_rank": 33
+      "upstream_rank": 27
     },
     {
       "attempted_address_count": 1,
       "endpoint_attempts": [
         {
-          "address_id": "2cb6622da419e6c1",
+          "address_id": "1a31daa3b1325bb4",
           "attempt": 1,
-          "engine_errors": {
-            "unclassified-error": 1
-          },
+          "engine_errors": {},
           "https_response": false,
           "rejection_reasons": [
             "required-exit-country-unconfirmed-inconclusive"
           ]
         }
       ],
-      "engine_errors": {
-        "unclassified-error": 1
-      },
+      "engine_errors": {},
       "exit_country_evidence": {
         "attempts": [
           {
             "curl_exit": 28,
-            "elapsed_ms": 5070.6,
+            "elapsed_ms": 5255.3,
             "endpoint": "cloudflare-trace",
             "http_status": null,
             "reason": "proxy-request-timeout"
           }
         ],
-        "checked_at": "2026-12-04T11:11:31.042047+00:00",
+        "checked_at": "2026-12-04T12:09:34.062322+00:00",
         "country": null,
         "observations": [],
         "reason": "required-exit-country-unconfirmed-inconclusive"
       },
-      "id": "017fa81d0f127c143d3d7c589edc9b3792162c8ca3c775e0a6acadeb20d00ee2",
+      "id": "004ca7fd0ad0a1de2196011d4bc3b7e30f44b2fb4c2a1e13b6692fe0c1baf352",
       "latency_checks": [],
       "latency_samples_ms": [],
       "median_latency": null,
@@ -2436,14 +1994,14 @@
           "reasons": []
         }
       },
-      "tested_server_ip": "201.8.87.94",
-      "upstream_rank": 34
+      "tested_server_ip": "72.56.238.135",
+      "upstream_rank": 28
     },
     {
       "attempted_address_count": 1,
       "endpoint_attempts": [
         {
-          "address_id": "1a315658b5fafdd4",
+          "address_id": "8f521a61646fe532",
           "attempt": 1,
           "engine_errors": {
             "timeout": 1
@@ -2461,18 +2019,18 @@
         "attempts": [
           {
             "curl_exit": 97,
-            "elapsed_ms": 5063.3,
+            "elapsed_ms": 5056.7,
             "endpoint": "cloudflare-trace",
             "http_status": null,
             "reason": "socks-connection-failed"
           }
         ],
-        "checked_at": "2026-12-04T11:11:31.229128+00:00",
+        "checked_at": "2026-12-04T12:09:34.854146+00:00",
         "country": null,
         "observations": [],
         "reason": "required-exit-country-unconfirmed-inconclusive"
       },
-      "id": "06d91bcec0e8b32f0a163751844c02a40132c81f28617dfdb2f5007b6c24cee0",
+      "id": "02d10e52e4fa7b2dadae42cd993f28b5674aea4a023f366b9baab985fb14a185",
       "latency_checks": [],
       "latency_samples_ms": [],
       "median_latency": null,
@@ -2508,28 +2066,17 @@
           "reasons": []
         }
       },
-      "tested_server_ip": "179.61.138.145",
-      "upstream_rank": 35
+      "tested_server_ip": "119.236.249.180",
+      "upstream_rank": 29
     },
     {
-      "attempted_address_count": 2,
+      "attempted_address_count": 1,
       "endpoint_attempts": [
         {
-          "address_id": "a8aef2fbbde78ff1",
+          "address_id": "cdd6b0473ab4b32a",
           "attempt": 1,
           "engine_errors": {
-            "unclassified-error": 1
-          },
-          "https_response": false,
-          "rejection_reasons": [
-            "required-exit-country-unconfirmed-inconclusive"
-          ]
-        },
-        {
-          "address_id": "857d97bbb317a364",
-          "attempt": 2,
-          "engine_errors": {
-            "timeout": 1
+            "connection-refused": 1
           },
           "https_response": false,
           "rejection_reasons": [
@@ -2538,92 +2085,24 @@
         }
       ],
       "engine_errors": {
-        "timeout": 1
+        "connection-refused": 1
       },
       "exit_country_evidence": {
         "attempts": [
           {
             "curl_exit": 97,
-            "elapsed_ms": 5055.8,
+            "elapsed_ms": 268.6,
             "endpoint": "cloudflare-trace",
             "http_status": null,
             "reason": "socks-connection-failed"
           }
         ],
-        "checked_at": "2026-12-04T11:11:37.862116+00:00",
+        "checked_at": "2026-12-04T12:09:32.733794+00:00",
         "country": null,
         "observations": [],
         "reason": "required-exit-country-unconfirmed-inconclusive"
       },
-      "id": "070e883c0b5d47246515b649485be9370a6a4f4e40b77727701385a5b1383dc8",
-      "latency_checks": [],
-      "latency_samples_ms": [],
-      "median_latency": null,
-      "outcome": "inconclusive",
-      "protocol": "trojan",
-      "qualified": false,
-      "rejection_reasons": [
-        "required-exit-country-unconfirmed-inconclusive"
-      ],
-      "services": {
-        "chatgpt": {
-          "attempts": 0,
-          "evidence": [],
-          "passed": 0,
-          "reasons": []
-        },
-        "instagram": {
-          "attempts": 0,
-          "evidence": [],
-          "passed": 0,
-          "reasons": []
-        },
-        "spotify": {
-          "attempts": 0,
-          "evidence": [],
-          "passed": 0,
-          "reasons": []
-        },
-        "youtube": {
-          "attempts": 0,
-          "evidence": [],
-          "passed": 0,
-          "reasons": []
-        }
-      },
-      "tested_server_ip": "8.47.69.0",
-      "upstream_rank": 36
-    },
-    {
-      "attempted_address_count": 1,
-      "endpoint_attempts": [
-        {
-          "address_id": "aaec622fd01493ea",
-          "attempt": 1,
-          "engine_errors": {},
-          "https_response": false,
-          "rejection_reasons": [
-            "required-exit-country-unconfirmed-inconclusive"
-          ]
-        }
-      ],
-      "engine_errors": {},
-      "exit_country_evidence": {
-        "attempts": [
-          {
-            "curl_exit": 28,
-            "elapsed_ms": 5211.8,
-            "endpoint": "cloudflare-trace",
-            "http_status": null,
-            "reason": "proxy-request-timeout"
-          }
-        ],
-        "checked_at": "2026-12-04T11:11:35.520460+00:00",
-        "country": null,
-        "observations": [],
-        "reason": "required-exit-country-unconfirmed-inconclusive"
-      },
-      "id": "096333cb0f37e0796619cb775cbf3037e066b7ee3c58cd5f5f7a2b8f4c6b07ba",
+      "id": "04b31cf43d48967fe1e42d9eeeac5d18359fb3fe4b5f810241f0e3a2cc2bb5bc",
       "latency_checks": [],
       "latency_samples_ms": [],
       "median_latency": null,
@@ -2659,39 +2138,43 @@
           "reasons": []
         }
       },
-      "tested_server_ip": "43.198.102.59",
-      "upstream_rank": 37
+      "tested_server_ip": "45.155.249.101",
+      "upstream_rank": 30
     },
     {
       "attempted_address_count": 1,
       "endpoint_attempts": [
         {
-          "address_id": "c232dec2a7b62c8c",
+          "address_id": "bacad219da3fbb2c",
           "attempt": 1,
-          "engine_errors": {},
+          "engine_errors": {
+            "timeout": 1
+          },
           "https_response": false,
           "rejection_reasons": [
             "required-exit-country-unconfirmed-inconclusive"
           ]
         }
       ],
-      "engine_errors": {},
+      "engine_errors": {
+        "timeout": 1
+      },
       "exit_country_evidence": {
         "attempts": [
           {
-            "curl_exit": 28,
-            "elapsed_ms": 5254.9,
+            "curl_exit": 97,
+            "elapsed_ms": 5055.9,
             "endpoint": "cloudflare-trace",
             "http_status": null,
-            "reason": "proxy-request-timeout"
+            "reason": "socks-connection-failed"
           }
         ],
-        "checked_at": "2026-12-04T11:11:36.435362+00:00",
+        "checked_at": "2026-12-04T12:09:37.621466+00:00",
         "country": null,
         "observations": [],
         "reason": "required-exit-country-unconfirmed-inconclusive"
       },
-      "id": "14082a45f480c2c654bace1b43d0300b2e635a0248d3dd5c7362982e28f36802",
+      "id": "04ea33f75cf0d8b5bea6ef2c45817e9e103af84b93dd5779eca3ee85179fa2a4",
       "latency_checks": [],
       "latency_samples_ms": [],
       "median_latency": null,
@@ -2727,14 +2210,86 @@
           "reasons": []
         }
       },
-      "tested_server_ip": "82.152.132.211",
-      "upstream_rank": 38
+      "tested_server_ip": "38.91.107.16",
+      "upstream_rank": 31
     },
     {
       "attempted_address_count": 1,
       "endpoint_attempts": [
         {
-          "address_id": "4826839df56afce3",
+          "address_id": "4511710848bab786",
+          "attempt": 1,
+          "engine_errors": {
+            "unclassified-error": 1
+          },
+          "https_response": false,
+          "rejection_reasons": [
+            "required-exit-country-unconfirmed-inconclusive"
+          ]
+        }
+      ],
+      "engine_errors": {
+        "unclassified-error": 1
+      },
+      "exit_country_evidence": {
+        "attempts": [
+          {
+            "curl_exit": 28,
+            "elapsed_ms": 5101.9,
+            "endpoint": "cloudflare-trace",
+            "http_status": null,
+            "reason": "proxy-request-timeout"
+          }
+        ],
+        "checked_at": "2026-12-04T12:09:37.977870+00:00",
+        "country": null,
+        "observations": [],
+        "reason": "required-exit-country-unconfirmed-inconclusive"
+      },
+      "id": "12bedd40d10f233c8e537ef55a152b0141d9cf01c25704c3b35715be4e28cca7",
+      "latency_checks": [],
+      "latency_samples_ms": [],
+      "median_latency": null,
+      "outcome": "inconclusive",
+      "protocol": "trojan",
+      "qualified": false,
+      "rejection_reasons": [
+        "required-exit-country-unconfirmed-inconclusive"
+      ],
+      "services": {
+        "chatgpt": {
+          "attempts": 0,
+          "evidence": [],
+          "passed": 0,
+          "reasons": []
+        },
+        "instagram": {
+          "attempts": 0,
+          "evidence": [],
+          "passed": 0,
+          "reasons": []
+        },
+        "spotify": {
+          "attempts": 0,
+          "evidence": [],
+          "passed": 0,
+          "reasons": []
+        },
+        "youtube": {
+          "attempts": 0,
+          "evidence": [],
+          "passed": 0,
+          "reasons": []
+        }
+      },
+      "tested_server_ip": "153.52.255.34",
+      "upstream_rank": 32
+    },
+    {
+      "attempted_address_count": 1,
+      "endpoint_attempts": [
+        {
+          "address_id": "6006e8dc2fc07189",
           "attempt": 1,
           "engine_errors": {
             "timeout": 1
@@ -2752,18 +2307,18 @@
         "attempts": [
           {
             "curl_exit": 97,
-            "elapsed_ms": 5052.3,
+            "elapsed_ms": 5060.1,
             "endpoint": "cloudflare-trace",
             "http_status": null,
             "reason": "socks-connection-failed"
           }
         ],
-        "checked_at": "2026-12-04T11:11:36.421634+00:00",
+        "checked_at": "2026-12-04T12:09:39.265416+00:00",
         "country": null,
         "observations": [],
         "reason": "required-exit-country-unconfirmed-inconclusive"
       },
-      "id": "08185763f7d3a86b61e57eecd7a4c8f7a5648779be2e73640754d2058bfd5b26",
+      "id": "255f0f277b731f7357528ca6a844e019888295892d4b52433ab455c2f34bd2e6",
       "latency_checks": [],
       "latency_samples_ms": [],
       "median_latency": null,
@@ -2799,43 +2354,39 @@
           "reasons": []
         }
       },
-      "tested_server_ip": "192.232.48.27",
-      "upstream_rank": 39
+      "tested_server_ip": "68.104.184.104",
+      "upstream_rank": 33
     },
     {
       "attempted_address_count": 1,
       "endpoint_attempts": [
         {
-          "address_id": "ea37c69b24704864",
+          "address_id": "1614949e4529dda9",
           "attempt": 1,
-          "engine_errors": {
-            "timeout": 1
-          },
+          "engine_errors": {},
           "https_response": false,
           "rejection_reasons": [
             "required-exit-country-unconfirmed-inconclusive"
           ]
         }
       ],
-      "engine_errors": {
-        "timeout": 1
-      },
+      "engine_errors": {},
       "exit_country_evidence": {
         "attempts": [
           {
             "curl_exit": 28,
-            "elapsed_ms": 5055.2,
+            "elapsed_ms": 5123.4,
             "endpoint": "cloudflare-trace",
             "http_status": null,
             "reason": "proxy-request-timeout"
           }
         ],
-        "checked_at": "2026-12-04T11:11:40.715953+00:00",
+        "checked_at": "2026-12-04T12:09:40.132309+00:00",
         "country": null,
         "observations": [],
         "reason": "required-exit-country-unconfirmed-inconclusive"
       },
-      "id": "0218a38b73e166349e85f7f3bd95905081402172f7ee4bb46802ccfc623a2a08",
+      "id": "005b29f57a005bab1db1b00d350136e3430abafb1dafc4311744674c713630d4",
       "latency_checks": [],
       "latency_samples_ms": [],
       "median_latency": null,
@@ -2871,14 +2422,14 @@
           "reasons": []
         }
       },
-      "tested_server_ip": "158.160.243.8",
-      "upstream_rank": 40
+      "tested_server_ip": "152.232.62.82",
+      "upstream_rank": 34
     },
     {
       "attempted_address_count": 1,
       "endpoint_attempts": [
         {
-          "address_id": "02b028bb3b0b12ce",
+          "address_id": "4f8b5ee4980946c4",
           "attempt": 1,
           "engine_errors": {
             "timeout": 1
@@ -2895,19 +2446,19 @@
       "exit_country_evidence": {
         "attempts": [
           {
-            "curl_exit": 97,
-            "elapsed_ms": 5036.0,
+            "curl_exit": 28,
+            "elapsed_ms": 5054.8,
             "endpoint": "cloudflare-trace",
             "http_status": null,
-            "reason": "socks-connection-failed"
+            "reason": "proxy-request-timeout"
           }
         ],
-        "checked_at": "2026-12-04T11:11:41.626014+00:00",
+        "checked_at": "2026-12-04T12:09:42.811801+00:00",
         "country": null,
         "observations": [],
         "reason": "required-exit-country-unconfirmed-inconclusive"
       },
-      "id": "0957bf08d3e66862108b7c027e1dad219e0ffab009acf2d831650f25fc1dd2a5",
+      "id": "036197a0094ff6cb69b94720c189992a2e05b35999df194e3e67572099af96ed",
       "latency_checks": [],
       "latency_samples_ms": [],
       "median_latency": null,
@@ -2943,8 +2494,8 @@
           "reasons": []
         }
       },
-      "tested_server_ip": "203.198.86.142",
-      "upstream_rank": 41
+      "tested_server_ip": "45.196.182.144",
+      "upstream_rank": 35
     },
     {
       "attempted_address_count": 1,
@@ -2968,13 +2519,13 @@
         "attempts": [
           {
             "curl_exit": 97,
-            "elapsed_ms": 5034.6,
+            "elapsed_ms": 5050.4,
             "endpoint": "cloudflare-trace",
             "http_status": null,
             "reason": "socks-connection-failed"
           }
         ],
-        "checked_at": "2026-12-04T11:11:41.679096+00:00",
+        "checked_at": "2026-12-04T12:09:43.658107+00:00",
         "country": null,
         "observations": [],
         "reason": "required-exit-country-unconfirmed-inconclusive"
@@ -3016,7 +2567,75 @@
         }
       },
       "tested_server_ip": "38.107.234.57",
-      "upstream_rank": 42
+      "upstream_rank": 36
+    },
+    {
+      "attempted_address_count": 1,
+      "endpoint_attempts": [
+        {
+          "address_id": "1a6f38124df19830",
+          "attempt": 1,
+          "engine_errors": {},
+          "https_response": false,
+          "rejection_reasons": [
+            "required-exit-country-unconfirmed-inconclusive"
+          ]
+        }
+      ],
+      "engine_errors": {},
+      "exit_country_evidence": {
+        "attempts": [
+          {
+            "curl_exit": 35,
+            "elapsed_ms": 503.4,
+            "endpoint": "cloudflare-trace",
+            "http_status": null,
+            "reason": "destination-tls-failed"
+          }
+        ],
+        "checked_at": "2026-12-04T12:09:39.911060+00:00",
+        "country": null,
+        "observations": [],
+        "reason": "required-exit-country-unconfirmed-inconclusive"
+      },
+      "id": "171c7a7448e6abbb1002e3ebf935ea05f947ada384a8bf194c4c90cf6a1106c9",
+      "latency_checks": [],
+      "latency_samples_ms": [],
+      "median_latency": null,
+      "outcome": "inconclusive",
+      "protocol": "shadowsocks",
+      "qualified": false,
+      "rejection_reasons": [
+        "required-exit-country-unconfirmed-inconclusive"
+      ],
+      "services": {
+        "chatgpt": {
+          "attempts": 0,
+          "evidence": [],
+          "passed": 0,
+          "reasons": []
+        },
+        "instagram": {
+          "attempts": 0,
+          "evidence": [],
+          "passed": 0,
+          "reasons": []
+        },
+        "spotify": {
+          "attempts": 0,
+          "evidence": [],
+          "passed": 0,
+          "reasons": []
+        },
+        "youtube": {
+          "attempts": 0,
+          "evidence": [],
+          "passed": 0,
+          "reasons": []
+        }
+      },
+      "tested_server_ip": "20.164.201.229",
+      "upstream_rank": 37
     },
     {
       "attempted_address_count": 1,
@@ -3025,7 +2644,7 @@
           "address_id": "89ece993acbcbbfb",
           "attempt": 1,
           "engine_errors": {
-            "connection-reset": 1
+            "connection-eof": 1
           },
           "https_response": false,
           "rejection_reasons": [
@@ -3034,24 +2653,24 @@
         }
       ],
       "engine_errors": {
-        "connection-reset": 1
+        "connection-eof": 1
       },
       "exit_country_evidence": {
         "attempts": [
           {
             "curl_exit": 97,
-            "elapsed_ms": 162.4,
+            "elapsed_ms": 115.6,
             "endpoint": "cloudflare-trace",
             "http_status": null,
             "reason": "socks-connection-failed"
           }
         ],
-        "checked_at": "2026-12-04T11:11:38.196912+00:00",
+        "checked_at": "2026-12-04T12:09:40.165556+00:00",
         "country": null,
         "observations": [],
         "reason": "required-exit-country-unconfirmed-inconclusive"
       },
-      "id": "1d4de80dbd4b6c2b8d01cfd400fc4a04c0d7f1458eeb4077532d916676d8125d",
+      "id": "28c997559997bdf32191c68c86a2bfe7e3a6c95574c65e4a0e10ee71d9bcf73f",
       "latency_checks": [],
       "latency_samples_ms": [],
       "median_latency": null,
@@ -3088,122 +2707,52 @@
         }
       },
       "tested_server_ip": "185.86.147.171",
-      "upstream_rank": 43
+      "upstream_rank": 38
     },
     {
       "attempted_address_count": 1,
       "endpoint_attempts": [
         {
-          "address_id": "50376d6cdf78f676",
+          "address_id": "d3a236881739cd93",
           "attempt": 1,
-          "engine_errors": {
-            "timeout": 1
-          },
+          "engine_errors": {},
           "https_response": false,
           "rejection_reasons": [
-            "required-exit-country-unconfirmed-inconclusive"
+            "observed-exit-country-mismatch"
           ]
         }
       ],
-      "engine_errors": {
-        "timeout": 1
-      },
+      "engine_errors": {},
       "exit_country_evidence": {
         "attempts": [
           {
-            "curl_exit": 97,
-            "elapsed_ms": 5061.4,
+            "curl_exit": 0,
+            "elapsed_ms": 5141.5,
             "endpoint": "cloudflare-trace",
-            "http_status": null,
-            "reason": "socks-connection-failed"
+            "http_status": 200,
+            "reason": "ok"
           }
         ],
-        "checked_at": "2026-12-04T11:11:43.399230+00:00",
-        "country": null,
-        "observations": [],
-        "reason": "required-exit-country-unconfirmed-inconclusive"
-      },
-      "id": "408e39ab811dbdc2127e5519e7a4f3fdaf6d8c7620fb1b148bc069ccd5501b12",
-      "latency_checks": [],
-      "latency_samples_ms": [],
-      "median_latency": null,
-      "outcome": "inconclusive",
-      "protocol": "shadowsocks",
-      "qualified": false,
-      "rejection_reasons": [
-        "required-exit-country-unconfirmed-inconclusive"
-      ],
-      "services": {
-        "chatgpt": {
-          "attempts": 0,
-          "evidence": [],
-          "passed": 0,
-          "reasons": []
-        },
-        "instagram": {
-          "attempts": 0,
-          "evidence": [],
-          "passed": 0,
-          "reasons": []
-        },
-        "spotify": {
-          "attempts": 0,
-          "evidence": [],
-          "passed": 0,
-          "reasons": []
-        },
-        "youtube": {
-          "attempts": 0,
-          "evidence": [],
-          "passed": 0,
-          "reasons": []
-        }
-      },
-      "tested_server_ip": "66.23.203.19",
-      "upstream_rank": 44
-    },
-    {
-      "attempted_address_count": 1,
-      "endpoint_attempts": [
-        {
-          "address_id": "218447788cb51bdc",
-          "attempt": 1,
-          "engine_errors": {
-            "timeout": 1
-          },
-          "https_response": false,
-          "rejection_reasons": [
-            "required-exit-country-unconfirmed-inconclusive"
-          ]
-        }
-      ],
-      "engine_errors": {
-        "timeout": 1
-      },
-      "exit_country_evidence": {
-        "attempts": [
+        "checked_at": "2026-12-04T12:09:45.413499+00:00",
+        "country": "MW",
+        "observations": [
           {
-            "curl_exit": 97,
-            "elapsed_ms": 5044.4,
-            "endpoint": "cloudflare-trace",
-            "http_status": null,
-            "reason": "socks-connection-failed"
+            "country": "MW",
+            "ip": "216.234.216.76",
+            "source": "cloudflare-trace"
           }
         ],
-        "checked_at": "2026-12-04T11:11:45.842605+00:00",
-        "country": null,
-        "observations": [],
-        "reason": "required-exit-country-unconfirmed-inconclusive"
+        "reason": "observed-exit-country-mismatch"
       },
-      "id": "7ca9362b16459a9b6bb785c43fc6ee7c57c80fcce2b8e1b9a5a7a815d8721c48",
+      "id": "26d4a8af453a5f2a127df8cdde27320a7ee818916e9566ff9d9fe085ae1f8424",
       "latency_checks": [],
       "latency_samples_ms": [],
       "median_latency": null,
-      "outcome": "inconclusive",
+      "outcome": "fail",
       "protocol": "socks",
       "qualified": false,
       "rejection_reasons": [
-        "required-exit-country-unconfirmed-inconclusive"
+        "observed-exit-country-mismatch"
       ],
       "services": {
         "chatgpt": {
@@ -3231,17 +2780,17 @@
           "reasons": []
         }
       },
-      "tested_server_ip": "57.128.249.250",
-      "upstream_rank": 45
+      "tested_server_ip": "216.234.216.76",
+      "upstream_rank": 39
     },
     {
       "attempted_address_count": 1,
       "endpoint_attempts": [
         {
-          "address_id": "53f7695c8a426567",
+          "address_id": "3115ffa58e51b3d0",
           "attempt": 1,
           "engine_errors": {
-            "unclassified-error": 1
+            "timeout": 1
           },
           "https_response": false,
           "rejection_reasons": [
@@ -3250,24 +2799,24 @@
         }
       ],
       "engine_errors": {
-        "unclassified-error": 1
+        "timeout": 1
       },
       "exit_country_evidence": {
         "attempts": [
           {
-            "curl_exit": 28,
-            "elapsed_ms": 5221.3,
+            "curl_exit": 97,
+            "elapsed_ms": 5054.8,
             "endpoint": "cloudflare-trace",
             "http_status": null,
-            "reason": "proxy-request-timeout"
+            "reason": "socks-connection-failed"
           }
         ],
-        "checked_at": "2026-12-04T11:11:46.925868+00:00",
+        "checked_at": "2026-12-04T12:09:45.361639+00:00",
         "country": null,
         "observations": [],
         "reason": "required-exit-country-unconfirmed-inconclusive"
       },
-      "id": "0440c449f86fea7ef98c7dffee235354a8801cc23e209428ed4ffae0fe880f7a",
+      "id": "00bbeeabf7c80e4561554c453f20fa89c0359ae1cdc0503f133e3c6312cad5e5",
       "latency_checks": [],
       "latency_samples_ms": [],
       "median_latency": null,
@@ -3303,8 +2852,8 @@
           "reasons": []
         }
       },
-      "tested_server_ip": "8.6.112.4",
-      "upstream_rank": 46
+      "tested_server_ip": "35.181.182.149",
+      "upstream_rank": 40
     },
     {
       "attempted_address_count": 1,
@@ -3328,13 +2877,13 @@
         "attempts": [
           {
             "curl_exit": 97,
-            "elapsed_ms": 376.6,
+            "elapsed_ms": 566.2,
             "endpoint": "cloudflare-trace",
             "http_status": null,
             "reason": "socks-connection-failed"
           }
         ],
-        "checked_at": "2026-12-04T11:11:42.131217+00:00",
+        "checked_at": "2026-12-04T12:09:43.516693+00:00",
         "country": null,
         "observations": [],
         "reason": "required-exit-country-unconfirmed-inconclusive"
@@ -3376,7 +2925,7 @@
         }
       },
       "tested_server_ip": "42.200.173.148",
-      "upstream_rank": 47
+      "upstream_rank": 41
     },
     {
       "attempted_address_count": 1,
@@ -3396,13 +2945,13 @@
         "attempts": [
           {
             "curl_exit": 0,
-            "elapsed_ms": 3915.4,
+            "elapsed_ms": 1280.3,
             "endpoint": "cloudflare-trace",
             "http_status": 200,
             "reason": "ok"
           }
         ],
-        "checked_at": "2026-12-04T11:11:46.187400+00:00",
+        "checked_at": "2026-12-04T12:09:44.881040+00:00",
         "country": "US",
         "observations": [
           {
@@ -3450,13 +2999,13 @@
         }
       },
       "tested_server_ip": "172.64.145.93",
-      "upstream_rank": 48
+      "upstream_rank": 42
     },
     {
       "attempted_address_count": 1,
       "endpoint_attempts": [
         {
-          "address_id": "aeeb8b20ecc4f3de",
+          "address_id": "bbd985099ea5580c",
           "attempt": 1,
           "engine_errors": {
             "timeout": 1
@@ -3474,18 +3023,18 @@
         "attempts": [
           {
             "curl_exit": 97,
-            "elapsed_ms": 5052.5,
+            "elapsed_ms": 5047.7,
             "endpoint": "cloudflare-trace",
             "http_status": null,
             "reason": "socks-connection-failed"
           }
         ],
-        "checked_at": "2026-12-04T11:11:48.588582+00:00",
+        "checked_at": "2026-12-04T12:09:48.848291+00:00",
         "country": null,
         "observations": [],
         "reason": "required-exit-country-unconfirmed-inconclusive"
       },
-      "id": "4492c251ccdf7f38ef749ce1becdc2feb300c153061985eab0522e2425ceecb9",
+      "id": "2bd782896417e8150596e610248d5cbd8d113ec7f6abfda29af6ac613ec670ca",
       "latency_checks": [],
       "latency_samples_ms": [],
       "median_latency": null,
@@ -3521,39 +3070,43 @@
           "reasons": []
         }
       },
-      "tested_server_ip": "212.118.42.181",
-      "upstream_rank": 49
+      "tested_server_ip": "206.1.102.18",
+      "upstream_rank": 43
     },
     {
       "attempted_address_count": 1,
       "endpoint_attempts": [
         {
-          "address_id": "626c3c67da299dcb",
+          "address_id": "771a78925cbb804e",
           "attempt": 1,
-          "engine_errors": {},
+          "engine_errors": {
+            "timeout": 1
+          },
           "https_response": false,
           "rejection_reasons": [
             "required-exit-country-unconfirmed-inconclusive"
           ]
         }
       ],
-      "engine_errors": {},
+      "engine_errors": {
+        "timeout": 1
+      },
       "exit_country_evidence": {
         "attempts": [
           {
-            "curl_exit": 28,
-            "elapsed_ms": 5109.8,
+            "curl_exit": 97,
+            "elapsed_ms": 5042.8,
             "endpoint": "cloudflare-trace",
             "http_status": null,
-            "reason": "proxy-request-timeout"
+            "reason": "socks-connection-failed"
           }
         ],
-        "checked_at": "2026-12-04T11:11:51.032506+00:00",
+        "checked_at": "2026-12-04T12:09:50.084407+00:00",
         "country": null,
         "observations": [],
         "reason": "required-exit-country-unconfirmed-inconclusive"
       },
-      "id": "ce3c330e7b768d77f8071e62bbfde50837bdbb6e45746f8fa10f7f0deca6b7dc",
+      "id": "512cea98e38b79a8d22b8dc255350eb63f90f3c3fe1c929002e83019e9b9cfa5",
       "latency_checks": [],
       "latency_samples_ms": [],
       "median_latency": null,
@@ -3589,17 +3142,17 @@
           "reasons": []
         }
       },
-      "tested_server_ip": "188.114.97.0",
-      "upstream_rank": 50
+      "tested_server_ip": "156.246.93.237",
+      "upstream_rank": 44
     },
     {
       "attempted_address_count": 1,
       "endpoint_attempts": [
         {
-          "address_id": "1d16ab92826632ed",
+          "address_id": "218447788cb51bdc",
           "attempt": 1,
           "engine_errors": {
-            "timeout": 1
+            "unclassified-error": 1
           },
           "https_response": false,
           "rejection_reasons": [
@@ -3608,24 +3161,24 @@
         }
       ],
       "engine_errors": {
-        "timeout": 1
+        "unclassified-error": 1
       },
       "exit_country_evidence": {
         "attempts": [
           {
-            "curl_exit": 97,
-            "elapsed_ms": 5052.7,
+            "curl_exit": 28,
+            "elapsed_ms": 5166.5,
             "endpoint": "cloudflare-trace",
             "http_status": null,
-            "reason": "socks-connection-failed"
+            "reason": "proxy-request-timeout"
           }
         ],
-        "checked_at": "2026-12-04T11:11:51.375284+00:00",
+        "checked_at": "2026-12-04T12:09:50.670130+00:00",
         "country": null,
         "observations": [],
         "reason": "required-exit-country-unconfirmed-inconclusive"
       },
-      "id": "0e6e5bb103bf0fa2a9a9595ae50f341fcdb23c4bc26ee04b69acd7afc681677e",
+      "id": "7ca9362b16459a9b6bb785c43fc6ee7c57c80fcce2b8e1b9a5a7a815d8721c48",
       "latency_checks": [],
       "latency_samples_ms": [],
       "median_latency": null,
@@ -3661,14 +3214,14 @@
           "reasons": []
         }
       },
-      "tested_server_ip": "83.237.213.34",
-      "upstream_rank": 51
+      "tested_server_ip": "57.128.249.250",
+      "upstream_rank": 45
     },
     {
       "attempted_address_count": 1,
       "endpoint_attempts": [
         {
-          "address_id": "0912e8e3b030033a",
+          "address_id": "12b2bf665eb71862",
           "attempt": 1,
           "engine_errors": {},
           "https_response": false,
@@ -3682,18 +3235,18 @@
         "attempts": [
           {
             "curl_exit": 28,
-            "elapsed_ms": 5052.0,
+            "elapsed_ms": 5235.0,
             "endpoint": "cloudflare-trace",
             "http_status": null,
             "reason": "proxy-request-timeout"
           }
         ],
-        "checked_at": "2026-12-04T11:11:52.115875+00:00",
+        "checked_at": "2026-12-04T12:09:50.791204+00:00",
         "country": null,
         "observations": [],
         "reason": "required-exit-country-unconfirmed-inconclusive"
       },
-      "id": "04f3a3b1f08742f3cbe27e935c91aa4793519413ca7388e12cd4a6a7ee14f1fc",
+      "id": "02521d676c772bf3c9a946ac8a26cb5460c759ff93866d174e850ec11fb6197a",
       "latency_checks": [],
       "latency_samples_ms": [],
       "median_latency": null,
@@ -3729,8 +3282,8 @@
           "reasons": []
         }
       },
-      "tested_server_ip": "104.16.0.1",
-      "upstream_rank": 52
+      "tested_server_ip": "153.56.229.45",
+      "upstream_rank": 46
     },
     {
       "attempted_address_count": 1,
@@ -3750,13 +3303,13 @@
         "attempts": [
           {
             "curl_exit": 0,
-            "elapsed_ms": 467.5,
+            "elapsed_ms": 469.4,
             "endpoint": "cloudflare-trace",
             "http_status": 200,
             "reason": "ok"
           }
         ],
-        "checked_at": "2026-12-04T11:11:49.250559+00:00",
+        "checked_at": "2026-12-04T12:09:50.332306+00:00",
         "country": "IT",
         "observations": [
           {
@@ -3804,7 +3357,7 @@
         }
       },
       "tested_server_ip": "152.89.168.51",
-      "upstream_rank": 53
+      "upstream_rank": 47
     },
     {
       "attempted_address_count": 1,
@@ -3828,13 +3381,13 @@
         "attempts": [
           {
             "curl_exit": 28,
-            "elapsed_ms": 5236.8,
+            "elapsed_ms": 5094.3,
             "endpoint": "cloudflare-trace",
             "http_status": null,
             "reason": "proxy-request-timeout"
           }
         ],
-        "checked_at": "2026-12-04T11:11:54.625374+00:00",
+        "checked_at": "2026-12-04T12:09:55.317685+00:00",
         "country": null,
         "observations": [],
         "reason": "required-exit-country-unconfirmed-inconclusive"
@@ -3876,38 +3429,42 @@
         }
       },
       "tested_server_ip": "104.21.91.53",
-      "upstream_rank": 54
+      "upstream_rank": 48
     },
     {
       "attempted_address_count": 1,
       "endpoint_attempts": [
         {
-          "address_id": "d8a1f2345d6af056",
+          "address_id": "a390d1f1753e34a3",
           "attempt": 1,
-          "engine_errors": {},
+          "engine_errors": {
+            "timeout": 1
+          },
           "https_response": false,
           "rejection_reasons": [
             "required-exit-country-unconfirmed-inconclusive"
           ]
         }
       ],
-      "engine_errors": {},
+      "engine_errors": {
+        "timeout": 1
+      },
       "exit_country_evidence": {
         "attempts": [
           {
-            "curl_exit": 28,
-            "elapsed_ms": 5194.3,
+            "curl_exit": 97,
+            "elapsed_ms": 5052.0,
             "endpoint": "cloudflare-trace",
             "http_status": null,
-            "reason": "proxy-request-timeout"
+            "reason": "socks-connection-failed"
           }
         ],
-        "checked_at": "2026-12-04T11:11:56.364838+00:00",
+        "checked_at": "2026-12-04T12:09:55.519933+00:00",
         "country": null,
         "observations": [],
         "reason": "required-exit-country-unconfirmed-inconclusive"
       },
-      "id": "6a738c6633bc8e59a7e93914facd635273e0a3b63a4c1bef3f4d79e1b5219ca7",
+      "id": "44b46ddfd37b72275bbdb49ff77e944da84908ac78a04f23ce2a72a3b60bc889",
       "latency_checks": [],
       "latency_samples_ms": [],
       "median_latency": null,
@@ -3943,17 +3500,17 @@
           "reasons": []
         }
       },
-      "tested_server_ip": "3.8.150.118",
-      "upstream_rank": 55
+      "tested_server_ip": "92.5.21.171",
+      "upstream_rank": 49
     },
     {
       "attempted_address_count": 1,
       "endpoint_attempts": [
         {
-          "address_id": "a748b0d82c7d8753",
+          "address_id": "cab4fc72fb27dfc3",
           "attempt": 1,
           "engine_errors": {
-            "timeout": 1
+            "unclassified-error": 1
           },
           "https_response": false,
           "rejection_reasons": [
@@ -3962,24 +3519,24 @@
         }
       ],
       "engine_errors": {
-        "timeout": 1
+        "unclassified-error": 1
       },
       "exit_country_evidence": {
         "attempts": [
           {
-            "curl_exit": 97,
-            "elapsed_ms": 5052.8,
+            "curl_exit": 28,
+            "elapsed_ms": 5083.4,
             "endpoint": "cloudflare-trace",
             "http_status": null,
-            "reason": "socks-connection-failed"
+            "reason": "proxy-request-timeout"
           }
         ],
-        "checked_at": "2026-12-04T11:11:56.565374+00:00",
+        "checked_at": "2026-12-04T12:09:55.906085+00:00",
         "country": null,
         "observations": [],
         "reason": "required-exit-country-unconfirmed-inconclusive"
       },
-      "id": "06b2fb966af15a03072ba819da72ab339d733a2527c4076334a44eca37807b13",
+      "id": "5efac7a533e93036a47b47707f1691c7473e82a602e2a6db51849e11383e71bc",
       "latency_checks": [],
       "latency_samples_ms": [],
       "median_latency": null,
@@ -4015,7 +3572,439 @@
           "reasons": []
         }
       },
-      "tested_server_ip": "156.255.90.175",
+      "tested_server_ip": "104.17.128.1",
+      "upstream_rank": 50
+    },
+    {
+      "attempted_address_count": 1,
+      "endpoint_attempts": [
+        {
+          "address_id": "0549bb894e082085",
+          "attempt": 1,
+          "engine_errors": {
+            "timeout": 1
+          },
+          "https_response": false,
+          "rejection_reasons": [
+            "required-exit-country-unconfirmed-inconclusive"
+          ]
+        }
+      ],
+      "engine_errors": {
+        "timeout": 1
+      },
+      "exit_country_evidence": {
+        "attempts": [
+          {
+            "curl_exit": 97,
+            "elapsed_ms": 5052.9,
+            "endpoint": "cloudflare-trace",
+            "http_status": null,
+            "reason": "socks-connection-failed"
+          }
+        ],
+        "checked_at": "2026-12-04T12:09:55.982373+00:00",
+        "country": null,
+        "observations": [],
+        "reason": "required-exit-country-unconfirmed-inconclusive"
+      },
+      "id": "273e5c7f95b5c7bb225e6d4d5df427d15b9b733d29a8e1a47dcd2877027ee5c7",
+      "latency_checks": [],
+      "latency_samples_ms": [],
+      "median_latency": null,
+      "outcome": "inconclusive",
+      "protocol": "socks",
+      "qualified": false,
+      "rejection_reasons": [
+        "required-exit-country-unconfirmed-inconclusive"
+      ],
+      "services": {
+        "chatgpt": {
+          "attempts": 0,
+          "evidence": [],
+          "passed": 0,
+          "reasons": []
+        },
+        "instagram": {
+          "attempts": 0,
+          "evidence": [],
+          "passed": 0,
+          "reasons": []
+        },
+        "spotify": {
+          "attempts": 0,
+          "evidence": [],
+          "passed": 0,
+          "reasons": []
+        },
+        "youtube": {
+          "attempts": 0,
+          "evidence": [],
+          "passed": 0,
+          "reasons": []
+        }
+      },
+      "tested_server_ip": "82.180.146.251",
+      "upstream_rank": 51
+    },
+    {
+      "attempted_address_count": 1,
+      "endpoint_attempts": [
+        {
+          "address_id": "458856df2769a39e",
+          "attempt": 1,
+          "engine_errors": {
+            "timeout": 1
+          },
+          "https_response": false,
+          "rejection_reasons": [
+            "required-exit-country-unconfirmed-inconclusive"
+          ]
+        }
+      ],
+      "engine_errors": {
+        "timeout": 1
+      },
+      "exit_country_evidence": {
+        "attempts": [
+          {
+            "curl_exit": 97,
+            "elapsed_ms": 5052.1,
+            "endpoint": "cloudflare-trace",
+            "http_status": null,
+            "reason": "socks-connection-failed"
+          }
+        ],
+        "checked_at": "2026-12-04T12:10:00.506913+00:00",
+        "country": null,
+        "observations": [],
+        "reason": "required-exit-country-unconfirmed-inconclusive"
+      },
+      "id": "050a399c791580a872459af206c1987ef21d2101f0726f4ade375f69e8889d15",
+      "latency_checks": [],
+      "latency_samples_ms": [],
+      "median_latency": null,
+      "outcome": "inconclusive",
+      "protocol": "vless",
+      "qualified": false,
+      "rejection_reasons": [
+        "required-exit-country-unconfirmed-inconclusive"
+      ],
+      "services": {
+        "chatgpt": {
+          "attempts": 0,
+          "evidence": [],
+          "passed": 0,
+          "reasons": []
+        },
+        "instagram": {
+          "attempts": 0,
+          "evidence": [],
+          "passed": 0,
+          "reasons": []
+        },
+        "spotify": {
+          "attempts": 0,
+          "evidence": [],
+          "passed": 0,
+          "reasons": []
+        },
+        "youtube": {
+          "attempts": 0,
+          "evidence": [],
+          "passed": 0,
+          "reasons": []
+        }
+      },
+      "tested_server_ip": "87.239.109.53",
+      "upstream_rank": 52
+    },
+    {
+      "attempted_address_count": 1,
+      "endpoint_attempts": [
+        {
+          "address_id": "cde63ab1236ebdb8",
+          "attempt": 1,
+          "engine_errors": {
+            "timeout": 1
+          },
+          "https_response": false,
+          "rejection_reasons": [
+            "required-exit-country-unconfirmed-inconclusive"
+          ]
+        }
+      ],
+      "engine_errors": {
+        "timeout": 1
+      },
+      "exit_country_evidence": {
+        "attempts": [
+          {
+            "curl_exit": 97,
+            "elapsed_ms": 5057.7,
+            "endpoint": "cloudflare-trace",
+            "http_status": null,
+            "reason": "socks-connection-failed"
+          }
+        ],
+        "checked_at": "2026-12-04T12:10:00.710313+00:00",
+        "country": null,
+        "observations": [],
+        "reason": "required-exit-country-unconfirmed-inconclusive"
+      },
+      "id": "11b1b092cb1cac9c4b45e959c8bec2afd499a16c33df35edfcd2355c58704c16",
+      "latency_checks": [],
+      "latency_samples_ms": [],
+      "median_latency": null,
+      "outcome": "inconclusive",
+      "protocol": "vmess",
+      "qualified": false,
+      "rejection_reasons": [
+        "required-exit-country-unconfirmed-inconclusive"
+      ],
+      "services": {
+        "chatgpt": {
+          "attempts": 0,
+          "evidence": [],
+          "passed": 0,
+          "reasons": []
+        },
+        "instagram": {
+          "attempts": 0,
+          "evidence": [],
+          "passed": 0,
+          "reasons": []
+        },
+        "spotify": {
+          "attempts": 0,
+          "evidence": [],
+          "passed": 0,
+          "reasons": []
+        },
+        "youtube": {
+          "attempts": 0,
+          "evidence": [],
+          "passed": 0,
+          "reasons": []
+        }
+      },
+      "tested_server_ip": "38.143.66.142",
+      "upstream_rank": 53
+    },
+    {
+      "attempted_address_count": 1,
+      "endpoint_attempts": [
+        {
+          "address_id": "47a19568a355fc07",
+          "attempt": 1,
+          "engine_errors": {
+            "timeout": 1
+          },
+          "https_response": false,
+          "rejection_reasons": [
+            "required-exit-country-unconfirmed-inconclusive"
+          ]
+        }
+      ],
+      "engine_errors": {
+        "timeout": 1
+      },
+      "exit_country_evidence": {
+        "attempts": [
+          {
+            "curl_exit": 28,
+            "elapsed_ms": 5056.9,
+            "endpoint": "cloudflare-trace",
+            "http_status": null,
+            "reason": "proxy-request-timeout"
+          }
+        ],
+        "checked_at": "2026-12-04T12:10:01.096043+00:00",
+        "country": null,
+        "observations": [],
+        "reason": "required-exit-country-unconfirmed-inconclusive"
+      },
+      "id": "1e3fc596dad35f90def0c88388e93a73f89fbdbaac9b8acb0c11a0f7ea18e054",
+      "latency_checks": [],
+      "latency_samples_ms": [],
+      "median_latency": null,
+      "outcome": "inconclusive",
+      "protocol": "hysteria2",
+      "qualified": false,
+      "rejection_reasons": [
+        "required-exit-country-unconfirmed-inconclusive"
+      ],
+      "services": {
+        "chatgpt": {
+          "attempts": 0,
+          "evidence": [],
+          "passed": 0,
+          "reasons": []
+        },
+        "instagram": {
+          "attempts": 0,
+          "evidence": [],
+          "passed": 0,
+          "reasons": []
+        },
+        "spotify": {
+          "attempts": 0,
+          "evidence": [],
+          "passed": 0,
+          "reasons": []
+        },
+        "youtube": {
+          "attempts": 0,
+          "evidence": [],
+          "passed": 0,
+          "reasons": []
+        }
+      },
+      "tested_server_ip": "193.233.127.209",
+      "upstream_rank": 54
+    },
+    {
+      "attempted_address_count": 1,
+      "endpoint_attempts": [
+        {
+          "address_id": "34534ff427a319d7",
+          "attempt": 1,
+          "engine_errors": {
+            "timeout": 1
+          },
+          "https_response": false,
+          "rejection_reasons": [
+            "required-exit-country-unconfirmed-inconclusive"
+          ]
+        }
+      ],
+      "engine_errors": {
+        "timeout": 1
+      },
+      "exit_country_evidence": {
+        "attempts": [
+          {
+            "curl_exit": 97,
+            "elapsed_ms": 5049.1,
+            "endpoint": "cloudflare-trace",
+            "http_status": null,
+            "reason": "socks-connection-failed"
+          }
+        ],
+        "checked_at": "2026-12-04T12:10:01.167022+00:00",
+        "country": null,
+        "observations": [],
+        "reason": "required-exit-country-unconfirmed-inconclusive"
+      },
+      "id": "64350a1b61e069e00f2fc26a9c319093830f35767c9c7fca66442d4d775c2bf9",
+      "latency_checks": [],
+      "latency_samples_ms": [],
+      "median_latency": null,
+      "outcome": "inconclusive",
+      "protocol": "shadowsocks",
+      "qualified": false,
+      "rejection_reasons": [
+        "required-exit-country-unconfirmed-inconclusive"
+      ],
+      "services": {
+        "chatgpt": {
+          "attempts": 0,
+          "evidence": [],
+          "passed": 0,
+          "reasons": []
+        },
+        "instagram": {
+          "attempts": 0,
+          "evidence": [],
+          "passed": 0,
+          "reasons": []
+        },
+        "spotify": {
+          "attempts": 0,
+          "evidence": [],
+          "passed": 0,
+          "reasons": []
+        },
+        "youtube": {
+          "attempts": 0,
+          "evidence": [],
+          "passed": 0,
+          "reasons": []
+        }
+      },
+      "tested_server_ip": "65.109.178.10",
+      "upstream_rank": 55
+    },
+    {
+      "attempted_address_count": 1,
+      "endpoint_attempts": [
+        {
+          "address_id": "6380579a8a0591f7",
+          "attempt": 1,
+          "engine_errors": {
+            "tls-handshake-failed": 1
+          },
+          "https_response": false,
+          "rejection_reasons": [
+            "required-exit-country-unconfirmed-inconclusive"
+          ]
+        }
+      ],
+      "engine_errors": {
+        "tls-handshake-failed": 1
+      },
+      "exit_country_evidence": {
+        "attempts": [
+          {
+            "curl_exit": 97,
+            "elapsed_ms": 135.2,
+            "endpoint": "cloudflare-trace",
+            "http_status": null,
+            "reason": "socks-connection-failed"
+          }
+        ],
+        "checked_at": "2026-12-04T12:10:00.780630+00:00",
+        "country": null,
+        "observations": [],
+        "reason": "required-exit-country-unconfirmed-inconclusive"
+      },
+      "id": "02f8a4aacb8f5595f9dc4e2d7708a1cbd3d091494c91b29c41f79926b3fbb48d",
+      "latency_checks": [],
+      "latency_samples_ms": [],
+      "median_latency": null,
+      "outcome": "inconclusive",
+      "protocol": "trojan",
+      "qualified": false,
+      "rejection_reasons": [
+        "required-exit-country-unconfirmed-inconclusive"
+      ],
+      "services": {
+        "chatgpt": {
+          "attempts": 0,
+          "evidence": [],
+          "passed": 0,
+          "reasons": []
+        },
+        "instagram": {
+          "attempts": 0,
+          "evidence": [],
+          "passed": 0,
+          "reasons": []
+        },
+        "spotify": {
+          "attempts": 0,
+          "evidence": [],
+          "passed": 0,
+          "reasons": []
+        },
+        "youtube": {
+          "attempts": 0,
+          "evidence": [],
+          "passed": 0,
+          "reasons": []
+        }
+      },
+      "tested_server_ip": "104.18.15.8",
       "upstream_rank": 56
     },
     {
@@ -4040,13 +4029,13 @@
         "attempts": [
           {
             "curl_exit": 97,
-            "elapsed_ms": 5060.7,
+            "elapsed_ms": 5050.2,
             "endpoint": "cloudflare-trace",
             "http_status": null,
             "reason": "socks-connection-failed"
           }
         ],
-        "checked_at": "2026-12-04T11:11:57.317350+00:00",
+        "checked_at": "2026-12-04T12:10:05.862994+00:00",
         "country": null,
         "observations": [],
         "reason": "required-exit-country-unconfirmed-inconclusive"
@@ -4094,32 +4083,36 @@
       "attempted_address_count": 1,
       "endpoint_attempts": [
         {
-          "address_id": "e3fcaf4e402699e9",
+          "address_id": "aab50b0530c4f154",
           "attempt": 1,
-          "engine_errors": {},
+          "engine_errors": {
+            "timeout": 1
+          },
           "https_response": false,
           "rejection_reasons": [
             "required-exit-country-unconfirmed-inconclusive"
           ]
         }
       ],
-      "engine_errors": {},
+      "engine_errors": {
+        "timeout": 1
+      },
       "exit_country_evidence": {
         "attempts": [
           {
-            "curl_exit": 28,
-            "elapsed_ms": 5236.1,
+            "curl_exit": 97,
+            "elapsed_ms": 5048.6,
             "endpoint": "cloudflare-trace",
             "http_status": null,
-            "reason": "proxy-request-timeout"
+            "reason": "socks-connection-failed"
           }
         ],
-        "checked_at": "2026-12-04T11:11:59.999499+00:00",
+        "checked_at": "2026-12-04T12:10:05.966856+00:00",
         "country": null,
         "observations": [],
         "reason": "required-exit-country-unconfirmed-inconclusive"
       },
-      "id": "0691e45a8a42259fa0f616cc85f6a5bc9699edac78ca3cb99b4b6c7dc7d33d28",
+      "id": "0649c844a6cfaf68532a1ead80f5d0c58b40060e44a8b04261984aec16c2a374",
       "latency_checks": [],
       "latency_samples_ms": [],
       "median_latency": null,
@@ -4155,7 +4148,7 @@
           "reasons": []
         }
       },
-      "tested_server_ip": "216.227.161.95",
+      "tested_server_ip": "140.245.51.48",
       "upstream_rank": 58
     },
     {
@@ -4164,29 +4157,25 @@
         {
           "address_id": "c47f9ea4a261fe17",
           "attempt": 1,
-          "engine_errors": {
-            "unclassified-error": 1
-          },
+          "engine_errors": {},
           "https_response": false,
           "rejection_reasons": [
             "required-exit-country-unconfirmed-inconclusive"
           ]
         }
       ],
-      "engine_errors": {
-        "unclassified-error": 1
-      },
+      "engine_errors": {},
       "exit_country_evidence": {
         "attempts": [
           {
             "curl_exit": 28,
-            "elapsed_ms": 5121.9,
+            "elapsed_ms": 5218.1,
             "endpoint": "cloudflare-trace",
             "http_status": null,
             "reason": "proxy-request-timeout"
           }
         ],
-        "checked_at": "2026-12-04T11:12:01.627257+00:00",
+        "checked_at": "2026-12-04T12:10:06.452554+00:00",
         "country": null,
         "observations": [],
         "reason": "required-exit-country-unconfirmed-inconclusive"
@@ -4234,440 +4223,6 @@
       "attempted_address_count": 1,
       "endpoint_attempts": [
         {
-          "address_id": "47a19568a355fc07",
-          "attempt": 1,
-          "engine_errors": {
-            "timeout": 1
-          },
-          "https_response": false,
-          "rejection_reasons": [
-            "required-exit-country-unconfirmed-inconclusive"
-          ]
-        }
-      ],
-      "engine_errors": {
-        "timeout": 1
-      },
-      "exit_country_evidence": {
-        "attempts": [
-          {
-            "curl_exit": 97,
-            "elapsed_ms": 5042.0,
-            "endpoint": "cloudflare-trace",
-            "http_status": null,
-            "reason": "socks-connection-failed"
-          }
-        ],
-        "checked_at": "2026-12-04T11:12:01.691445+00:00",
-        "country": null,
-        "observations": [],
-        "reason": "required-exit-country-unconfirmed-inconclusive"
-      },
-      "id": "1e3fc596dad35f90def0c88388e93a73f89fbdbaac9b8acb0c11a0f7ea18e054",
-      "latency_checks": [],
-      "latency_samples_ms": [],
-      "median_latency": null,
-      "outcome": "inconclusive",
-      "protocol": "hysteria2",
-      "qualified": false,
-      "rejection_reasons": [
-        "required-exit-country-unconfirmed-inconclusive"
-      ],
-      "services": {
-        "chatgpt": {
-          "attempts": 0,
-          "evidence": [],
-          "passed": 0,
-          "reasons": []
-        },
-        "instagram": {
-          "attempts": 0,
-          "evidence": [],
-          "passed": 0,
-          "reasons": []
-        },
-        "spotify": {
-          "attempts": 0,
-          "evidence": [],
-          "passed": 0,
-          "reasons": []
-        },
-        "youtube": {
-          "attempts": 0,
-          "evidence": [],
-          "passed": 0,
-          "reasons": []
-        }
-      },
-      "tested_server_ip": "193.233.127.209",
-      "upstream_rank": 60
-    },
-    {
-      "attempted_address_count": 1,
-      "endpoint_attempts": [
-        {
-          "address_id": "81e36da86165ffc5",
-          "attempt": 1,
-          "engine_errors": {
-            "timeout": 1
-          },
-          "https_response": false,
-          "rejection_reasons": [
-            "required-exit-country-unconfirmed-inconclusive"
-          ]
-        }
-      ],
-      "engine_errors": {
-        "timeout": 1
-      },
-      "exit_country_evidence": {
-        "attempts": [
-          {
-            "curl_exit": 97,
-            "elapsed_ms": 5053.2,
-            "endpoint": "cloudflare-trace",
-            "http_status": null,
-            "reason": "socks-connection-failed"
-          }
-        ],
-        "checked_at": "2026-12-04T11:12:02.510871+00:00",
-        "country": null,
-        "observations": [],
-        "reason": "required-exit-country-unconfirmed-inconclusive"
-      },
-      "id": "af1150c7411f98c9c540ede55f2eea579277986784dbd5221162f99a29ba0d8d",
-      "latency_checks": [],
-      "latency_samples_ms": [],
-      "median_latency": null,
-      "outcome": "inconclusive",
-      "protocol": "shadowsocks",
-      "qualified": false,
-      "rejection_reasons": [
-        "required-exit-country-unconfirmed-inconclusive"
-      ],
-      "services": {
-        "chatgpt": {
-          "attempts": 0,
-          "evidence": [],
-          "passed": 0,
-          "reasons": []
-        },
-        "instagram": {
-          "attempts": 0,
-          "evidence": [],
-          "passed": 0,
-          "reasons": []
-        },
-        "spotify": {
-          "attempts": 0,
-          "evidence": [],
-          "passed": 0,
-          "reasons": []
-        },
-        "youtube": {
-          "attempts": 0,
-          "evidence": [],
-          "passed": 0,
-          "reasons": []
-        }
-      },
-      "tested_server_ip": "156.146.38.167",
-      "upstream_rank": 61
-    },
-    {
-      "attempted_address_count": 1,
-      "endpoint_attempts": [
-        {
-          "address_id": "c572915c230ee3ba",
-          "attempt": 1,
-          "engine_errors": {
-            "tls-handshake-failed": 1
-          },
-          "https_response": false,
-          "rejection_reasons": [
-            "required-exit-country-unconfirmed-inconclusive"
-          ]
-        }
-      ],
-      "engine_errors": {
-        "tls-handshake-failed": 1
-      },
-      "exit_country_evidence": {
-        "attempts": [
-          {
-            "curl_exit": 97,
-            "elapsed_ms": 144.5,
-            "endpoint": "cloudflare-trace",
-            "http_status": null,
-            "reason": "socks-connection-failed"
-          }
-        ],
-        "checked_at": "2026-12-04T11:12:00.228835+00:00",
-        "country": null,
-        "observations": [],
-        "reason": "required-exit-country-unconfirmed-inconclusive"
-      },
-      "id": "08abbd5477f6fccf9e20095704ef3865b890796c32cb2d23dc78fb83bc9d3761",
-      "latency_checks": [],
-      "latency_samples_ms": [],
-      "median_latency": null,
-      "outcome": "inconclusive",
-      "protocol": "trojan",
-      "qualified": false,
-      "rejection_reasons": [
-        "required-exit-country-unconfirmed-inconclusive"
-      ],
-      "services": {
-        "chatgpt": {
-          "attempts": 0,
-          "evidence": [],
-          "passed": 0,
-          "reasons": []
-        },
-        "instagram": {
-          "attempts": 0,
-          "evidence": [],
-          "passed": 0,
-          "reasons": []
-        },
-        "spotify": {
-          "attempts": 0,
-          "evidence": [],
-          "passed": 0,
-          "reasons": []
-        },
-        "youtube": {
-          "attempts": 0,
-          "evidence": [],
-          "passed": 0,
-          "reasons": []
-        }
-      },
-      "tested_server_ip": "198.41.209.108",
-      "upstream_rank": 62
-    },
-    {
-      "attempted_address_count": 1,
-      "endpoint_attempts": [
-        {
-          "address_id": "bdc1feb182a71f19",
-          "attempt": 1,
-          "engine_errors": {},
-          "https_response": false,
-          "rejection_reasons": [
-            "observed-exit-country-mismatch"
-          ]
-        }
-      ],
-      "engine_errors": {},
-      "exit_country_evidence": {
-        "attempts": [
-          {
-            "curl_exit": 0,
-            "elapsed_ms": 3363.3,
-            "endpoint": "cloudflare-trace",
-            "http_status": 200,
-            "reason": "ok"
-          }
-        ],
-        "checked_at": "2026-12-04T11:12:03.727817+00:00",
-        "country": "RU",
-        "observations": [
-          {
-            "country": "RU",
-            "ip": "37.128.252.5",
-            "source": "cloudflare-trace"
-          }
-        ],
-        "reason": "observed-exit-country-mismatch"
-      },
-      "id": "13fb2e7cf6661cf517536d8d9570cb72ec00ccfe2d05a6a923aab6aa4c7cc3a8",
-      "latency_checks": [],
-      "latency_samples_ms": [],
-      "median_latency": null,
-      "outcome": "fail",
-      "protocol": "socks",
-      "qualified": false,
-      "rejection_reasons": [
-        "observed-exit-country-mismatch"
-      ],
-      "services": {
-        "chatgpt": {
-          "attempts": 0,
-          "evidence": [],
-          "passed": 0,
-          "reasons": []
-        },
-        "instagram": {
-          "attempts": 0,
-          "evidence": [],
-          "passed": 0,
-          "reasons": []
-        },
-        "spotify": {
-          "attempts": 0,
-          "evidence": [],
-          "passed": 0,
-          "reasons": []
-        },
-        "youtube": {
-          "attempts": 0,
-          "evidence": [],
-          "passed": 0,
-          "reasons": []
-        }
-      },
-      "tested_server_ip": "37.128.252.5",
-      "upstream_rank": 63
-    },
-    {
-      "attempted_address_count": 1,
-      "endpoint_attempts": [
-        {
-          "address_id": "bc351ddb32d5d85c",
-          "attempt": 1,
-          "engine_errors": {
-            "connection-refused": 1
-          },
-          "https_response": false,
-          "rejection_reasons": [
-            "required-exit-country-unconfirmed-inconclusive"
-          ]
-        }
-      ],
-      "engine_errors": {
-        "connection-refused": 1
-      },
-      "exit_country_evidence": {
-        "attempts": [
-          {
-            "curl_exit": 97,
-            "elapsed_ms": 1004.1,
-            "endpoint": "cloudflare-trace",
-            "http_status": null,
-            "reason": "socks-connection-failed"
-          }
-        ],
-        "checked_at": "2026-12-04T11:12:02.730113+00:00",
-        "country": null,
-        "observations": [],
-        "reason": "required-exit-country-unconfirmed-inconclusive"
-      },
-      "id": "0762fcbedbb5b70405bac4d0ea0d3b467a512644ee7f0c399d5f3e97a6d78b3f",
-      "latency_checks": [],
-      "latency_samples_ms": [],
-      "median_latency": null,
-      "outcome": "inconclusive",
-      "protocol": "vless",
-      "qualified": false,
-      "rejection_reasons": [
-        "required-exit-country-unconfirmed-inconclusive"
-      ],
-      "services": {
-        "chatgpt": {
-          "attempts": 0,
-          "evidence": [],
-          "passed": 0,
-          "reasons": []
-        },
-        "instagram": {
-          "attempts": 0,
-          "evidence": [],
-          "passed": 0,
-          "reasons": []
-        },
-        "spotify": {
-          "attempts": 0,
-          "evidence": [],
-          "passed": 0,
-          "reasons": []
-        },
-        "youtube": {
-          "attempts": 0,
-          "evidence": [],
-          "passed": 0,
-          "reasons": []
-        }
-      },
-      "tested_server_ip": "45.125.32.115",
-      "upstream_rank": 64
-    },
-    {
-      "attempted_address_count": 1,
-      "endpoint_attempts": [
-        {
-          "address_id": "d5fce34d2005a3e8",
-          "attempt": 1,
-          "engine_errors": {
-            "timeout": 1
-          },
-          "https_response": false,
-          "rejection_reasons": [
-            "required-exit-country-unconfirmed-inconclusive"
-          ]
-        }
-      ],
-      "engine_errors": {
-        "timeout": 1
-      },
-      "exit_country_evidence": {
-        "attempts": [
-          {
-            "curl_exit": 97,
-            "elapsed_ms": 5052.0,
-            "endpoint": "cloudflare-trace",
-            "http_status": null,
-            "reason": "socks-connection-failed"
-          }
-        ],
-        "checked_at": "2026-12-04T11:12:06.883793+00:00",
-        "country": null,
-        "observations": [],
-        "reason": "required-exit-country-unconfirmed-inconclusive"
-      },
-      "id": "1d311ce19833c862d4903ca2695ea32bd597509c520bb955cdcface10143d572",
-      "latency_checks": [],
-      "latency_samples_ms": [],
-      "median_latency": null,
-      "outcome": "inconclusive",
-      "protocol": "vmess",
-      "qualified": false,
-      "rejection_reasons": [
-        "required-exit-country-unconfirmed-inconclusive"
-      ],
-      "services": {
-        "chatgpt": {
-          "attempts": 0,
-          "evidence": [],
-          "passed": 0,
-          "reasons": []
-        },
-        "instagram": {
-          "attempts": 0,
-          "evidence": [],
-          "passed": 0,
-          "reasons": []
-        },
-        "spotify": {
-          "attempts": 0,
-          "evidence": [],
-          "passed": 0,
-          "reasons": []
-        },
-        "youtube": {
-          "attempts": 0,
-          "evidence": [],
-          "passed": 0,
-          "reasons": []
-        }
-      },
-      "tested_server_ip": "38.128.66.212",
-      "upstream_rank": 65
-    },
-    {
-      "attempted_address_count": 1,
-      "endpoint_attempts": [
-        {
           "address_id": "e97cb077bf4e756b",
           "attempt": 1,
           "engine_errors": {
@@ -4686,13 +4241,13 @@
         "attempts": [
           {
             "curl_exit": 97,
-            "elapsed_ms": 5059.1,
+            "elapsed_ms": 5054.5,
             "endpoint": "cloudflare-trace",
             "http_status": null,
             "reason": "socks-connection-failed"
           }
         ],
-        "checked_at": "2026-12-04T11:12:07.896470+00:00",
+        "checked_at": "2026-12-04T12:10:07.916248+00:00",
         "country": null,
         "observations": [],
         "reason": "required-exit-country-unconfirmed-inconclusive"
@@ -4734,13 +4289,13 @@
         }
       },
       "tested_server_ip": "45.15.167.30",
-      "upstream_rank": 66
+      "upstream_rank": 60
     },
     {
       "attempted_address_count": 1,
       "endpoint_attempts": [
         {
-          "address_id": "d16026087a27b4ef",
+          "address_id": "2803d9027d557b53",
           "attempt": 1,
           "engine_errors": {
             "timeout": 1
@@ -4758,18 +4313,18 @@
         "attempts": [
           {
             "curl_exit": 97,
-            "elapsed_ms": 5057.6,
+            "elapsed_ms": 5046.6,
             "endpoint": "cloudflare-trace",
             "http_status": null,
             "reason": "socks-connection-failed"
           }
         ],
-        "checked_at": "2026-12-04T11:12:07.924703+00:00",
+        "checked_at": "2026-12-04T12:10:11.051417+00:00",
         "country": null,
         "observations": [],
         "reason": "required-exit-country-unconfirmed-inconclusive"
       },
-      "id": "0174c25027bb99006b5b4470de699ad3af5665b0dce1315b80844a9c6558b3b0",
+      "id": "6d9d0ad8bcd0672dc1d4e8c601ed51ae09e7a704627d007c87270a9a5b0466f1",
       "latency_checks": [],
       "latency_samples_ms": [],
       "median_latency": null,
@@ -4805,17 +4360,17 @@
           "reasons": []
         }
       },
-      "tested_server_ip": "142.202.48.74",
-      "upstream_rank": 67
+      "tested_server_ip": "35.176.129.102",
+      "upstream_rank": 61
     },
     {
       "attempted_address_count": 1,
       "endpoint_attempts": [
         {
-          "address_id": "fc1fd6389baa45f9",
+          "address_id": "f5f44a8865155a8f",
           "attempt": 1,
           "engine_errors": {
-            "timeout": 1
+            "unclassified-error": 1
           },
           "https_response": false,
           "rejection_reasons": [
@@ -4824,24 +4379,24 @@
         }
       ],
       "engine_errors": {
-        "timeout": 1
+        "unclassified-error": 1
       },
       "exit_country_evidence": {
         "attempts": [
           {
-            "curl_exit": 97,
-            "elapsed_ms": 5058.7,
+            "curl_exit": 28,
+            "elapsed_ms": 5200.2,
             "endpoint": "cloudflare-trace",
             "http_status": null,
-            "reason": "socks-connection-failed"
+            "reason": "proxy-request-timeout"
           }
         ],
-        "checked_at": "2026-12-04T11:12:08.927953+00:00",
+        "checked_at": "2026-12-04T12:10:11.474533+00:00",
         "country": null,
         "observations": [],
         "reason": "required-exit-country-unconfirmed-inconclusive"
       },
-      "id": "0c22f4fafde9da4406acfc771e3180200909a7412ec49583bc4fb687af408412",
+      "id": "13afe59f856cae1785dc17edad6c9185d549063ccb7a8cd352485094533a2895",
       "latency_checks": [],
       "latency_samples_ms": [],
       "median_latency": null,
@@ -4877,14 +4432,14 @@
           "reasons": []
         }
       },
-      "tested_server_ip": "63.177.35.215",
-      "upstream_rank": 68
+      "tested_server_ip": "104.17.88.251",
+      "upstream_rank": 62
     },
     {
       "attempted_address_count": 1,
       "endpoint_attempts": [
         {
-          "address_id": "277e9407e873be46",
+          "address_id": "8fde6e9a6afbb431",
           "attempt": 1,
           "engine_errors": {
             "timeout": 1
@@ -4902,18 +4457,18 @@
         "attempts": [
           {
             "curl_exit": 97,
-            "elapsed_ms": 5053.4,
+            "elapsed_ms": 5050.6,
             "endpoint": "cloudflare-trace",
             "http_status": null,
             "reason": "socks-connection-failed"
           }
         ],
-        "checked_at": "2026-12-04T11:12:12.075417+00:00",
+        "checked_at": "2026-12-04T12:10:11.639725+00:00",
         "country": null,
         "observations": [],
         "reason": "required-exit-country-unconfirmed-inconclusive"
       },
-      "id": "1a9461ca6b3c7d2ff865093972d6dfe6e7b346bb0797f32607b40674d276054a",
+      "id": "274fb34d0523923f3805f8992668eed5d7fbb12cc1f74aca92fbb252a3b91fe5",
       "latency_checks": [],
       "latency_samples_ms": [],
       "median_latency": null,
@@ -4949,14 +4504,14 @@
           "reasons": []
         }
       },
-      "tested_server_ip": "45.6.13.4",
-      "upstream_rank": 69
+      "tested_server_ip": "5.255.117.250",
+      "upstream_rank": 63
     },
     {
       "attempted_address_count": 1,
       "endpoint_attempts": [
         {
-          "address_id": "05c0e1158aa90342",
+          "address_id": "46fc3a815242f241",
           "attempt": 1,
           "engine_errors": {
             "timeout": 1
@@ -4974,18 +4529,18 @@
         "attempts": [
           {
             "curl_exit": 97,
-            "elapsed_ms": 5064.7,
+            "elapsed_ms": 5059.7,
             "endpoint": "cloudflare-trace",
             "http_status": null,
             "reason": "socks-connection-failed"
           }
         ],
-        "checked_at": "2026-12-04T11:12:13.096631+00:00",
+        "checked_at": "2026-12-04T12:10:13.114905+00:00",
         "country": null,
         "observations": [],
         "reason": "required-exit-country-unconfirmed-inconclusive"
       },
-      "id": "0a243779d7d35a2b8ff4a8b5a6261f7813eff5c0dee45c10ceb8ff0c46188064",
+      "id": "0851760012444b7b444b07d21afa84037de134385e7db39e7b3f8e9ac4c7efb9",
       "latency_checks": [],
       "latency_samples_ms": [],
       "median_latency": null,
@@ -5021,17 +4576,28 @@
           "reasons": []
         }
       },
-      "tested_server_ip": "46.250.250.149",
-      "upstream_rank": 70
+      "tested_server_ip": "154.31.114.162",
+      "upstream_rank": 64
     },
     {
-      "attempted_address_count": 1,
+      "attempted_address_count": 2,
       "endpoint_attempts": [
         {
-          "address_id": "af7294ca2370de68",
+          "address_id": "6032e41fe893b3ac",
           "attempt": 1,
           "engine_errors": {
-            "connection-refused": 1
+            "unclassified-error": 1
+          },
+          "https_response": false,
+          "rejection_reasons": [
+            "required-exit-country-unconfirmed-inconclusive"
+          ]
+        },
+        {
+          "address_id": "cd2b54491c922fd5",
+          "attempt": 2,
+          "engine_errors": {
+            "unclassified-error": 1
           },
           "https_response": false,
           "rejection_reasons": [
@@ -5040,24 +4606,96 @@
         }
       ],
       "engine_errors": {
-        "connection-refused": 1
+        "unclassified-error": 1
+      },
+      "exit_country_evidence": {
+        "attempts": [
+          {
+            "curl_exit": 28,
+            "elapsed_ms": 5056.7,
+            "endpoint": "cloudflare-trace",
+            "http_status": null,
+            "reason": "proxy-request-timeout"
+          }
+        ],
+        "checked_at": "2026-12-04T12:10:21.575454+00:00",
+        "country": null,
+        "observations": [],
+        "reason": "required-exit-country-unconfirmed-inconclusive"
+      },
+      "id": "1dcb63410bf8a4a7a2dd69d53b3893b2e4f11a71fc15bfef48919e421752f16d",
+      "latency_checks": [],
+      "latency_samples_ms": [],
+      "median_latency": null,
+      "outcome": "inconclusive",
+      "protocol": "vmess",
+      "qualified": false,
+      "rejection_reasons": [
+        "required-exit-country-unconfirmed-inconclusive"
+      ],
+      "services": {
+        "chatgpt": {
+          "attempts": 0,
+          "evidence": [],
+          "passed": 0,
+          "reasons": []
+        },
+        "instagram": {
+          "attempts": 0,
+          "evidence": [],
+          "passed": 0,
+          "reasons": []
+        },
+        "spotify": {
+          "attempts": 0,
+          "evidence": [],
+          "passed": 0,
+          "reasons": []
+        },
+        "youtube": {
+          "attempts": 0,
+          "evidence": [],
+          "passed": 0,
+          "reasons": []
+        }
+      },
+      "tested_server_ip": "172.67.167.150",
+      "upstream_rank": 65
+    },
+    {
+      "attempted_address_count": 1,
+      "endpoint_attempts": [
+        {
+          "address_id": "02b028bb3b0b12ce",
+          "attempt": 1,
+          "engine_errors": {
+            "timeout": 1
+          },
+          "https_response": false,
+          "rejection_reasons": [
+            "required-exit-country-unconfirmed-inconclusive"
+          ]
+        }
+      ],
+      "engine_errors": {
+        "timeout": 1
       },
       "exit_country_evidence": {
         "attempts": [
           {
             "curl_exit": 97,
-            "elapsed_ms": 646.4,
+            "elapsed_ms": 5053.1,
             "endpoint": "cloudflare-trace",
             "http_status": null,
             "reason": "socks-connection-failed"
           }
         ],
-        "checked_at": "2026-12-04T11:12:08.707699+00:00",
+        "checked_at": "2026-12-04T12:10:16.663739+00:00",
         "country": null,
         "observations": [],
         "reason": "required-exit-country-unconfirmed-inconclusive"
       },
-      "id": "6939f6818c0ebd10dd6a761e0f3c804a1ecc4c61d41f870c0dcec9a7c776d59f",
+      "id": "36077ea2c0809ec7d7162ae93f8093ea3f4fbb71559b79e31a6b96e6ad0b80e2",
       "latency_checks": [],
       "latency_samples_ms": [],
       "median_latency": null,
@@ -5093,86 +4731,14 @@
           "reasons": []
         }
       },
-      "tested_server_ip": "5.175.249.174",
-      "upstream_rank": 71
+      "tested_server_ip": "203.198.86.142",
+      "upstream_rank": 66
     },
     {
       "attempted_address_count": 1,
       "endpoint_attempts": [
         {
-          "address_id": "6a4064df81d27709",
-          "attempt": 1,
-          "engine_errors": {
-            "routing-no-route": 1
-          },
-          "https_response": false,
-          "rejection_reasons": [
-            "required-exit-country-unconfirmed-inconclusive"
-          ]
-        }
-      ],
-      "engine_errors": {
-        "routing-no-route": 1
-      },
-      "exit_country_evidence": {
-        "attempts": [
-          {
-            "curl_exit": 97,
-            "elapsed_ms": 49.4,
-            "endpoint": "cloudflare-trace",
-            "http_status": null,
-            "reason": "socks-connection-failed"
-          }
-        ],
-        "checked_at": "2026-12-04T11:12:08.896922+00:00",
-        "country": null,
-        "observations": [],
-        "reason": "required-exit-country-unconfirmed-inconclusive"
-      },
-      "id": "8f8d6d0fff3da9644d83c9e75a273e28fb39a6bcafa8d5312ec1e2822376372a",
-      "latency_checks": [],
-      "latency_samples_ms": [],
-      "median_latency": null,
-      "outcome": "inconclusive",
-      "protocol": "vmess",
-      "qualified": false,
-      "rejection_reasons": [
-        "required-exit-country-unconfirmed-inconclusive"
-      ],
-      "services": {
-        "chatgpt": {
-          "attempts": 0,
-          "evidence": [],
-          "passed": 0,
-          "reasons": []
-        },
-        "instagram": {
-          "attempts": 0,
-          "evidence": [],
-          "passed": 0,
-          "reasons": []
-        },
-        "spotify": {
-          "attempts": 0,
-          "evidence": [],
-          "passed": 0,
-          "reasons": []
-        },
-        "youtube": {
-          "attempts": 0,
-          "evidence": [],
-          "passed": 0,
-          "reasons": []
-        }
-      },
-      "tested_server_ip": "2001:bc8:32d7:1a9::7",
-      "upstream_rank": 72
-    },
-    {
-      "attempted_address_count": 1,
-      "endpoint_attempts": [
-        {
-          "address_id": "e106402151f4ea62",
+          "address_id": "8288bf9862dac750",
           "attempt": 1,
           "engine_errors": {
             "timeout": 1
@@ -5190,90 +4756,18 @@
         "attempts": [
           {
             "curl_exit": 97,
-            "elapsed_ms": 5060.0,
+            "elapsed_ms": 5051.7,
             "endpoint": "cloudflare-trace",
             "http_status": null,
             "reason": "socks-connection-failed"
           }
         ],
-        "checked_at": "2026-12-04T11:12:14.095813+00:00",
+        "checked_at": "2026-12-04T12:10:16.825648+00:00",
         "country": null,
         "observations": [],
         "reason": "required-exit-country-unconfirmed-inconclusive"
       },
-      "id": "0c74201072be1cec3edd93fdfde6652a37daf578874220fad079032451f3af83",
-      "latency_checks": [],
-      "latency_samples_ms": [],
-      "median_latency": null,
-      "outcome": "inconclusive",
-      "protocol": "trojan",
-      "qualified": false,
-      "rejection_reasons": [
-        "required-exit-country-unconfirmed-inconclusive"
-      ],
-      "services": {
-        "chatgpt": {
-          "attempts": 0,
-          "evidence": [],
-          "passed": 0,
-          "reasons": []
-        },
-        "instagram": {
-          "attempts": 0,
-          "evidence": [],
-          "passed": 0,
-          "reasons": []
-        },
-        "spotify": {
-          "attempts": 0,
-          "evidence": [],
-          "passed": 0,
-          "reasons": []
-        },
-        "youtube": {
-          "attempts": 0,
-          "evidence": [],
-          "passed": 0,
-          "reasons": []
-        }
-      },
-      "tested_server_ip": "104.16.174.117",
-      "upstream_rank": 73
-    },
-    {
-      "attempted_address_count": 1,
-      "endpoint_attempts": [
-        {
-          "address_id": "a886ed953712bfb3",
-          "attempt": 1,
-          "engine_errors": {
-            "timeout": 1
-          },
-          "https_response": false,
-          "rejection_reasons": [
-            "required-exit-country-unconfirmed-inconclusive"
-          ]
-        }
-      ],
-      "engine_errors": {
-        "timeout": 1
-      },
-      "exit_country_evidence": {
-        "attempts": [
-          {
-            "curl_exit": 28,
-            "elapsed_ms": 5064.6,
-            "endpoint": "cloudflare-trace",
-            "http_status": null,
-            "reason": "proxy-request-timeout"
-          }
-        ],
-        "checked_at": "2026-12-04T11:12:14.128311+00:00",
-        "country": null,
-        "observations": [],
-        "reason": "required-exit-country-unconfirmed-inconclusive"
-      },
-      "id": "65116578e1882718f9a72d73b43e7f77c4271e2ff69cbbfe78c70f6b8163bbba",
+      "id": "06859703ebbefba7273944e8fd55401a238dbfbf10f4ccd36a7ea37c567b130c",
       "latency_checks": [],
       "latency_samples_ms": [],
       "median_latency": null,
@@ -5309,17 +4803,17 @@
           "reasons": []
         }
       },
-      "tested_server_ip": "8.216.4.146",
-      "upstream_rank": 74
+      "tested_server_ip": "89.238.133.123",
+      "upstream_rank": 67
     },
     {
       "attempted_address_count": 1,
       "endpoint_attempts": [
         {
-          "address_id": "da66df74d9fb3448",
+          "address_id": "ea5ff0f3bdec32db",
           "attempt": 1,
           "engine_errors": {
-            "timeout": 1
+            "connection-refused": 1
           },
           "https_response": false,
           "rejection_reasons": [
@@ -5328,24 +4822,96 @@
         }
       ],
       "engine_errors": {
-        "timeout": 1
+        "connection-refused": 1
       },
       "exit_country_evidence": {
         "attempts": [
           {
             "curl_exit": 97,
-            "elapsed_ms": 5046.6,
+            "elapsed_ms": 1023.8,
             "endpoint": "cloudflare-trace",
             "http_status": null,
             "reason": "socks-connection-failed"
           }
         ],
-        "checked_at": "2026-12-04T11:12:17.259562+00:00",
+        "checked_at": "2026-12-04T12:10:14.278368+00:00",
         "country": null,
         "observations": [],
         "reason": "required-exit-country-unconfirmed-inconclusive"
       },
-      "id": "1ae2d993847cf8f3443f4aa65201b3e1358220644ae17dd7ff641f2c47190a22",
+      "id": "177596a7a9a95b037ab6b95af6eb0ee123ae32207c62ddf3db888d20fa2e0b36",
+      "latency_checks": [],
+      "latency_samples_ms": [],
+      "median_latency": null,
+      "outcome": "inconclusive",
+      "protocol": "trojan",
+      "qualified": false,
+      "rejection_reasons": [
+        "required-exit-country-unconfirmed-inconclusive"
+      ],
+      "services": {
+        "chatgpt": {
+          "attempts": 0,
+          "evidence": [],
+          "passed": 0,
+          "reasons": []
+        },
+        "instagram": {
+          "attempts": 0,
+          "evidence": [],
+          "passed": 0,
+          "reasons": []
+        },
+        "spotify": {
+          "attempts": 0,
+          "evidence": [],
+          "passed": 0,
+          "reasons": []
+        },
+        "youtube": {
+          "attempts": 0,
+          "evidence": [],
+          "passed": 0,
+          "reasons": []
+        }
+      },
+      "tested_server_ip": "77.238.236.134",
+      "upstream_rank": 68
+    },
+    {
+      "attempted_address_count": 1,
+      "endpoint_attempts": [
+        {
+          "address_id": "c889063ac0768a65",
+          "attempt": 1,
+          "engine_errors": {
+            "unclassified-error": 1
+          },
+          "https_response": false,
+          "rejection_reasons": [
+            "required-exit-country-unconfirmed-inconclusive"
+          ]
+        }
+      ],
+      "engine_errors": {
+        "unclassified-error": 1
+      },
+      "exit_country_evidence": {
+        "attempts": [
+          {
+            "curl_exit": 28,
+            "elapsed_ms": 5152.6,
+            "endpoint": "cloudflare-trace",
+            "http_status": null,
+            "reason": "proxy-request-timeout"
+          }
+        ],
+        "checked_at": "2026-12-04T12:10:19.569278+00:00",
+        "country": null,
+        "observations": [],
+        "reason": "required-exit-country-unconfirmed-inconclusive"
+      },
+      "id": "279fe58c4b62fe4dd0be53926bb2a6fb27895b5a9397356681bec6274c2e4c82",
       "latency_checks": [],
       "latency_samples_ms": [],
       "median_latency": null,
@@ -5381,39 +4947,43 @@
           "reasons": []
         }
       },
-      "tested_server_ip": "93.118.123.196",
-      "upstream_rank": 75
+      "tested_server_ip": "1.53.40.240",
+      "upstream_rank": 69
     },
     {
       "attempted_address_count": 1,
       "endpoint_attempts": [
         {
-          "address_id": "c4f3d062ac954c7e",
+          "address_id": "7bc49ef3fc893eef",
           "attempt": 1,
-          "engine_errors": {},
+          "engine_errors": {
+            "unclassified-error": 1
+          },
           "https_response": false,
           "rejection_reasons": [
             "required-exit-country-unconfirmed-inconclusive"
           ]
         }
       ],
-      "engine_errors": {},
+      "engine_errors": {
+        "unclassified-error": 1
+      },
       "exit_country_evidence": {
         "attempts": [
           {
-            "curl_exit": 35,
-            "elapsed_ms": 477.5,
+            "curl_exit": 97,
+            "elapsed_ms": 906.1,
             "endpoint": "cloudflare-trace",
             "http_status": null,
-            "reason": "destination-tls-failed"
+            "reason": "socks-connection-failed"
           }
         ],
-        "checked_at": "2026-12-04T11:12:13.712828+00:00",
+        "checked_at": "2026-12-04T12:10:17.707319+00:00",
         "country": null,
         "observations": [],
         "reason": "required-exit-country-unconfirmed-inconclusive"
       },
-      "id": "0a988e2929a3726c451b1fc55350194919af2c91133fbbebddb2598bea15b939",
+      "id": "0967062addc17705c5feaf2b15c3d7e7fa8eaef4ba8fb29fee321fb13ef5d1d8",
       "latency_checks": [],
       "latency_samples_ms": [],
       "median_latency": null,
@@ -5449,24 +5019,51 @@
           "reasons": []
         }
       },
-      "tested_server_ip": "172.239.195.168",
-      "upstream_rank": 76
+      "tested_server_ip": "104.18.152.233",
+      "upstream_rank": 70
     },
     {
-      "attempted_address_count": 0,
-      "endpoint_attempts": [],
+      "attempted_address_count": 1,
+      "endpoint_attempts": [
+        {
+          "address_id": "cfeadb604f16c980",
+          "attempt": 1,
+          "engine_errors": {
+            "unclassified-error": 1
+          },
+          "https_response": false,
+          "rejection_reasons": [
+            "required-exit-country-unconfirmed-inconclusive"
+          ]
+        }
+      ],
       "engine_errors": {
-        "dns-failed": 1
+        "unclassified-error": 1
       },
-      "id": "98ac6e7cd1f94af140d6722dd30b461f83b0c8f46eb46d82c5bcb31c47c3a5af",
+      "exit_country_evidence": {
+        "attempts": [
+          {
+            "curl_exit": 28,
+            "elapsed_ms": 5158.2,
+            "endpoint": "cloudflare-trace",
+            "http_status": null,
+            "reason": "proxy-request-timeout"
+          }
+        ],
+        "checked_at": "2026-12-04T12:10:22.121334+00:00",
+        "country": null,
+        "observations": [],
+        "reason": "required-exit-country-unconfirmed-inconclusive"
+      },
+      "id": "2b6f6b9b87a5e46284b85b7a593b6529c899871ab8ef7ba5cc894b0838edf467",
       "latency_checks": [],
       "latency_samples_ms": [],
       "median_latency": null,
-      "outcome": "fail",
+      "outcome": "inconclusive",
       "protocol": "vmess",
       "qualified": false,
       "rejection_reasons": [
-        "server-dns-failed"
+        "required-exit-country-unconfirmed-inconclusive"
       ],
       "services": {
         "chatgpt": {
@@ -5494,6 +5091,446 @@
           "reasons": []
         }
       },
+      "tested_server_ip": "104.21.57.84",
+      "upstream_rank": 71
+    },
+    {
+      "attempted_address_count": 1,
+      "endpoint_attempts": [
+        {
+          "address_id": "e1e5f562c67e3e2b",
+          "attempt": 1,
+          "engine_errors": {
+            "timeout": 1
+          },
+          "https_response": false,
+          "rejection_reasons": [
+            "required-exit-country-unconfirmed-inconclusive"
+          ]
+        }
+      ],
+      "engine_errors": {
+        "timeout": 1
+      },
+      "exit_country_evidence": {
+        "attempts": [
+          {
+            "curl_exit": 97,
+            "elapsed_ms": 5054.9,
+            "endpoint": "cloudflare-trace",
+            "http_status": null,
+            "reason": "socks-connection-failed"
+          }
+        ],
+        "checked_at": "2026-12-04T12:10:22.903791+00:00",
+        "country": null,
+        "observations": [],
+        "reason": "required-exit-country-unconfirmed-inconclusive"
+      },
+      "id": "6297a0b5c653e97bde6501e2a5a3e9662919625ede6f1d8df0467e04790400f4",
+      "latency_checks": [],
+      "latency_samples_ms": [],
+      "median_latency": null,
+      "outcome": "inconclusive",
+      "protocol": "hysteria2",
+      "qualified": false,
+      "rejection_reasons": [
+        "required-exit-country-unconfirmed-inconclusive"
+      ],
+      "services": {
+        "chatgpt": {
+          "attempts": 0,
+          "evidence": [],
+          "passed": 0,
+          "reasons": []
+        },
+        "instagram": {
+          "attempts": 0,
+          "evidence": [],
+          "passed": 0,
+          "reasons": []
+        },
+        "spotify": {
+          "attempts": 0,
+          "evidence": [],
+          "passed": 0,
+          "reasons": []
+        },
+        "youtube": {
+          "attempts": 0,
+          "evidence": [],
+          "passed": 0,
+          "reasons": []
+        }
+      },
+      "tested_server_ip": "172.236.139.236",
+      "upstream_rank": 72
+    },
+    {
+      "attempted_address_count": 1,
+      "endpoint_attempts": [
+        {
+          "address_id": "647fe7308f4e3961",
+          "attempt": 1,
+          "engine_errors": {
+            "timeout": 1
+          },
+          "https_response": false,
+          "rejection_reasons": [
+            "required-exit-country-unconfirmed-inconclusive"
+          ]
+        }
+      ],
+      "engine_errors": {
+        "timeout": 1
+      },
+      "exit_country_evidence": {
+        "attempts": [
+          {
+            "curl_exit": 97,
+            "elapsed_ms": 5039.9,
+            "endpoint": "cloudflare-trace",
+            "http_status": null,
+            "reason": "socks-connection-failed"
+          }
+        ],
+        "checked_at": "2026-12-04T12:10:24.699130+00:00",
+        "country": null,
+        "observations": [],
+        "reason": "required-exit-country-unconfirmed-inconclusive"
+      },
+      "id": "0932924ff216772b221d020357fbf884cf932654ca4618c3cdfbd8b66fa413d1",
+      "latency_checks": [],
+      "latency_samples_ms": [],
+      "median_latency": null,
+      "outcome": "inconclusive",
+      "protocol": "shadowsocks",
+      "qualified": false,
+      "rejection_reasons": [
+        "required-exit-country-unconfirmed-inconclusive"
+      ],
+      "services": {
+        "chatgpt": {
+          "attempts": 0,
+          "evidence": [],
+          "passed": 0,
+          "reasons": []
+        },
+        "instagram": {
+          "attempts": 0,
+          "evidence": [],
+          "passed": 0,
+          "reasons": []
+        },
+        "spotify": {
+          "attempts": 0,
+          "evidence": [],
+          "passed": 0,
+          "reasons": []
+        },
+        "youtube": {
+          "attempts": 0,
+          "evidence": [],
+          "passed": 0,
+          "reasons": []
+        }
+      },
+      "tested_server_ip": "147.78.0.182",
+      "upstream_rank": 73
+    },
+    {
+      "attempted_address_count": 1,
+      "endpoint_attempts": [
+        {
+          "address_id": "a429d4609b6b9fb5",
+          "attempt": 1,
+          "engine_errors": {
+            "timeout": 1
+          },
+          "https_response": false,
+          "rejection_reasons": [
+            "required-exit-country-unconfirmed-inconclusive"
+          ]
+        }
+      ],
+      "engine_errors": {
+        "timeout": 1
+      },
+      "exit_country_evidence": {
+        "attempts": [
+          {
+            "curl_exit": 97,
+            "elapsed_ms": 5031.9,
+            "endpoint": "cloudflare-trace",
+            "http_status": null,
+            "reason": "socks-connection-failed"
+          }
+        ],
+        "checked_at": "2026-12-04T12:10:26.673627+00:00",
+        "country": null,
+        "observations": [],
+        "reason": "required-exit-country-unconfirmed-inconclusive"
+      },
+      "id": "23f62db80d60342bc7bed1ca7e184599915075413538cf9d936c0077522d19ea",
+      "latency_checks": [],
+      "latency_samples_ms": [],
+      "median_latency": null,
+      "outcome": "inconclusive",
+      "protocol": "trojan",
+      "qualified": false,
+      "rejection_reasons": [
+        "required-exit-country-unconfirmed-inconclusive"
+      ],
+      "services": {
+        "chatgpt": {
+          "attempts": 0,
+          "evidence": [],
+          "passed": 0,
+          "reasons": []
+        },
+        "instagram": {
+          "attempts": 0,
+          "evidence": [],
+          "passed": 0,
+          "reasons": []
+        },
+        "spotify": {
+          "attempts": 0,
+          "evidence": [],
+          "passed": 0,
+          "reasons": []
+        },
+        "youtube": {
+          "attempts": 0,
+          "evidence": [],
+          "passed": 0,
+          "reasons": []
+        }
+      },
+      "tested_server_ip": "18.157.204.135",
+      "upstream_rank": 74
+    },
+    {
+      "attempted_address_count": 1,
+      "endpoint_attempts": [
+        {
+          "address_id": "c325570ec449c166",
+          "attempt": 1,
+          "engine_errors": {
+            "timeout": 1
+          },
+          "https_response": false,
+          "rejection_reasons": [
+            "required-exit-country-unconfirmed-inconclusive"
+          ]
+        }
+      ],
+      "engine_errors": {
+        "timeout": 1
+      },
+      "exit_country_evidence": {
+        "attempts": [
+          {
+            "curl_exit": 97,
+            "elapsed_ms": 5047.5,
+            "endpoint": "cloudflare-trace",
+            "http_status": null,
+            "reason": "socks-connection-failed"
+          }
+        ],
+        "checked_at": "2026-12-04T12:10:27.253626+00:00",
+        "country": null,
+        "observations": [],
+        "reason": "required-exit-country-unconfirmed-inconclusive"
+      },
+      "id": "27feee1db9d15639014d4ab4eba6f54ee1fed61821996d848f46d7d97d37b106",
+      "latency_checks": [],
+      "latency_samples_ms": [],
+      "median_latency": null,
+      "outcome": "inconclusive",
+      "protocol": "socks",
+      "qualified": false,
+      "rejection_reasons": [
+        "required-exit-country-unconfirmed-inconclusive"
+      ],
+      "services": {
+        "chatgpt": {
+          "attempts": 0,
+          "evidence": [],
+          "passed": 0,
+          "reasons": []
+        },
+        "instagram": {
+          "attempts": 0,
+          "evidence": [],
+          "passed": 0,
+          "reasons": []
+        },
+        "spotify": {
+          "attempts": 0,
+          "evidence": [],
+          "passed": 0,
+          "reasons": []
+        },
+        "youtube": {
+          "attempts": 0,
+          "evidence": [],
+          "passed": 0,
+          "reasons": []
+        }
+      },
+      "tested_server_ip": "101.36.104.239",
+      "upstream_rank": 75
+    },
+    {
+      "attempted_address_count": 1,
+      "endpoint_attempts": [
+        {
+          "address_id": "6a97621aadfa8e5f",
+          "attempt": 1,
+          "engine_errors": {
+            "timeout": 1
+          },
+          "https_response": false,
+          "rejection_reasons": [
+            "required-exit-country-unconfirmed-inconclusive"
+          ]
+        }
+      ],
+      "engine_errors": {
+        "timeout": 1
+      },
+      "exit_country_evidence": {
+        "attempts": [
+          {
+            "curl_exit": 97,
+            "elapsed_ms": 5050.6,
+            "endpoint": "cloudflare-trace",
+            "http_status": null,
+            "reason": "socks-connection-failed"
+          }
+        ],
+        "checked_at": "2026-12-04T12:10:28.092960+00:00",
+        "country": null,
+        "observations": [],
+        "reason": "required-exit-country-unconfirmed-inconclusive"
+      },
+      "id": "0b631db82fc01ac4e583070a0f732a2ca2f786094d6ef2d36f7c2725fe2c7dfc",
+      "latency_checks": [],
+      "latency_samples_ms": [],
+      "median_latency": null,
+      "outcome": "inconclusive",
+      "protocol": "vless",
+      "qualified": false,
+      "rejection_reasons": [
+        "required-exit-country-unconfirmed-inconclusive"
+      ],
+      "services": {
+        "chatgpt": {
+          "attempts": 0,
+          "evidence": [],
+          "passed": 0,
+          "reasons": []
+        },
+        "instagram": {
+          "attempts": 0,
+          "evidence": [],
+          "passed": 0,
+          "reasons": []
+        },
+        "spotify": {
+          "attempts": 0,
+          "evidence": [],
+          "passed": 0,
+          "reasons": []
+        },
+        "youtube": {
+          "attempts": 0,
+          "evidence": [],
+          "passed": 0,
+          "reasons": []
+        }
+      },
+      "tested_server_ip": "51.15.16.68",
+      "upstream_rank": 76
+    },
+    {
+      "attempted_address_count": 2,
+      "endpoint_attempts": [
+        {
+          "address_id": "30c9197ad7f137a5",
+          "attempt": 1,
+          "engine_errors": {
+            "unclassified-error": 1
+          },
+          "https_response": false,
+          "rejection_reasons": [
+            "required-exit-country-unconfirmed-inconclusive"
+          ]
+        },
+        {
+          "address_id": "622af344923cdbb5",
+          "attempt": 2,
+          "engine_errors": {},
+          "https_response": false,
+          "rejection_reasons": [
+            "required-exit-country-unconfirmed-inconclusive"
+          ]
+        }
+      ],
+      "engine_errors": {},
+      "exit_country_evidence": {
+        "attempts": [
+          {
+            "curl_exit": 28,
+            "elapsed_ms": 5235.1,
+            "endpoint": "cloudflare-trace",
+            "http_status": null,
+            "reason": "proxy-request-timeout"
+          }
+        ],
+        "checked_at": "2026-12-04T12:10:35.488704+00:00",
+        "country": null,
+        "observations": [],
+        "reason": "required-exit-country-unconfirmed-inconclusive"
+      },
+      "id": "3aa4dae5063a3e369897284589a439fcc216bddf55ccd268fc0f248575f5bcce",
+      "latency_checks": [],
+      "latency_samples_ms": [],
+      "median_latency": null,
+      "outcome": "inconclusive",
+      "protocol": "vmess",
+      "qualified": false,
+      "rejection_reasons": [
+        "required-exit-country-unconfirmed-inconclusive"
+      ],
+      "services": {
+        "chatgpt": {
+          "attempts": 0,
+          "evidence": [],
+          "passed": 0,
+          "reasons": []
+        },
+        "instagram": {
+          "attempts": 0,
+          "evidence": [],
+          "passed": 0,
+          "reasons": []
+        },
+        "spotify": {
+          "attempts": 0,
+          "evidence": [],
+          "passed": 0,
+          "reasons": []
+        },
+        "youtube": {
+          "attempts": 0,
+          "evidence": [],
+          "passed": 0,
+          "reasons": []
+        }
+      },
+      "tested_server_ip": "204.28.128.85",
       "upstream_rank": 77
     },
     {
@@ -5514,13 +5551,13 @@
         "attempts": [
           {
             "curl_exit": 0,
-            "elapsed_ms": 2527.1,
+            "elapsed_ms": 2064.7,
             "endpoint": "cloudflare-trace",
             "http_status": 200,
             "reason": "ok"
           }
         ],
-        "checked_at": "2026-12-04T11:12:16.760768+00:00",
+        "checked_at": "2026-12-04T12:10:28.819912+00:00",
         "country": "AU",
         "observations": [
           {
@@ -5574,36 +5611,32 @@
       "attempted_address_count": 1,
       "endpoint_attempts": [
         {
-          "address_id": "dc879abc930d1a73",
+          "address_id": "8b7d7da4adebf92f",
           "attempt": 1,
-          "engine_errors": {
-            "timeout": 1
-          },
+          "engine_errors": {},
           "https_response": false,
           "rejection_reasons": [
             "required-exit-country-unconfirmed-inconclusive"
           ]
         }
       ],
-      "engine_errors": {
-        "timeout": 1
-      },
+      "engine_errors": {},
       "exit_country_evidence": {
         "attempts": [
           {
-            "curl_exit": 97,
-            "elapsed_ms": 5050.7,
+            "curl_exit": 28,
+            "elapsed_ms": 5066.9,
             "endpoint": "cloudflare-trace",
             "http_status": null,
-            "reason": "socks-connection-failed"
+            "reason": "proxy-request-timeout"
           }
         ],
-        "checked_at": "2026-12-04T11:12:19.312826+00:00",
+        "checked_at": "2026-12-04T12:10:32.457451+00:00",
         "country": null,
         "observations": [],
         "reason": "required-exit-country-unconfirmed-inconclusive"
       },
-      "id": "d5ca3b6aee583967f9725505f5e1da4340b4ee9a13e088c6add1dbc16569c4fd",
+      "id": "3e100a1b899cda3b7214977aefb154551ab13643f329cb2a989dd641e8caf8d7",
       "latency_checks": [],
       "latency_samples_ms": [],
       "median_latency": null,
@@ -5639,17 +5672,17 @@
           "reasons": []
         }
       },
-      "tested_server_ip": "8.211.154.126",
+      "tested_server_ip": "87.107.40.12",
       "upstream_rank": 79
     },
     {
       "attempted_address_count": 1,
       "endpoint_attempts": [
         {
-          "address_id": "c8ff5b8153233ae2",
+          "address_id": "4277a5602fe192fb",
           "attempt": 1,
           "engine_errors": {
-            "tls-handshake-failed": 1
+            "timeout": 1
           },
           "https_response": false,
           "rejection_reasons": [
@@ -5658,24 +5691,24 @@
         }
       ],
       "engine_errors": {
-        "tls-handshake-failed": 1
+        "timeout": 1
       },
       "exit_country_evidence": {
         "attempts": [
           {
             "curl_exit": 97,
-            "elapsed_ms": 120.5,
+            "elapsed_ms": 5051.6,
             "endpoint": "cloudflare-trace",
             "http_status": null,
             "reason": "socks-connection-failed"
           }
         ],
-        "checked_at": "2026-12-04T11:12:15.964609+00:00",
+        "checked_at": "2026-12-04T12:10:33.284271+00:00",
         "country": null,
         "observations": [],
         "reason": "required-exit-country-unconfirmed-inconclusive"
       },
-      "id": "0bbd46145ea329279a67a5038632f16ef1a6e72931c46b76cdbe3d2254bff1b6",
+      "id": "66521f9e87fb2e65b20512a4a7892a750c9cba082baf8b811ad843eacf4931b1",
       "latency_checks": [],
       "latency_samples_ms": [],
       "median_latency": null,
@@ -5711,17 +5744,17 @@
           "reasons": []
         }
       },
-      "tested_server_ip": "190.93.246.57",
+      "tested_server_ip": "86.38.247.109",
       "upstream_rank": 80
     },
     {
       "attempted_address_count": 1,
       "endpoint_attempts": [
         {
-          "address_id": "52cf92976b3a3948",
+          "address_id": "4ff45bccf32d21fa",
           "attempt": 1,
           "engine_errors": {
-            "connection-refused": 1
+            "timeout": 1
           },
           "https_response": false,
           "rejection_reasons": [
@@ -5730,24 +5763,24 @@
         }
       ],
       "engine_errors": {
-        "connection-refused": 1
+        "timeout": 1
       },
       "exit_country_evidence": {
         "attempts": [
           {
             "curl_exit": 97,
-            "elapsed_ms": 105.4,
+            "elapsed_ms": 5051.7,
             "endpoint": "cloudflare-trace",
             "http_status": null,
             "reason": "socks-connection-failed"
           }
         ],
-        "checked_at": "2026-12-04T11:12:16.204829+00:00",
+        "checked_at": "2026-12-04T12:10:34.010519+00:00",
         "country": null,
         "observations": [],
         "reason": "required-exit-country-unconfirmed-inconclusive"
       },
-      "id": "1cb9b5050044dbb649e951ebbef30ba126d28dad3abe108820d626f3ba166992",
+      "id": "2ad2dd26c1dc6aafd854fa7502d2f25fd40c95e2a83317d7cf7d2fb598ea064e",
       "latency_checks": [],
       "latency_samples_ms": [],
       "median_latency": null,
@@ -5783,39 +5816,43 @@
           "reasons": []
         }
       },
-      "tested_server_ip": "78.142.217.197",
+      "tested_server_ip": "45.77.108.57",
       "upstream_rank": 81
     },
     {
       "attempted_address_count": 1,
       "endpoint_attempts": [
         {
-          "address_id": "3c906ae569473bdc",
+          "address_id": "3c6665bd8d415556",
           "attempt": 1,
-          "engine_errors": {},
+          "engine_errors": {
+            "unclassified-error": 1
+          },
           "https_response": false,
           "rejection_reasons": [
             "required-exit-country-unconfirmed-inconclusive"
           ]
         }
       ],
-      "engine_errors": {},
+      "engine_errors": {
+        "unclassified-error": 1
+      },
       "exit_country_evidence": {
         "attempts": [
           {
             "curl_exit": 28,
-            "elapsed_ms": 5187.9,
+            "elapsed_ms": 5240.3,
             "endpoint": "cloudflare-trace",
             "http_status": null,
             "reason": "proxy-request-timeout"
           }
         ],
-        "checked_at": "2026-12-04T11:12:21.526496+00:00",
+        "checked_at": "2026-12-04T12:10:37.835076+00:00",
         "country": null,
         "observations": [],
         "reason": "required-exit-country-unconfirmed-inconclusive"
       },
-      "id": "0b4ca6274c8ab9ad588e4ad5dcbb68cf668d73dd81b2830f62ecd49908386c23",
+      "id": "0b93557fd285686404e1e74c197996c812ea55d85cda71755b3fe308fb77a3b9",
       "latency_checks": [],
       "latency_samples_ms": [],
       "median_latency": null,
@@ -5851,62 +5888,51 @@
           "reasons": []
         }
       },
-      "tested_server_ip": "178.250.242.28",
+      "tested_server_ip": "46.243.234.75",
       "upstream_rank": 82
     },
     {
-      "attempted_address_count": 2,
+      "attempted_address_count": 1,
       "endpoint_attempts": [
         {
-          "address_id": "ad675cbd49aa6d46",
+          "address_id": "157d8bd3bcae590d",
           "attempt": 1,
-          "engine_errors": {},
+          "engine_errors": {
+            "connection-refused": 1
+          },
           "https_response": false,
           "rejection_reasons": [
-            "observed-exit-country-mismatch"
-          ]
-        },
-        {
-          "address_id": "06f413c689f0e99f",
-          "attempt": 2,
-          "engine_errors": {},
-          "https_response": false,
-          "rejection_reasons": [
-            "observed-exit-country-mismatch"
+            "required-exit-country-unconfirmed-inconclusive"
           ]
         }
       ],
-      "engine_errors": {},
+      "engine_errors": {
+        "connection-refused": 1
+      },
       "exit_country_evidence": {
         "attempts": [
           {
-            "curl_exit": 0,
-            "elapsed_ms": 4052.7,
+            "curl_exit": 97,
+            "elapsed_ms": 1197.8,
             "endpoint": "cloudflare-trace",
-            "http_status": 200,
-            "reason": "ok"
+            "http_status": null,
+            "reason": "socks-connection-failed"
           }
         ],
-        "checked_at": "2026-12-04T11:12:24.237789+00:00",
-        "country": "US",
-        "observations": [
-          {
-            "country": "US",
-            "ip": "107.175.54.116",
-            "source": "cloudflare-trace"
-          }
-        ],
-        "reason": "observed-exit-country-mismatch"
+        "checked_at": "2026-12-04T12:10:34.620301+00:00",
+        "country": null,
+        "observations": [],
+        "reason": "required-exit-country-unconfirmed-inconclusive"
       },
-      "id": "ce19a2d064825bad6caa06fbec680ad36dda48fc4f7d13ad7d4d9ec86a28bce1",
+      "id": "a3dc81df275acf4ac1a9e192362735ffa4c126207418cc7b9673febd3d12b2e5",
       "latency_checks": [],
       "latency_samples_ms": [],
       "median_latency": null,
-      "outcome": "fail",
+      "outcome": "inconclusive",
       "protocol": "vmess",
       "qualified": false,
       "rejection_reasons": [
-        "observed-exit-country-mismatch"
+        "required-exit-country-unconfirmed-inconclusive"
       ],
       "services": {
         "chatgpt": {
@@ -5934,7 +5960,7 @@
           "reasons": []
         }
       },
-      "tested_server_ip": "172.67.190.164",
+      "tested_server_ip": "65.21.61.192",
       "upstream_rank": 83
     },
     {
@@ -5959,13 +5985,13 @@
         "attempts": [
           {
             "curl_exit": 97,
-            "elapsed_ms": 288.5,
+            "elapsed_ms": 303.3,
             "endpoint": "cloudflare-trace",
             "http_status": null,
             "reason": "socks-connection-failed"
           }
         ],
-        "checked_at": "2026-12-04T11:12:17.721266+00:00",
+        "checked_at": "2026-12-04T12:10:35.031381+00:00",
         "country": null,
         "observations": [],
         "reason": "required-exit-country-unconfirmed-inconclusive"
@@ -6013,7 +6039,7 @@
       "attempted_address_count": 1,
       "endpoint_attempts": [
         {
-          "address_id": "5bce7d68ffec67c5",
+          "address_id": "4141e52249b78e3f",
           "attempt": 1,
           "engine_errors": {
             "timeout": 1
@@ -6031,18 +6057,18 @@
         "attempts": [
           {
             "curl_exit": 97,
-            "elapsed_ms": 5051.5,
+            "elapsed_ms": 5050.6,
             "endpoint": "cloudflare-trace",
             "http_status": null,
             "reason": "socks-connection-failed"
           }
         ],
-        "checked_at": "2026-12-04T11:12:22.909035+00:00",
+        "checked_at": "2026-12-04T12:10:39.803365+00:00",
         "country": null,
         "observations": [],
         "reason": "required-exit-country-unconfirmed-inconclusive"
       },
-      "id": "02434d8fb1e41b863a6cca7d5821bf2668cd21691995e12349569511d3ddfe86",
+      "id": "6a7d523bda49c8823fda520b3db983a2012e92a4ef2512df586e7a2d0d1dcd05",
       "latency_checks": [],
       "latency_samples_ms": [],
       "median_latency": null,
@@ -6078,17 +6104,17 @@
           "reasons": []
         }
       },
-      "tested_server_ip": "137.74.119.18",
+      "tested_server_ip": "54.36.174.140",
       "upstream_rank": 85
     },
     {
       "attempted_address_count": 1,
       "endpoint_attempts": [
         {
-          "address_id": "114410a4fe0a2328",
+          "address_id": "42290d11c3dd36c8",
           "attempt": 1,
           "engine_errors": {
-            "timeout": 1
+            "unclassified-error": 1
           },
           "https_response": false,
           "rejection_reasons": [
@@ -6097,24 +6123,24 @@
         }
       ],
       "engine_errors": {
-        "timeout": 1
+        "unclassified-error": 1
       },
       "exit_country_evidence": {
         "attempts": [
           {
-            "curl_exit": 97,
-            "elapsed_ms": 5053.8,
+            "curl_exit": 28,
+            "elapsed_ms": 5053.5,
             "endpoint": "cloudflare-trace",
             "http_status": null,
-            "reason": "socks-connection-failed"
+            "reason": "proxy-request-timeout"
           }
         ],
-        "checked_at": "2026-12-04T11:12:24.552860+00:00",
+        "checked_at": "2026-12-04T12:10:40.223921+00:00",
         "country": null,
         "observations": [],
         "reason": "required-exit-country-unconfirmed-inconclusive"
       },
-      "id": "0e448e66790ac015028647c43d58f656a552c8ab5f808f166beb764e01d9e880",
+      "id": "0676399497fb59e38d6327e85a82f8320d4576e249767beba90068f288c822fe",
       "latency_checks": [],
       "latency_samples_ms": [],
       "median_latency": null,
@@ -6150,14 +6176,14 @@
           "reasons": []
         }
       },
-      "tested_server_ip": "217.217.222.230",
+      "tested_server_ip": "104.18.218.118",
       "upstream_rank": 86
     },
     {
       "attempted_address_count": 1,
       "endpoint_attempts": [
         {
-          "address_id": "5ec45ed20ed44157",
+          "address_id": "aa4954107ca875f5",
           "attempt": 1,
           "engine_errors": {
             "timeout": 1
@@ -6175,18 +6201,18 @@
         "attempts": [
           {
             "curl_exit": 97,
-            "elapsed_ms": 5055.6,
+            "elapsed_ms": 5050.4,
             "endpoint": "cloudflare-trace",
             "http_status": null,
             "reason": "socks-connection-failed"
           }
         ],
-        "checked_at": "2026-12-04T11:12:26.721871+00:00",
+        "checked_at": "2026-12-04T12:10:40.677015+00:00",
         "country": null,
         "observations": [],
         "reason": "required-exit-country-unconfirmed-inconclusive"
       },
-      "id": "1fd44d98b14b3da1f1c101ec49c6c548e4c9d78adfadd6f2d4a1de8f0a756508",
+      "id": "2e570519292d8a1bacd4dc3eabd6d9d81489f671850c8eb8a0b410c8fa7d19dc",
       "latency_checks": [],
       "latency_samples_ms": [],
       "median_latency": null,
@@ -6222,39 +6248,43 @@
           "reasons": []
         }
       },
-      "tested_server_ip": "203.76.123.6",
+      "tested_server_ip": "134.19.149.8",
       "upstream_rank": 87
     },
     {
       "attempted_address_count": 1,
       "endpoint_attempts": [
         {
-          "address_id": "a505cf6e35e3cc7b",
+          "address_id": "6934c35a48d2eefe",
           "attempt": 1,
-          "engine_errors": {},
+          "engine_errors": {
+            "timeout": 1
+          },
           "https_response": false,
           "rejection_reasons": [
             "required-exit-country-unconfirmed-inconclusive"
           ]
         }
       ],
-      "engine_errors": {},
+      "engine_errors": {
+        "timeout": 1
+      },
       "exit_country_evidence": {
         "attempts": [
           {
-            "curl_exit": 28,
-            "elapsed_ms": 5120.6,
+            "curl_exit": 97,
+            "elapsed_ms": 5054.4,
             "endpoint": "cloudflare-trace",
             "http_status": null,
-            "reason": "proxy-request-timeout"
+            "reason": "socks-connection-failed"
           }
         ],
-        "checked_at": "2026-12-04T11:12:28.164903+00:00",
+        "checked_at": "2026-12-04T12:10:43.016373+00:00",
         "country": null,
         "observations": [],
         "reason": "required-exit-country-unconfirmed-inconclusive"
       },
-      "id": "0c216ef9a67f4cc12a660c8b5c5648d15f471b800c0eb8c086b17e22cd1149ab",
+      "id": "0e3199dd123ef42b5d2e31470790394a15000178315f013427a4cf3bedcfba51",
       "latency_checks": [],
       "latency_samples_ms": [],
       "median_latency": null,
@@ -6290,17 +6320,17 @@
           "reasons": []
         }
       },
-      "tested_server_ip": "2.27.244.54",
+      "tested_server_ip": "139.162.106.241",
       "upstream_rank": 88
     },
     {
       "attempted_address_count": 1,
       "endpoint_attempts": [
         {
-          "address_id": "19db35e7c2656c99",
+          "address_id": "462e31dcf51deac3",
           "attempt": 1,
           "engine_errors": {
-            "timeout": 1
+            "unclassified-error": 1
           },
           "https_response": false,
           "rejection_reasons": [
@@ -6309,24 +6339,24 @@
         }
       ],
       "engine_errors": {
-        "timeout": 1
+        "unclassified-error": 1
       },
       "exit_country_evidence": {
         "attempts": [
           {
             "curl_exit": 28,
-            "elapsed_ms": 5051.7,
+            "elapsed_ms": 5099.7,
             "endpoint": "cloudflare-trace",
             "http_status": null,
             "reason": "proxy-request-timeout"
           }
         ],
-        "checked_at": "2026-12-04T11:12:29.429164+00:00",
+        "checked_at": "2026-12-04T12:10:45.042376+00:00",
         "country": null,
         "observations": [],
         "reason": "required-exit-country-unconfirmed-inconclusive"
       },
-      "id": "d2ea8be1b8694a0813167a9140291c5b93d2858a2ee5cb398035a178218ee75d",
+      "id": "a531b9e27d6fa59ea7376b7dd666d7b425925a0d52d35c2f1ca0169bd50b3155",
       "latency_checks": [],
       "latency_samples_ms": [],
       "median_latency": null,
@@ -6362,17 +6392,17 @@
           "reasons": []
         }
       },
-      "tested_server_ip": "152.67.8.205",
+      "tested_server_ip": "192.9.250.241",
       "upstream_rank": 89
     },
     {
       "attempted_address_count": 1,
       "endpoint_attempts": [
         {
-          "address_id": "3b97791d0120df67",
+          "address_id": "25dccd33a0f6c67c",
           "attempt": 1,
           "engine_errors": {
-            "timeout": 1
+            "tls-handshake-failed": 1
           },
           "https_response": false,
           "rejection_reasons": [
@@ -6381,24 +6411,24 @@
         }
       ],
       "engine_errors": {
-        "timeout": 1
+        "tls-handshake-failed": 1
       },
       "exit_country_evidence": {
         "attempts": [
           {
             "curl_exit": 97,
-            "elapsed_ms": 5080.3,
+            "elapsed_ms": 1371.0,
             "endpoint": "cloudflare-trace",
             "http_status": null,
             "reason": "socks-connection-failed"
           }
         ],
-        "checked_at": "2026-12-04T11:12:29.770074+00:00",
+        "checked_at": "2026-12-04T12:10:41.733929+00:00",
         "country": null,
         "observations": [],
         "reason": "required-exit-country-unconfirmed-inconclusive"
       },
-      "id": "e8b65150af59a4599c37d77c6132d2d3b89c5651dbec564525fe911501bc1b5e",
+      "id": "f8a3a10fe984638361fe986229210c6e6f842587a94a235118aca90abef0cc6d",
       "latency_checks": [],
       "latency_samples_ms": [],
       "median_latency": null,
@@ -6434,43 +6464,39 @@
           "reasons": []
         }
       },
-      "tested_server_ip": "193.233.248.38",
+      "tested_server_ip": "195.133.24.124",
       "upstream_rank": 90
     },
     {
       "attempted_address_count": 1,
       "endpoint_attempts": [
         {
-          "address_id": "fe020cf31698152a",
+          "address_id": "9056379bcd35b52a",
           "attempt": 1,
-          "engine_errors": {
-            "timeout": 1
-          },
+          "engine_errors": {},
           "https_response": false,
           "rejection_reasons": [
             "required-exit-country-unconfirmed-inconclusive"
           ]
         }
       ],
-      "engine_errors": {
-        "timeout": 1
-      },
+      "engine_errors": {},
       "exit_country_evidence": {
         "attempts": [
           {
-            "curl_exit": 97,
-            "elapsed_ms": 5050.9,
+            "curl_exit": 28,
+            "elapsed_ms": 5066.2,
             "endpoint": "cloudflare-trace",
             "http_status": null,
-            "reason": "socks-connection-failed"
+            "reason": "proxy-request-timeout"
           }
         ],
-        "checked_at": "2026-12-04T11:12:31.911642+00:00",
+        "checked_at": "2026-12-04T12:10:45.879069+00:00",
         "country": null,
         "observations": [],
         "reason": "required-exit-country-unconfirmed-inconclusive"
       },
-      "id": "03510953f921f392dbcd637c2e0110fdd1c35be7574f8fd3373a238c0fc44875",
+      "id": "85e1f67eb55dd529754aee4bcd2603042f4964456f334dd69d48b65e2f3bd3cd",
       "latency_checks": [],
       "latency_samples_ms": [],
       "median_latency": null,
@@ -6506,43 +6532,39 @@
           "reasons": []
         }
       },
-      "tested_server_ip": "37.19.211.114",
+      "tested_server_ip": "13.135.247.233",
       "upstream_rank": 91
     },
     {
       "attempted_address_count": 1,
       "endpoint_attempts": [
         {
-          "address_id": "794b3391babba6dc",
+          "address_id": "525f19e6a7e12795",
           "attempt": 1,
-          "engine_errors": {
-            "timeout": 1
-          },
+          "engine_errors": {},
           "https_response": false,
           "rejection_reasons": [
             "required-exit-country-unconfirmed-inconclusive"
           ]
         }
       ],
-      "engine_errors": {
-        "timeout": 1
-      },
+      "engine_errors": {},
       "exit_country_evidence": {
         "attempts": [
           {
-            "curl_exit": 97,
-            "elapsed_ms": 5052.0,
+            "curl_exit": 28,
+            "elapsed_ms": 5238.8,
             "endpoint": "cloudflare-trace",
             "http_status": null,
-            "reason": "socks-connection-failed"
+            "reason": "proxy-request-timeout"
           }
         ],
-        "checked_at": "2026-12-04T11:12:33.356907+00:00",
+        "checked_at": "2026-12-04T12:10:47.113828+00:00",
         "country": null,
         "observations": [],
         "reason": "required-exit-country-unconfirmed-inconclusive"
       },
-      "id": "1fdb89c4e386ba58e0fb82bbe7f019f995646e3d8c65d7f8a4eae444f6647232",
+      "id": "13d9a0e287ac5f393f10e4d20e3eebd2af046f9b1324a6fd47f829a3bc5bb61f",
       "latency_checks": [],
       "latency_samples_ms": [],
       "median_latency": null,
@@ -6578,17 +6600,17 @@
           "reasons": []
         }
       },
-      "tested_server_ip": "18.199.36.179",
+      "tested_server_ip": "104.21.8.63",
       "upstream_rank": 92
     },
     {
       "attempted_address_count": 1,
       "endpoint_attempts": [
         {
-          "address_id": "9811f828910d0e18",
+          "address_id": "3e8f5d7491bb268e",
           "attempt": 1,
           "engine_errors": {
-            "connection-reset": 1
+            "timeout": 1
           },
           "https_response": false,
           "rejection_reasons": [
@@ -6597,24 +6619,24 @@
         }
       ],
       "engine_errors": {
-        "connection-reset": 1
+        "timeout": 1
       },
       "exit_country_evidence": {
         "attempts": [
           {
             "curl_exit": 97,
-            "elapsed_ms": 172.5,
+            "elapsed_ms": 5054.6,
             "endpoint": "cloudflare-trace",
             "http_status": null,
             "reason": "socks-connection-failed"
           }
         ],
-        "checked_at": "2026-12-04T11:12:29.738398+00:00",
+        "checked_at": "2026-12-04T12:10:48.209077+00:00",
         "country": null,
         "observations": [],
         "reason": "required-exit-country-unconfirmed-inconclusive"
       },
-      "id": "20687721e16d7b893e7bdab35910ed1194a4ccf80d8432f503a77ca206b414b2",
+      "id": "2eaee295b6e200b78d56c3ddea4908f93978afde6a8df2e5d3d2009e68ec5a18",
       "latency_checks": [],
       "latency_samples_ms": [],
       "median_latency": null,
@@ -6650,17 +6672,28 @@
           "reasons": []
         }
       },
-      "tested_server_ip": "217.154.13.220",
+      "tested_server_ip": "88.247.171.120",
       "upstream_rank": 93
     },
     {
-      "attempted_address_count": 1,
+      "attempted_address_count": 2,
       "endpoint_attempts": [
         {
-          "address_id": "7e31a51c7e656422",
+          "address_id": "9bdd010375e80233",
           "attempt": 1,
           "engine_errors": {
-            "timeout": 1
+            "unclassified-error": 1
+          },
+          "https_response": false,
+          "rejection_reasons": [
+            "required-exit-country-unconfirmed-inconclusive"
+          ]
+        },
+        {
+          "address_id": "51dd50c91e266872",
+          "attempt": 2,
+          "engine_errors": {
+            "unclassified-error": 1
           },
           "https_response": false,
           "rejection_reasons": [
@@ -6669,24 +6702,24 @@
         }
       ],
       "engine_errors": {
-        "timeout": 1
+        "unclassified-error": 1
       },
       "exit_country_evidence": {
         "attempts": [
           {
-            "curl_exit": 97,
-            "elapsed_ms": 5053.4,
+            "curl_exit": 28,
+            "elapsed_ms": 5051.6,
             "endpoint": "cloudflare-trace",
             "http_status": null,
-            "reason": "socks-connection-failed"
+            "reason": "proxy-request-timeout"
           }
         ],
-        "checked_at": "2026-12-04T11:12:34.931423+00:00",
+        "checked_at": "2026-12-04T12:10:55.692133+00:00",
         "country": null,
         "observations": [],
         "reason": "required-exit-country-unconfirmed-inconclusive"
       },
-      "id": "12c41d4a77cc66bcd8633981a41b286eb0d7819c68c79b2e218a74fc05945215",
+      "id": "19a9d145f77e41f9c8b7692163b3bc54b1c0cdd424e6693cae9e033a2fa749eb",
       "latency_checks": [],
       "latency_samples_ms": [],
       "median_latency": null,
@@ -6722,87 +6755,24 @@
           "reasons": []
         }
       },
-      "tested_server_ip": "51.38.71.147",
+      "tested_server_ip": "172.67.209.29",
       "upstream_rank": 94
     },
     {
-      "attempted_address_count": 1,
+      "attempted_address_count": 2,
       "endpoint_attempts": [
         {
-          "address_id": "309f56a9173a60bc",
+          "address_id": "f94a57460fb5740f",
           "attempt": 1,
-          "engine_errors": {
-            "timeout": 1
-          },
+          "engine_errors": {},
           "https_response": false,
           "rejection_reasons": [
-            "required-exit-country-unconfirmed-inconclusive"
+            "observed-exit-country-mismatch"
           ]
-        }
-      ],
-      "engine_errors": {
-        "timeout": 1
-      },
-      "exit_country_evidence": {
-        "attempts": [
-          {
-            "curl_exit": 28,
-            "elapsed_ms": 5059.1,
-            "endpoint": "cloudflare-trace",
-            "http_status": null,
-            "reason": "proxy-request-timeout"
-          }
-        ],
-        "checked_at": "2026-12-04T11:12:34.964505+00:00",
-        "country": null,
-        "observations": [],
-        "reason": "required-exit-country-unconfirmed-inconclusive"
-      },
-      "id": "fface223fe663f363c0c01de52a5d7b51cdcd6294fbffc1844d9f19e45bfcb2a",
-      "latency_checks": [],
-      "latency_samples_ms": [],
-      "median_latency": null,
-      "outcome": "inconclusive",
-      "protocol": "vmess",
-      "qualified": false,
-      "rejection_reasons": [
-        "required-exit-country-unconfirmed-inconclusive"
-      ],
-      "services": {
-        "chatgpt": {
-          "attempts": 0,
-          "evidence": [],
-          "passed": 0,
-          "reasons": []
         },
-        "instagram": {
-          "attempts": 0,
-          "evidence": [],
-          "passed": 0,
-          "reasons": []
-        },
-        "spotify": {
-          "attempts": 0,
-          "evidence": [],
-          "passed": 0,
-          "reasons": []
-        },
-        "youtube": {
-          "attempts": 0,
-          "evidence": [],
-          "passed": 0,
-          "reasons": []
-        }
-      },
-      "tested_server_ip": "62.93.166.184",
-      "upstream_rank": 95
-    },
-    {
-      "attempted_address_count": 1,
-      "endpoint_attempts": [
         {
-          "address_id": "bb470a6b8daff532",
-          "attempt": 1,
+          "address_id": "9347f38a83dfcb08",
+          "attempt": 2,
           "engine_errors": {},
           "https_response": false,
           "rejection_reasons": [
@@ -6815,24 +6785,24 @@
         "attempts": [
           {
             "curl_exit": 0,
-            "elapsed_ms": 1107.0,
+            "elapsed_ms": 2432.7,
             "endpoint": "cloudflare-trace",
             "http_status": 200,
             "reason": "ok"
           }
         ],
-        "checked_at": "2026-12-04T11:12:33.412845+00:00",
-        "country": "US",
+        "checked_at": "2026-12-04T12:10:49.578493+00:00",
+        "country": "DE",
         "observations": [
           {
-            "country": "US",
-            "ip": "47.85.173.222",
+            "country": "DE",
+            "ip": "50.7.87.146",
             "source": "cloudflare-trace"
           }
         ],
         "reason": "observed-exit-country-mismatch"
       },
-      "id": "218c2c2ab6f9921313c37b1063d5992c29cee056166285e835ab68a00efea97d",
+      "id": "0821330671a5f005f33991030e2c94a35bd9bae23df89b3c5bfa79b483727838",
       "latency_checks": [],
       "latency_samples_ms": [],
       "median_latency": null,
@@ -6868,39 +6838,115 @@
           "reasons": []
         }
       },
-      "tested_server_ip": "47.85.173.222",
-      "upstream_rank": 96
+      "tested_server_ip": "189.74.106.188",
+      "upstream_rank": 95
     },
     {
       "attempted_address_count": 1,
       "endpoint_attempts": [
         {
-          "address_id": "ab39fa1a12444edd",
+          "address_id": "0c03fce3022564c9",
           "attempt": 1,
-          "engine_errors": {},
+          "engine_errors": {
+            "timeout": 1
+          },
           "https_response": false,
           "rejection_reasons": [
             "required-exit-country-unconfirmed-inconclusive"
           ]
         }
       ],
-      "engine_errors": {},
+      "engine_errors": {
+        "timeout": 1
+      },
       "exit_country_evidence": {
         "attempts": [
           {
-            "curl_exit": 28,
-            "elapsed_ms": 5126.1,
+            "curl_exit": 97,
+            "elapsed_ms": 5051.4,
             "endpoint": "cloudflare-trace",
             "http_status": null,
-            "reason": "proxy-request-timeout"
+            "reason": "socks-connection-failed"
           }
         ],
-        "checked_at": "2026-12-04T11:12:38.628736+00:00",
+        "checked_at": "2026-12-04T12:10:52.302429+00:00",
         "country": null,
         "observations": [],
         "reason": "required-exit-country-unconfirmed-inconclusive"
       },
-      "id": "056c52bf473eaa2ad5cf67931b2d1b93e75d19f2fecccdeb06e32cfb1e2009f5",
+      "id": "4d7ef93262eb9c59d1dc3f3f421d4434477fde8849295bd675e38540a1ae9205",
+      "latency_checks": [],
+      "latency_samples_ms": [],
+      "median_latency": null,
+      "outcome": "inconclusive",
+      "protocol": "vmess",
+      "qualified": false,
+      "rejection_reasons": [
+        "required-exit-country-unconfirmed-inconclusive"
+      ],
+      "services": {
+        "chatgpt": {
+          "attempts": 0,
+          "evidence": [],
+          "passed": 0,
+          "reasons": []
+        },
+        "instagram": {
+          "attempts": 0,
+          "evidence": [],
+          "passed": 0,
+          "reasons": []
+        },
+        "spotify": {
+          "attempts": 0,
+          "evidence": [],
+          "passed": 0,
+          "reasons": []
+        },
+        "youtube": {
+          "attempts": 0,
+          "evidence": [],
+          "passed": 0,
+          "reasons": []
+        }
+      },
+      "tested_server_ip": "47.250.135.244",
+      "upstream_rank": 96
+    },
+    {
+      "attempted_address_count": 1,
+      "endpoint_attempts": [
+        {
+          "address_id": "11ba1803c52248bb",
+          "attempt": 1,
+          "engine_errors": {
+            "timeout": 1
+          },
+          "https_response": false,
+          "rejection_reasons": [
+            "required-exit-country-unconfirmed-inconclusive"
+          ]
+        }
+      ],
+      "engine_errors": {
+        "timeout": 1
+      },
+      "exit_country_evidence": {
+        "attempts": [
+          {
+            "curl_exit": 97,
+            "elapsed_ms": 5048.9,
+            "endpoint": "cloudflare-trace",
+            "http_status": null,
+            "reason": "socks-connection-failed"
+          }
+        ],
+        "checked_at": "2026-12-04T12:10:53.339833+00:00",
+        "country": null,
+        "observations": [],
+        "reason": "required-exit-country-unconfirmed-inconclusive"
+      },
+      "id": "074d64a368c86aba723b13c6c11e341d0a718dd92ad0707288ee0897903098b9",
       "latency_checks": [],
       "latency_samples_ms": [],
       "median_latency": null,
@@ -6936,17 +6982,17 @@
           "reasons": []
         }
       },
-      "tested_server_ip": "156.38.168.58",
+      "tested_server_ip": "172.99.190.39",
       "upstream_rank": 97
     },
     {
       "attempted_address_count": 1,
       "endpoint_attempts": [
         {
-          "address_id": "837cf9a33dbf1ae0",
+          "address_id": "b92300c6f64e8ed8",
           "attempt": 1,
           "engine_errors": {
-            "unclassified-error": 1
+            "timeout": 1
           },
           "https_response": false,
           "rejection_reasons": [
@@ -6955,24 +7001,24 @@
         }
       ],
       "engine_errors": {
-        "unclassified-error": 1
+        "timeout": 1
       },
       "exit_country_evidence": {
         "attempts": [
           {
-            "curl_exit": 28,
-            "elapsed_ms": 5055.3,
+            "curl_exit": 97,
+            "elapsed_ms": 5055.8,
             "endpoint": "cloudflare-trace",
             "http_status": null,
-            "reason": "proxy-request-timeout"
+            "reason": "socks-connection-failed"
           }
         ],
-        "checked_at": "2026-12-04T11:12:38.883711+00:00",
+        "checked_at": "2026-12-04T12:10:54.721984+00:00",
         "country": null,
         "observations": [],
         "reason": "required-exit-country-unconfirmed-inconclusive"
       },
-      "id": "24a981779cbc3d1e179ba18faf8763da060ea2689df144e9e7b709b40751ee58",
+      "id": "26345283129e1c50f5d8b9cc6c6dafce5af105093e5e10fbfba70cc7e8e89bbe",
       "latency_checks": [],
       "latency_samples_ms": [],
       "median_latency": null,
@@ -7008,14 +7054,14 @@
           "reasons": []
         }
       },
-      "tested_server_ip": "162.4.84.241",
+      "tested_server_ip": "35.157.140.150",
       "upstream_rank": 98
     },
     {
       "attempted_address_count": 1,
       "endpoint_attempts": [
         {
-          "address_id": "52e6bf4bf196aaa5",
+          "address_id": "24e8941deb9e8d2e",
           "attempt": 1,
           "engine_errors": {
             "timeout": 1
@@ -7033,18 +7079,18 @@
         "attempts": [
           {
             "curl_exit": 97,
-            "elapsed_ms": 5052.8,
+            "elapsed_ms": 5051.7,
             "endpoint": "cloudflare-trace",
             "http_status": null,
             "reason": "socks-connection-failed"
           }
         ],
-        "checked_at": "2026-12-04T11:12:40.124427+00:00",
+        "checked_at": "2026-12-04T12:10:57.492295+00:00",
         "country": null,
         "observations": [],
         "reason": "required-exit-country-unconfirmed-inconclusive"
       },
-      "id": "20b1ebe4e5363154bd56a1d8a98f2751b5a2b00a1040a4a2a37e5a11cdb8a9ed",
+      "id": "2ee6def6f34ee912359650e332dd2ac91ac12fef27698e28f9685b5d973275ee",
       "latency_checks": [],
       "latency_samples_ms": [],
       "median_latency": null,
@@ -7080,43 +7126,39 @@
           "reasons": []
         }
       },
-      "tested_server_ip": "185.17.134.5",
+      "tested_server_ip": "137.59.195.198",
       "upstream_rank": 99
     },
     {
       "attempted_address_count": 1,
       "endpoint_attempts": [
         {
-          "address_id": "0de405ebb9ac03de",
+          "address_id": "0c2675dc27bc75bb",
           "attempt": 1,
-          "engine_errors": {
-            "timeout": 1
-          },
+          "engine_errors": {},
           "https_response": false,
           "rejection_reasons": [
             "required-exit-country-unconfirmed-inconclusive"
           ]
         }
       ],
-      "engine_errors": {
-        "timeout": 1
-      },
+      "engine_errors": {},
       "exit_country_evidence": {
         "attempts": [
           {
-            "curl_exit": 97,
-            "elapsed_ms": 5051.1,
+            "curl_exit": 28,
+            "elapsed_ms": 5140.9,
             "endpoint": "cloudflare-trace",
             "http_status": null,
-            "reason": "socks-connection-failed"
+            "reason": "proxy-request-timeout"
           }
         ],
-        "checked_at": "2026-12-04T11:12:40.154319+00:00",
+        "checked_at": "2026-12-04T12:10:58.620183+00:00",
         "country": null,
         "observations": [],
         "reason": "required-exit-country-unconfirmed-inconclusive"
       },
-      "id": "1772ad9d53ad58728d4c3cebba53d44377c35a81fca3f6773d9a5113c4ddfa34",
+      "id": "1e1c881863c743c1cb55863fd2982832bb8cbf45043d21bfcd06c3d3a36ce6fb",
       "latency_checks": [],
       "latency_samples_ms": [],
       "median_latency": null,
@@ -7152,7 +7194,7 @@
           "reasons": []
         }
       },
-      "tested_server_ip": "195.74.93.254",
+      "tested_server_ip": "144.31.119.115",
       "upstream_rank": 100
     }
   ],
@@ -7165,39 +7207,39 @@
     },
     "preliminary": {}
   },
-  "generated_at": "2026-12-04T11:12:40.268929+00:00",
+  "generated_at": "2026-12-04T12:10:58.780503+00:00",
   "input": {
-    "best50_digest": "1bc8379229e726fd579b358b2d0b4284549c2fb84e4822944f41f8180221c43b",
+    "best50_digest": "68c06ef76fdcff8e8d2ade84ef96b3fee9da24ad55b8de38f1a4a5a0c5c3a23b",
     "nodes": 100,
     "path": "origin/main Best50 + independent Serbia exploration",
     "regional_manifest": {
-      "digest": "1d8ebe36a9ca672ba2ad54fa53c64820c8928245efb1d613b2f7faa13758551f"
+      "digest": "4a8e754f01cde1ab6bb23830d4710c54672a585c000be055d42b6a9e7d781965"
     },
     "regional_summary": {
       "best50": 10,
       "browser_retry": 0,
       "candidate_cache": {
-        "available": 1910,
+        "available": 1999,
         "fallback_main_manifest": 0,
-        "fresh": 3590,
-        "offered": 1173,
-        "oldest_used_age_seconds": 83971.74132108688,
+        "fresh": 2924,
+        "offered": 1443,
+        "oldest_used_age_seconds": 80121.99759173393,
         "persistence": "saved",
         "status": "available",
         "stored": 2000,
-        "used": 46,
-        "youngest_used_age_seconds": 3842.757892847061
+        "used": 61,
+        "youngest_used_age_seconds": 3507.059719800949
       },
       "collected": 8000,
       "discovery": {
         "discovered_sources": 3,
         "exploration_replacements": 3,
-        "fetched_sources": 67,
+        "fetched_sources": 71,
         "rate_limited": false,
-        "source_failures": 5
+        "source_failures": 1
       },
       "exploration": 90,
-      "invalid": 2683,
+      "invalid": 3008,
       "local_recheck": 0,
       "managed": 0,
       "provenance_persistence": "saved",
@@ -7209,8 +7251,8 @@
       "source_counts": {
         "attempted": 72,
         "deferred": 88,
-        "failed": 5,
-        "fetched": 67,
+        "failed": 1,
+        "fetched": 71,
         "registered": 160
       }
     }
@@ -7228,11 +7270,11 @@
     "subscription_path": "output/best-local-Serbia.txt"
   },
   "regional_source_feedback": {
-    "definitive_failure": 7,
-    "inconclusive": 93,
+    "definitive_failure": 6,
+    "inconclusive": 94,
     "persisted": true,
     "qualified": 0,
-    "sources_updated": 72
+    "sources_updated": 70
   },
   "required_services": [
     "chatgpt",
@@ -7255,5 +7297,5 @@
     ],
     "rounds": 5
   },
-  "upstream_sha": "6c8fcf8ebdb60e223099d55b7fe302caae1f555c"
+  "upstream_sha": "af9cbeb239f1b4f61d4da5fcd0856bc70238a39c"
 }

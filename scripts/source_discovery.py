@@ -571,7 +571,11 @@ class SourcePool:
 
     def discover(self) -> None:
         interval = 7200 if int(self.state.get("last_qualified", 0)) < 20 else 21600
-        if self.now < int(self.state.get("api_retry_at", 0)) or self.now - int(self.state.get("last_discovery", 0)) < interval:
+        if self.now < int(self.state.get("api_retry_at", 0)):
+            self.stats["github_search"] = "cooldown"
+            return
+        if self.now - int(self.state.get("last_discovery", 0)) < interval:
+            self.stats["github_search"] = "not_due"
             return
         queries = ["proxy subscription", "v2ray configs", "sing-box subscription", "hysteria2 proxy", "shadowsocks subscription"]
         custom = getattr(self, "discovery_queries", None)
@@ -587,11 +591,16 @@ class SourcePool:
             if not isinstance(repositories, list):
                 raise ValueError("invalid repository search result")
             # Recently seen repos move to the back; long-lived feeds get new peers.
+            repositories = [repo for repo in repositories if isinstance(repo, dict)]
             repositories.sort(key=lambda repo: int(self.state.get("repositories", {}).get(repo.get("full_name", ""), 0)))
+            tree_failures = 0
+            trees_read = 0
             for repo in repositories[:8]:
                 name = repo.get("full_name", "")
                 branch = repo.get("default_branch", "")
-                if repo.get("private") or repo.get("disabled") or not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", name) or not branch or len(branch) > 200:
+                if (repo.get("private") or repo.get("disabled") or not isinstance(name, str)
+                        or not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", name)
+                        or not isinstance(branch, str) or not 1 <= len(branch) <= 200):
                     continue
                 try:
                     raw, _ = self.get(f"https://api.github.com/repos/{name}/git/trees/{quote(branch, safe='')}?recursive=1", max_bytes=4_000_000)
@@ -610,19 +619,28 @@ class SourcePool:
                         if self.add(f"https://raw.githubusercontent.com/{name}/{quote(branch, safe='')}/{quote(path, safe='/')}", origin="github-search"):
                             self.stats["discovered_sources"] += 1
                     self.state.setdefault("repositories", {})[name] = self.now
-                except (RateLimited, SourcePolicyUnavailable):
+                    trees_read += 1
+                except (RateLimited, SourcePolicyUnavailable, SourceBudgetExhausted):
                     raise
                 except Exception:
-                    continue
+                    tree_failures += 1
+            self.stats["github_search"] = "partial" if tree_failures and trees_read else "failed" if tree_failures else "completed"
+            if tree_failures and not trees_read:
+                # Do not mark the search successful or wait several hours if
+                # the index responded but none of the relevant trees did.
+                return
             self.state["last_discovery"] = self.now
             self.state["discovery_round"] = int(self.state.get("discovery_round", 0)) + 1
         except (RateLimited, SourcePolicyUnavailable) as exc:
             self.state["api_retry_at"] = min(self.now + 86400, max(self.now + 60, exc.retry_at))
             self.stats["rate_limited"] = True
+            self.stats["github_search"] = "rate_limited"
         except SourceBudgetExhausted:
             self.stats["budget_exhausted"] = True
+            self.stats["github_search"] = "budget"
         except Exception as exc:
             self.stats["discovery_error"] = type(exc).__name__
+            self.stats["github_search"] = "failed"
             # Retry on the next scheduled run; existing feeds still operate.
 
     def collect(self) -> tuple[list[str], dict]:

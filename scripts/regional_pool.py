@@ -7,7 +7,7 @@ Managed credentials never enter source discovery state or public diagnostics.
 from __future__ import annotations
 
 from collections import Counter, defaultdict, deque
-from urllib.parse import unquote
+from urllib.parse import unquote, urlsplit
 import hashlib
 import ipaddress
 import json
@@ -22,17 +22,19 @@ import time
 
 try:
     from .source_discovery import SourcePool
-    from .source_catalog import load_regional_sources
+    from .source_catalog import GEMMA_MODEL, active_catalog_sources, load_regional_sources
     from .protocols import connection_identity
 except ImportError:
     from source_discovery import SourcePool
-    from source_catalog import load_regional_sources
+    from source_catalog import GEMMA_MODEL, active_catalog_sources, load_regional_sources
     from protocols import connection_identity
 
 
 MAX_BYTES = 4 * 1024 * 1024
 MAX_MANAGED = 50
 MAX_EXPLORATION = 50
+CLOUD_RESERVE_SLOTS = 14
+CLOUD_RESERVE_PATH = "output/qualified-all.txt"
 MAX_MANIFEST_NODES = 150
 MAX_PROVENANCE = 8000
 MAX_SOURCE_IDS = 8
@@ -481,6 +483,29 @@ def _select(candidates, history, count):
     return selected
 
 
+def _cloud_reserve(build, sha, best50_ids, history):
+    """Rotate already cloud-tested alternatives without raising the local budget."""
+    if not isinstance(sha, str) or not re.fullmatch(r"[a-f0-9]{40}|[a-f0-9]{64}", sha):
+        return []
+    try:
+        def git(*args):
+            return subprocess.check_output(["git", *args], cwd=build.ROOT, stderr=subprocess.DEVNULL, timeout=5)
+        obj = f"{sha}:{CLOUD_RESERVE_PATH}"
+        if not 0 < int(git("cat-file", "-s", obj)) <= MAX_BYTES:
+            return []
+        lines = [line for line in git("show", obj).decode().splitlines() if line and not line.startswith("#")]
+        if not 1 <= len(lines) <= 500:
+            return []
+    except (OSError, ValueError, UnicodeError, subprocess.SubprocessError):
+        return []
+    candidates = {}
+    for line in lines:
+        candidate = _candidate(build, line, origin="cloud-reserve")
+        if candidate and candidate["id"] not in best50_ids:
+            candidates.setdefault(candidate["id"], candidate)
+    return _select(list(candidates.values()), history, min(CLOUD_RESERVE_SLOTS, len(best50_ids) // 3))
+
+
 def collect_regional(build, best50_links, state_dir, now=None, limit=50, *, best50_sha=None, preferred_country=None):
     """Return Best50, managed entries and a rotating independent public tranche.
 
@@ -513,6 +538,16 @@ def collect_regional(build, best50_links, state_dir, now=None, limit=50, *, best
         if candidate["id"] not in by_id:
             selected.append(candidate)
             by_id[candidate["id"]] = candidate
+    reserve = _cloud_reserve(build, best50_sha, by_id, history) if preferred_country is None else []
+    # Keep the strongest part of Best50 and the full independent-source quota.
+    # If the larger artifact is missing or incompatible, use all of Best50.
+    known_before = set(history["candidates"])
+    if reserve:
+        selected = selected[:-len(reserve)] + reserve
+        by_id = {candidate["id"]: candidate for candidate in selected}
+        for candidate in reserve:
+            past = history["candidates"].get(candidate["id"], {})
+            history["candidates"][candidate["id"]] = {**past, "last_seen": now}
     managed, managed_digest = _managed(build, state_dir)
     private_connections = {connection_identity(build, node["link"]) for node in managed if not node["public_publish_allowed"]}
     for candidate in managed:
@@ -535,12 +570,16 @@ def collect_regional(build, best50_links, state_dir, now=None, limit=50, *, best
             recheck_count += 1
     pool = None
     catalog_status = {"status": "unavailable"}
+    gemma_urls = set()
     try:
         pool = PrivateSourcePool(build.CFG.get("sources", []), state_dir / DISCOVERY_NAME, now=now)
         if preferred_country == "RS":
             pool.discovery_queries = ["Serbia proxy subscription", "Serbia hysteria2", "Serbia shadowsocks",
                                       "RS sing-box", "Serbia v2ray", "proxy subscription"]
         catalog_urls, catalog_status = load_regional_sources(build.ROOT, now=now)
+        if catalog_urls:
+            gemma_urls = {row["url"] for row in active_catalog_sources(build.ROOT, now=now) or []
+                          if row.get("discovered_by") == "gemma" and row.get("discovery_model") == GEMMA_MODEL}
         for url in catalog_urls:
             pool.add(url, origin="source-catalog")
         for key, record in history["sources"].items():
@@ -557,12 +596,26 @@ def collect_regional(build, best50_links, state_dir, now=None, limit=50, *, best
     candidates = {}
     fresh_cache = {}
     invalid = 0
+    github_ids, gemma_ids = set(), set()
+    github_feeds, gemma_feeds = set(), set()
+    if pool is not None:
+        for key in source_stats:
+            url = pool.sources.get(key, {}).get("url", "")
+            if urlsplit(url).hostname == "raw.githubusercontent.com":
+                github_feeds.add(key)
+            if url in gemma_urls:
+                gemma_feeds.add(key)
     for link in links:
-        candidate = _candidate(build, link, pool.link_sources.get(link, ()))
+        link_sources = pool.link_sources.get(link, ())
+        candidate = _candidate(build, link, link_sources)
         if candidate is None:
             invalid += 1
             continue
         identifier = candidate["id"]
+        if github_feeds.intersection(link_sources):
+            github_ids.add(identifier)
+        if gemma_feeds.intersection(link_sources):
+            gemma_ids.add(identifier)
         candidate["_observed_at"] = now
         if connection_identity(build, candidate["link"]) not in private_connections:
             cached = {**candidate, "_observed_at": now}
@@ -681,11 +734,20 @@ def collect_regional(build, best50_links, state_dir, now=None, limit=50, *, best
                 "managed_pool_digest": managed_digest,
                 "nodes": nodes,
                 "summary": {"best50": sum(node["origin"] == "best50" for node in nodes),
+                            "cloud_reserve": len(reserve),
                             "managed": sum(node["origin"] == "managed" for node in nodes),
                             "exploration": sum(node["origin"] in {"regional-exploration", "local-recheck"} for node in nodes),
                             "local_recheck": recheck_count,
                             "browser_retry": len(due_selected),
                             "collected": len(links), "invalid": invalid,
+                            "discovery_candidates": {
+                                "compatible": len(fresh_cache),
+                                "first_observed": len(fresh_cache.keys() - known_before),
+                                "from_github": len(github_ids),
+                                "first_from_github": len(github_ids - known_before),
+                                "from_gemma_sources": len(gemma_ids),
+                                "first_from_gemma_sources": len(gemma_ids - known_before),
+                            },
                             "discovery": discovery_stats, "source_catalog": catalog_status,
                             "provenance_persistence": provenance_persistence,
                             "candidate_cache": {"status": cache_status, "fresh": len(fresh_cache),

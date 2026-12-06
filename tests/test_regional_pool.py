@@ -94,6 +94,47 @@ class RegionalPoolTests(unittest.TestCase):
         self.assertEqual(manifest["nodes"][1]["source_ids"], [SOURCE_A])
         self.assertTrue(manifest["unverified_inputs"])
 
+    def test_cloud_reserve_replaces_only_the_cloud_tail_and_uses_immutable_input(self):
+        best50 = [vless(f"example{i}.example.com") for i in range(50)]
+        reserve = [vless(f"reserve{i}.example.com") for i in range(20)]
+        sha = "1" * 40
+        blob = ("\n".join(best50 + reserve) + "\n").encode()
+        FakePool.links = [vless("9.9.9.9")]
+        def git(command, **_kwargs):
+            self.assertEqual(command[-1], f"{sha}:output/qualified-all.txt")
+            return str(len(blob)).encode() if command[1] == "cat-file" else blob
+        with patch.object(regional.subprocess, "check_output", side_effect=git):
+            links, manifest = regional.collect_regional(build, best50, self.state, now=NOW, best50_sha=sha)
+        self.assertEqual(links[:36], best50[:36])
+        self.assertEqual(len(set(links[36:50]) & set(reserve)), 14)
+        self.assertEqual(links[-1], FakePool.links[0])
+        self.assertEqual(manifest["summary"]["cloud_reserve"], 14)
+        self.assertTrue(regional.validate_manifest_membership(build, links, manifest["manifest_path"], now=NOW))
+
+    def test_counts_only_compatible_new_candidates_and_preserves_overlapping_attribution(self):
+        feed = "https://raw.githubusercontent.com/example/project/main/sub.txt"
+        link = vless("8.8.8.8")
+        class AttributedPool(FakePool):
+            links = [link, "unsupported://not-a-candidate"]
+            provenance = {link: {SOURCE_A}}
+
+            def __init__(self, *args, **kwargs):
+                super().__init__(*args, **kwargs)
+                self.sources = {SOURCE_A: {"url": feed}}
+        catalog = [{"url": feed, "discovered_by": "gemma", "discovery_model": regional.GEMMA_MODEL}]
+        with patch.object(regional, "PrivateSourcePool", AttributedPool), \
+                patch.object(regional, "load_regional_sources", return_value=([feed], {})), \
+                patch.object(regional, "active_catalog_sources", return_value=catalog):
+            _, first = self.collect()
+            _, second = self.collect(now=NOW + 100)
+        initial = first["summary"]["discovery_candidates"]
+        repeat = second["summary"]["discovery_candidates"]
+        self.assertEqual(initial["first_observed"], 1)
+        self.assertEqual(initial["first_from_github"], 1)
+        self.assertEqual(initial["first_from_gemma_sources"], 1)
+        self.assertEqual(repeat["from_gemma_sources"], 1)
+        self.assertEqual(repeat["first_observed"], 0)
+
     def test_previous_public_strict_nodes_are_retested_within_exploration_budget(self):
         first, second = vless("8.8.8.8"), "hy2://public@8.8.4.4:443?sni=example.com"
         candidates = [regional._candidate(build, link, origin="local-recheck") for link in (first, second)]

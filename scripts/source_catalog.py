@@ -110,14 +110,22 @@ def _git_blob(repo: Path, ref: str) -> bytes:
     return raw
 
 
-def load_regional_sources(repo: Path, now: float | None = None) -> tuple[list[str], dict]:
+def active_catalog_sources(repo: Path, now: float | None = None) -> list[dict] | None:
+    """Keep vetted catalog attribution available to callers that need it."""
     now = time.time() if now is None else now
     try:
         catalog = parse_catalog(_git_blob(repo, CATALOG_REF), now=now)
     except (OSError, ValueError, UnicodeError, subprocess.SubprocessError):
+        return None
+    return [item for item in catalog["sources"]
+            if item["enabled"] and 0 <= now - item["last_verified_at"] <= MAX_AGE]
+
+
+def load_regional_sources(repo: Path, now: float | None = None) -> tuple[list[str], dict]:
+    records = active_catalog_sources(repo, now)
+    if records is None:
         return [], {"status": "unavailable", "active": 0}
-    active = [item["url"] for item in catalog["sources"]
-              if item["enabled"] and 0 <= now - item["last_verified_at"] <= MAX_AGE]
+    active = [item["url"] for item in records]
     return active, {"status": "available" if active else "empty-or-expired", "active": len(active)}
 
 

@@ -25,7 +25,7 @@ LEASE = ".bestlocal-temporary.lock"
 KNOWN_PREFIXES = frozenset({
     "source-research-workspace-", "bestlocal-source-publish-",
     "bestlocal-feed-check-", "best50-regional-publish-", "bestlocal-health-",
-    "bestlocal-stale-", "bestlocal-browser-", "bestlocal-service-",
+    "bestlocal-stale-", "bestlocal-browser-", "bestlocal-service-", "bestlocal-handmade-",
     "bestlocal-browser-install-", "bestlocal-control-",
 })
 

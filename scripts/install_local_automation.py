@@ -7,6 +7,7 @@ import fcntl
 import os
 from pathlib import Path
 import plistlib
+from shlex import quote
 import shutil
 import subprocess
 import sys
@@ -42,7 +43,10 @@ def launchd_configuration(home: Path, repo: Path, python: Path) -> dict:
             "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
         },
         "RunAtLoad": True,
-        "StartInterval": 300,
+        # launchd coalesces missed calendar events at wake. A StartInterval
+        # timer alone can miss the poll while the Mac is asleep.
+        "StartCalendarInterval": [{"Minute": minute} for minute in range(0, 60, 5)],
+        "LimitLoadToSessionType": "Aqua",
         "ProcessType": "Background",
         "ThrottleInterval": 30,
         "ExitTimeOut": 15,
@@ -64,6 +68,11 @@ def install(home: Path, repo: Path, python: Path, *, load: bool = False) -> Path
     logs.mkdir(parents=True, exist_ok=True, mode=0o700)
     template = Path(__file__).with_name("regional_bootstrap.sh").read_bytes()
     atomic_write(state_dir / "regional-bootstrap.sh", template, 0o700)
+    for name in ("verygood", "bestlocal-report"):
+        script = repo / "scripts" / (name.replace("-", "_") + ".py")
+        if script.is_file():
+            wrapper = f"#!/bin/sh\nexec {quote(str(python))} {quote(str(script))} \"$@\"\n"
+            atomic_write(home / ".local/bin" / name, wrapper.encode(), 0o700)
     plist_path = home / "Library/LaunchAgents" / f"{LABEL}.plist"
     configuration = launchd_configuration(home, repo, python)
     if plist_path.exists():

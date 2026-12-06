@@ -29,6 +29,7 @@ MAX_INPUT_AGE_SECONDS = 18 * 3600
 JOB_DEADLINE_SECONDS = 90 * 60
 SECONDARY_DEADLINE_SECONDS = 35 * 60
 REPLENISH_SECONDS = 6 * 3600
+CLOUD_CATCHUP_SECONDS = 3 * 3600
 VALIDATION_DUE_SECONDS = (REVALIDATE_SECONDS - JOB_DEADLINE_SECONDS
                           - SECONDARY_DEADLINE_SECONDS - POLL_SECONDS - 5 * 60)
 LOW_POOL_SIZE = 10
@@ -43,6 +44,13 @@ OUTCOME_CODES = frozenset({"published", "no_qualifiers", "publication_failed", "
 STAGE_CODES = frozenset({"scheduler", "input", "validation", "publication", "recovery"})
 CONFIRMED_HEALTH_STATUSES = frozenset({"published", "unchanged", "superseded"})
 PUBLICATION_STATUS_CODES = CONFIRMED_HEALTH_STATUSES | {"failed", "withheld_empty", "retained", "unconfirmed"}
+SERVICE_NAMES = ("chatgpt", "youtube", "instagram")
+SERVICE_GATE_KEYS = {f"{service}_{outcome}" for service in SERVICE_NAMES
+                     for outcome in ("pass", "fail", "inconclusive", "partial", "not_tested")}
+CANDIDATE_COUNT_KEYS = {"compatible", "first_observed", "from_github", "first_from_github",
+                        "from_gemma_sources", "first_from_gemma_sources", "best50", "cloud_reserve",
+                        "collected", "invalid"}
+GITHUB_SEARCH_STATES = {"completed", "cooldown", "not_due", "rate_limited", "budget", "failed", "partial"}
 RECOVERABLE_GIT_LOCKS = (
     "index.lock", "shallow.lock", "FETCH_HEAD.lock", "packed-refs.lock",
     "refs/heads/main.lock", "refs/remotes/origin/main.lock", "refs/remotes/origin/regional.lock",
@@ -84,6 +92,11 @@ def log(message: str) -> None:
     print(time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "[regional-scheduler]", redact(message), flush=True)
 
 
+def stored_error(exc: BaseException) -> str:
+    # Keep recoverable errors within the same schema the next poll validates.
+    return re.sub(r"[\x00-\x20]+", " ", redact(str(exc) or "interrupted")).strip()[:3000]
+
+
 def atomic_json(path: Path, data: dict) -> None:
     path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
     fd, temporary = tempfile.mkstemp(prefix=path.name + ".", dir=path.parent)
@@ -123,6 +136,9 @@ def validation_summary(status: dict) -> dict:
     diagnostics = status.get("diagnostics", [])
     diagnostics = diagnostics[:150] if isinstance(diagnostics, list) else []
     protocols, outcomes, reasons, browsers = Counter(), Counter(), Counter(), Counter()
+    latency, services = Counter(), Counter()
+    stability = status.get("stability")
+    rounds = stability.get("rounds", 5) if isinstance(stability, dict) else 5
     for item in diagnostics:
         if not isinstance(item, dict):
             continue
@@ -142,6 +158,28 @@ def validation_summary(status: dict) -> dict:
                 ("latency", "latency"),
             ) if token in text), "other")
             reasons[category] += 1
+        rejection = item.get("rejection_reasons")
+        for reason in ("insufficient-latency-samples", "latency-not-below-500ms"):
+            if isinstance(rejection, list) and reason in rejection:
+                latency[reason] += 1
+        sample = item.get("services")
+        for name in SERVICE_NAMES:
+            service = sample.get(name) if isinstance(sample, dict) else None
+            service = service if isinstance(service, dict) else {}
+            attempts, passed = service.get("attempts", 0), service.get("passed", 0)
+            evidence = service.get("evidence")
+            outcomes_seen = [row.get("outcome") for row in evidence[:5] if isinstance(row, dict)] if isinstance(evidence, list) else []
+            if type(attempts) is not int or not 1 <= attempts <= 5:
+                service_outcome = "not_tested"
+            elif "fail" in outcomes_seen:
+                service_outcome = "fail"
+            elif "inconclusive" in outcomes_seen or (type(passed) is int and passed < attempts):
+                service_outcome = "inconclusive"
+            elif type(rounds) is int and type(passed) is int and attempts == passed == rounds:
+                service_outcome = "pass"
+            else:
+                service_outcome = "partial"
+            services[f"{name}_{service_outcome}"] += 1
         browser = item.get("browser_check")
         if isinstance(browser, dict) and browser.get("attempted"):
             reason = browser.get("reason")
@@ -156,9 +194,16 @@ def validation_summary(status: dict) -> dict:
     discovery = discovery if isinstance(discovery, dict) else {}
     source_counts = regional.get("source_counts", {})
     source_counts = source_counts if isinstance(source_counts, dict) else {}
+    candidates = regional.get("discovery_candidates")
+    candidates = candidates if isinstance(candidates, dict) else {}
+    search = discovery.get("github_search")
     return {"tested_candidates": len(diagnostics), "input_candidates": count(status.get("input", {}).get("nodes"), 150) if isinstance(status.get("input"), dict) else 0,
             "protocols": dict(protocols), "validation_outcomes": dict(outcomes),
             "rejection_categories": dict(reasons), "browser_reasons": dict(browsers),
+            "latency_gates": dict(latency), "service_gates": dict(services),
+            "candidate_counts": {name: count(candidates[name] if name in candidates else regional[name])
+                                 for name in CANDIDATE_COUNT_KEYS if name in candidates or name in regional},
+            **({"github_search": search} if isinstance(search, str) and search in GITHUB_SEARCH_STATES else {}),
             "sources": {"known": count(source_counts.get("registered", regional.get("source_count"))),
                         **{name: count(source_counts[name]) for name in ("attempted", "deferred") if name in source_counts},
                         **{name: count(discovery.get(name)) for name in ("discovered_sources", "fetched_sources", "source_failures")}}}
@@ -171,14 +216,21 @@ def safe_summary(value) -> dict:
     def counts(item, allowed):
         return {key: count for key, count in item.items() if key in allowed and type(count) is int and 0 <= count <= 100000} if isinstance(item, dict) else {}
     result = {name: value[name] for name in ("tested_candidates", "input_candidates") if type(value.get(name)) is int and 0 <= value[name] <= 150}
+    search = value.get("github_search")
+    if isinstance(search, str) and search in GITHUB_SEARCH_STATES:
+        result["github_search"] = search
     for name, allowed in {
         "protocols": {"vless", "vmess", "trojan", "shadowsocks", "hysteria2", "socks", "unknown"},
         "validation_outcomes": {"pass", "fail", "inconclusive", "unknown"},
         "rejection_categories": {"latency", "timeout", "dns", "routing", "tls", "configuration", "protocol", "proxy", "services", "browser", "other"},
         "browser_reasons": BROWSER_REASON_CODES | {"passed", "not_attempted", "other"},
         "sources": {"known", "attempted", "deferred", "discovered_sources", "fetched_sources", "source_failures"},
+        "candidate_counts": CANDIDATE_COUNT_KEYS,
+        "latency_gates": {"insufficient-latency-samples", "latency-not-below-500ms"},
+        "service_gates": SERVICE_GATE_KEYS,
     }.items():
-        result[name] = counts(value.get(name), allowed)
+        if name in value or name not in {"candidate_counts", "latency_gates", "service_gates"}:
+            result[name] = counts(value.get(name), allowed)
     return result
 
 
@@ -555,8 +607,9 @@ class Runner:
                 if key.lower() in {"http_proxy", "https_proxy", "all_proxy", "no_proxy"}:
                     environment.pop(key)
         helper = self.repo / "scripts/control_plane.py"
+        executable = Path(command[0]).name
         if sys.platform == "darwin" and helper.is_file() and (
-            Path(command[0]).name in {"git", "gh"} or validator
+            executable == "gh" or (executable == "git" and network_git(command[1:])) or validator
         ):
             command = [sys.executable, str(helper), "--", *command]
         with tempfile.TemporaryFile() as output, tempfile.TemporaryFile() as error:
@@ -635,12 +688,31 @@ class Runner:
                 time.sleep(delay)
 
 
-def input_metadata(runner: Runner) -> tuple[str, float]:
-    blob = runner.git("rev-parse", "origin/main:output/best50.txt")
-    status = json.loads(runner.git("show", "origin/main:output/status.json"))
+def network_git(arguments: list[str]) -> bool:
+    # Local rev-parse/show/merge/worktree must not depend on network routing.
+    args = iter(arguments)
+    for arg in args:
+        if arg in {"-C", "-c", "--git-dir", "--work-tree"}:
+            next(args, None)
+        elif not arg.startswith("-"):
+            return arg in {"fetch", "ls-remote", "push"}
+    return False
+
+
+def input_metadata(runner: Runner, commit: str | None = None) -> tuple[str, float]:
+    commit = commit or runner.git("rev-parse", "origin/main")
+    blob = runner.git("rev-parse", f"{commit}:output/best50.txt")
+    status = json.loads(runner.git("show", f"{commit}:output/status.json"))
     generated = parse_timestamp(status.get("generated_at"), "Best50 generated_at")
     # Relevant code changes also require validation even if Best50 stays the same.
     digest = hashlib.sha256(blob.encode())
+    for optional_ref in (f"{commit}:output/qualified-all.txt",
+                         "origin/regional:sources/primary-sources.json"):
+        try:
+            digest.update(runner.git("rev-parse", "--verify", optional_ref).encode())
+        except CommandFailure:
+            # Older checkouts may not have a catalog or the larger cloud pool.
+            continue
     scripts = runner.repo / "scripts"
     for path in sorted([*scripts.glob("*.py"), *scripts.glob("*.js"), *scripts.glob("*.swift")]):
         digest.update(path.name.encode())
@@ -654,7 +726,9 @@ def dispatch_replenishment(runner: Runner, state: dict, state_path: Path, now: f
     # Other supplemental dispatches retain the six-hour limit; the ordinary
     # two-hour cloud schedule remains independent.
     count = state.get("last_local_qualified")
-    interval = 3600 if type(count) is int and 0 <= count <= 2 else REPLENISH_SECONDS
+    age = state.get("input_age_seconds")
+    overdue = type(age) in (int, float) and age >= CLOUD_CATCHUP_SECONDS
+    interval = 3600 if overdue or (type(count) is int and 0 <= count <= 2) else REPLENISH_SECONDS
     if now - state.get("last_replenishment_dispatched_at", 0) < interval:
         return
     if now < state.get("next_replenishment_retry_at", 0):
@@ -684,7 +758,7 @@ def dispatch_replenishment(runner: Runner, state: dict, state_path: Path, now: f
         previous = state.get("replenishment_consecutive_failures", 0)
         failures = previous + 1 if isinstance(previous, int) and 0 <= previous <= 1000 else 1
         delay = retry_delay(failures)
-        state.update({"last_replenishment_error": redact(str(exc)), "replenishment_consecutive_failures": failures, "next_replenishment_retry_at": now + delay})
+        state.update({"last_replenishment_error": stored_error(exc), "replenishment_consecutive_failures": failures, "next_replenishment_retry_at": now + delay})
         log(f"WARNING: candidate replenishment dispatch unavailable: {exc}; retry eligible in {delay:.0f}s")
     atomic_json(state_path, state)
 
@@ -759,11 +833,18 @@ def run_scheduler(repo: Path, state_dir: Path) -> int:
             if runner.git("branch", "--show-current") != "main":
                 raise RuntimeError("Production runtime must be on main")
             runner.fetch()
-            runner.git("merge", "--ff-only", "--quiet", "origin/main")
-            if runner.git("rev-parse", "HEAD") != runner.git("rev-parse", "origin/main"):
-                raise RuntimeError("Runtime main differs from origin/main after fast-forward")
+            runtime_sha = runner.git("rev-parse", "origin/main")
+            runner.git("merge", "--ff-only", "--quiet", runtime_sha)
+            if runner.git("rev-parse", "HEAD") != runtime_sha:
+                raise RuntimeError("Runtime main differs from the fetched snapshot after fast-forward")
             stage = "input"
-            signature, generated = input_metadata(runner)
+            try:
+                # Gemma admits sources independently on regional. Fetch that
+                # catalog before deciding whether there is anything new to test.
+                runner.git("fetch", "--quiet", "--no-tags", "origin", "regional", timeout=30)
+            except CommandFailure:
+                log("Regional source catalog refresh unavailable; using cached sources")
+            signature, generated = input_metadata(runner, runtime_sha)
             now = time.time()
             age = now - generated
             state.update({"input_generated_at": generated, "input_age_seconds": age, "input_signature": signature, "last_input_checked_at": now})
@@ -771,6 +852,8 @@ def run_scheduler(repo: Path, state_dir: Path) -> int:
                 failure_outcome = "stale_input"
                 dispatch_replenishment(runner, state, state_path, now, "stale or invalid Best50 timestamp")
                 raise RuntimeError(f"Best50 age {age / 3600:.1f}h is outside permitted freshness (18h)")
+            if age >= CLOUD_CATCHUP_SECONDS:
+                dispatch_replenishment(runner, state, state_path, now, "cloud schedule is overdue")
             if not validation_due(state, signature, now):
                 known_count = state.get("last_local_qualified")
                 if isinstance(known_count, int) and 0 <= known_count < LOW_POOL_SIZE:
@@ -788,7 +871,9 @@ def run_scheduler(repo: Path, state_dir: Path) -> int:
                 geo_code, _ = runner.run([sys.executable, "scripts/update_exit_geoip.py", "--state-dir", str(state_dir), "--max-age-days", "7"], "exit GeoIP cache refresh", 180, check=False)
                 if geo_code:
                     log("WARNING: GeoIP refresh failed; existing cache retained")
-            code, output = runner.run([sys.executable, "scripts/local_probe.py", "--interface", "en0", "--rounds", "5", "--minimum-successes", "5", "--publish"], "local validation/publication", timeout=80 * 60, check=False)
+            code, output = runner.run([sys.executable, "scripts/local_probe.py", "--interface", "en0", "--rounds", "5",
+                                       "--minimum-successes", "5", "--publish", "--upstream-sha", runtime_sha],
+                                      "local validation/publication", timeout=80 * 60, check=False)
             for line in output.splitlines()[-100:]:
                 log(line)
             try:
@@ -799,7 +884,7 @@ def run_scheduler(repo: Path, state_dir: Path) -> int:
                 generated_at = parse_timestamp(local_status.get("generated_at"), "local validation")
                 if generated_at < now - 5:
                     raise RuntimeError("Local validation status is missing, stale, or has invalid timestamp")
-                service_totals = {name: {"attempts": 0, "passed": 0, "all_round_candidates": 0} for name in ("chatgpt", "youtube", "instagram")}
+                service_totals = {name: {"attempts": 0, "passed": 0, "all_round_candidates": 0} for name in SERVICE_NAMES}
                 rounds = local_status.get("stability", {}).get("rounds", 5)
                 for diagnostic in local_status.get("diagnostics", []):
                     for name, total in service_totals.items():
@@ -862,7 +947,7 @@ def run_scheduler(repo: Path, state_dir: Path) -> int:
             failures = previous_failures + 1 if isinstance(previous_failures, int) and 0 <= previous_failures <= 1000 else 1
             delay = retry_delay(failures)
             outcome = "interrupted" if isinstance(exc, KeyboardInterrupt) else failure_outcome
-            state.update({"consecutive_failures": failures, "next_retry_at": time.time() + delay, "last_error": redact(str(exc) or "interrupted"), "last_failure_at": time.time(),
+            state.update({"consecutive_failures": failures, "next_retry_at": time.time() + delay, "last_error": stored_error(exc), "last_failure_at": time.time(),
                           "health": "publication_failed" if outcome == "publication_failed" else "failed", "last_outcome": outcome, "last_stage": stage})
             history_needed = True
             log(f"ERROR: {str(exc) or 'interrupted'}; retry eligible in {delay:.0f}s; published artifact preserved")

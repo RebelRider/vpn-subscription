@@ -91,7 +91,9 @@ class RegionalPublicationIntegrationTests(unittest.TestCase):
         (self.repo / "output").mkdir()
         (self.repo / "scripts").mkdir()
         (self.repo / "scripts/protocols.py").write_bytes((build.ROOT / "scripts/protocols.py").read_bytes())
-        (self.repo / "output/best50.txt").write_text(BEST50 + "\n")
+        (self.repo / "config.json").write_text("{}\n")
+        (self.repo / "output/best50.txt").write_text(
+            f"# generated: {datetime.now(timezone.utc).isoformat()}\n{BEST50}\n")
         self.git("add", ".")
         self.git("commit", "-m", "private controlled input fixture")
         self.git("push", "-u", "origin", "main")
@@ -154,6 +156,30 @@ class RegionalPublicationIntegrationTests(unittest.TestCase):
         published = self.git("show", "origin/regional:output/best-local.txt")
         self.assertIn("trojan://", published)
         self.assertNotIn("managed_pool_digest", self.git("show", "origin/regional:output/local-status.json"))
+
+    def test_frozen_validated_result_can_publish_after_cloud_only_update(self):
+        manifest = self.manifest()
+        self.result(manifest)
+        stamp = datetime.now(timezone.utc).isoformat()
+        (self.repo / "output/best50.txt").write_text(f"# generated: {stamp}\n{EXPLORATION}\n")
+        self.git("add", "output/best50.txt")
+        self.git("commit", "-m", "fresh cloud inventory")
+        self.git("push", "origin", "main")
+        with self.assertRaisesRegex(RuntimeError, "STALE LOCAL RESULT"):
+            local.ensure_input_still_current(self.sha)
+        local._publish_regional_once(self.output, self.status_path, self.sha)
+        self.assertIn("trojan://", self.git("show", "origin/regional:output/best-local.txt"))
+
+    def test_frozen_validation_cannot_publish_across_policy_change(self):
+        manifest = self.manifest()
+        self.result(manifest)
+        (self.repo / "config.json").write_text('{"policy_changed":true}\n')
+        self.git("add", "config.json")
+        self.git("commit", "-m", "new policy")
+        self.git("push", "origin", "main")
+        with self.assertRaisesRegex(RuntimeError, "policy changed"):
+            local._publish_regional_once(self.output, self.status_path, self.sha)
+        self.assertFalse(self.git("ls-remote", "--heads", "origin", "regional"))
 
     def test_private_candidate_and_revoked_managed_policy_cannot_publish(self):
         manifest = self.manifest(private=True)

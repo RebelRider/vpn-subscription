@@ -4004,6 +4004,9 @@ async def main_async() -> int:
     # -----------------------------------------------------
 
     history = load_history()
+    # This is bounded probe history, not a claim that the worldwide endpoint
+    # or credential has never appeared before.
+    stats["first_seen_in_probe_history"] = sum(fingerprint(link) not in history for link in links)
 
     first_pass_set = set(
         first_latency

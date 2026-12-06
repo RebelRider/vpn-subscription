@@ -35,11 +35,14 @@ def atomic_write(path: Path, content: bytes) -> None:
             os.unlink(temporary)
 
 
-def configuration(home: Path, repo: Path, python: Path) -> dict:
+def configuration(home: Path, repo: Path, python: Path, *, independent_only: bool = False) -> dict:
     logs = home / "Library/Logs/best50-vpn"
+    arguments = [str(python), str(repo / "scripts/source_research.py"), "--repo", str(repo)]
+    if independent_only:
+        arguments.append("--independent-only")
     return {
         "Label": LABEL,
-        "ProgramArguments": [str(python), str(repo / "scripts/source_research.py"), "--repo", str(repo)],
+        "ProgramArguments": arguments,
         "EnvironmentVariables": {"HOME": str(home), "PATH": f"{home}/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"},
         "RunAtLoad": True, "StartInterval": 3600, "ThrottleInterval": 30,
         "ProcessType": "Background", "ExitTimeOut": 15, "AbandonProcessGroup": False,
@@ -48,7 +51,8 @@ def configuration(home: Path, repo: Path, python: Path) -> dict:
     }
 
 
-def install(home: Path, repo: Path, python: Path, *, load: bool = False, defer_hours: float = 1) -> Path:
+def install(home: Path, repo: Path, python: Path, *, load: bool = False, defer_hours: float = 1,
+            independent_only: bool = False) -> Path:
     if not isinstance(defer_hours, (int, float)) or isinstance(defer_hours, bool) or not math.isfinite(defer_hours) or not 0 <= defer_hours <= 6:
         raise ValueError("defer hours must be finite and between zero and six")
     if not (repo / "scripts/source_research.py").is_file():
@@ -71,7 +75,7 @@ def install(home: Path, repo: Path, python: Path, *, load: bool = False, defer_h
             active = subprocess.run(["launchctl", "print", f"{domain}/{LABEL}"], capture_output=True, text=True, timeout=10)
             if active.returncode == 0 and any(line.strip() == "state = running" for line in active.stdout.splitlines()):
                 raise RuntimeError("Source-research job is active; reload deferred")
-        value = configuration(home, repo, python)
+        value = configuration(home, repo, python, independent_only=independent_only)
         if path.exists():
             existing = plistlib.loads(path.read_bytes())
             environment = dict(existing.get("EnvironmentVariables", {}))
@@ -92,8 +96,10 @@ def main() -> int:
     parser.add_argument("--python", type=Path, default=Path(shutil.which("python3") or sys.executable))
     parser.add_argument("--defer-hours", type=float, default=1, help="Initial quota wait; existing state is preserved")
     parser.add_argument("--load", action="store_true", help="Reload only the idle BestLocal source-research job")
+    parser.add_argument("--independent-only", action="store_true", help="Do not launch the optional cloud model")
     args = parser.parse_args()
-    path = install(Path.home(), args.repo.resolve(), args.python.absolute(), load=args.load, defer_hours=args.defer_hours)
+    path = install(Path.home(), args.repo.resolve(), args.python.absolute(), load=args.load,
+                   defer_hours=args.defer_hours, independent_only=args.independent_only)
     print(f"Installed {path}; {'loaded' if args.load else 'reload not requested'}")
     return 0
 

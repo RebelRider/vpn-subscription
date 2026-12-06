@@ -129,7 +129,7 @@ def normalize_state(value, now: float) -> dict:
     failures = value.get("consecutive_failures")
     if isinstance(failures, int) and not isinstance(failures, bool) and 0 <= failures <= 1000:
         state["consecutive_failures"] = failures
-    if isinstance(value.get("status"), str) and value["status"] in {"pending", "deferred", "researching", "publishing", "success", "failed", "idle"}:
+    if isinstance(value.get("status"), str) and value["status"] in {"pending", "deferred", "researching", "publishing", "success", "failed", "idle", "independent-only"}:
         state["status"] = value["status"]
     if isinstance(value.get("last_error"), str) and value["last_error"] in ERRORS:
         state["last_error"] = value["last_error"]
@@ -574,7 +574,8 @@ def log_poll_summary(state: dict, state_dir: Path, now: float) -> None:
         f"added={fallback.get('added', 0)} refreshed={fallback.get('refreshed', 0)}")
 
 
-def run_once(repo: Path, state_dir: Path, *, now: float | None = None, agent: str | None = None, defer_hours: float = 0) -> int:
+def run_once(repo: Path, state_dir: Path, *, now: float | None = None, agent: str | None = None,
+             defer_hours: float = 0, independent_only: bool = False) -> int:
     clock = time.time if now is None else lambda: now
     state_dir.mkdir(parents=True, exist_ok=True, mode=0o700)
     state_path, pending_path = state_dir / STATE_NAME, state_dir / PENDING_NAME
@@ -604,9 +605,18 @@ def run_once(repo: Path, state_dir: Path, *, now: float | None = None, agent: st
         # Source discovery and durable catalog admission must continue even
         # while the model is over quota, unauthenticated or waiting for retry.
         try:
-            run_independent_catalog(repo, state_dir, clock())
+            independent = run_independent_catalog(repo, state_dir, clock())
         except (OSError, ValueError, RuntimeError):
+            independent = {"status": "failed"}
             log("Independent source research infrastructure unavailable; next hourly poll will recover")
+        if independent_only:
+            # Keep any pending optional cloud proposal intact. Gemma has its own
+            # scheduler; this job only refreshes the deterministic catalog.
+            state["status"] = "independent-only"
+            atomic_json(state_path, state)
+            result = independent.get("status", "deferred")
+            log("Independent catalog poll: " + result)
+            return 1 if result == "failed" else 0
         pending = load_pending(pending_path, clock())
         if pending_path.exists() and pending is None:
             pending_path.unlink()
@@ -725,10 +735,12 @@ def main() -> int:
     parser.add_argument("--repo", type=Path, default=Path.home() / "best50-vpn-regional-runtime")
     parser.add_argument("--state-dir", type=Path, default=Path.home() / "Library/Application Support/best50-vpn")
     parser.add_argument("--defer-hours", type=float, default=0)
+    parser.add_argument("--independent-only", action="store_true", help="Refresh public-source catalog without a cloud model")
     args = parser.parse_args()
     if not finite_number(args.defer_hours) or not 0 <= args.defer_hours <= 6:
         parser.error("--defer-hours must be between zero and six")
-    return run_once(args.repo.resolve(), args.state_dir.resolve(), defer_hours=args.defer_hours)
+    return run_once(args.repo.resolve(), args.state_dir.resolve(), defer_hours=args.defer_hours,
+                    independent_only=args.independent_only)
 
 
 if __name__ == "__main__":

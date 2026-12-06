@@ -290,31 +290,24 @@ def upstream_generated_at(
     return match.group(1)
 
 
-def load_upstream_pool() -> tuple[
+def load_upstream_pool(pinned_sha: str | None = None) -> tuple[
     list[str],
     str,
     str | None,
     str,
 ]:
-    print(
-        "Fetching latest upstream main..."
-    )
+    if pinned_sha is None:
+        print("Fetching latest upstream main...")
+        run_git("fetch", DEFAULT_UPSTREAM_REMOTE, DEFAULT_UPSTREAM_BRANCH)
+        upstream_sha = run_git("rev-parse", DEFAULT_UPSTREAM_REF).strip()
+    else:
+        if not re.fullmatch(r"[a-f0-9]{40}|[a-f0-9]{64}", pinned_sha):
+            raise RuntimeError("Invalid pinned Best50 commit")
+        upstream_sha = pinned_sha
 
-    run_git(
-        "fetch",
-        DEFAULT_UPSTREAM_REMOTE,
-        DEFAULT_UPSTREAM_BRANCH,
-    )
-
-    upstream_sha = run_git(
-        "rev-parse",
-        DEFAULT_UPSTREAM_REF,
-    ).strip()
-
-    description = (
-        f"{DEFAULT_UPSTREAM_REF}:"
-        f"{DEFAULT_UPSTREAM_PATH}"
-    )
+    # Another process can fetch origin/main between rev-parse and show.
+    # The input bytes and its manifest must refer to the very same commit.
+    description = f"{upstream_sha}:{DEFAULT_UPSTREAM_PATH}"
 
     text = run_git(
         "show",
@@ -1867,6 +1860,8 @@ def qualified_pool_blob(
 
 def ensure_input_still_current(
     tested_sha: str,
+    *,
+    frozen_manifest: bool = False,
 ) -> str:
     print(
         "Checking whether the tested global "
@@ -1905,7 +1900,22 @@ def ensure_input_still_current(
         f"Latest pool blob: {latest_blob}"
     )
 
-    if tested_blob != latest_blob:
+    if frozen_manifest:
+        # A fresh, fully measured result with a verified frozen manifest does
+        # not become unmeasured when the cloud replenishes its candidate list.
+        # Still reject rewritten history, a stale snapshot, and policy changes.
+        git_output("merge-base", "--is-ancestor", tested_sha, latest_sha)
+        producer_sha = git_output("rev-parse", "HEAD")
+        for path in ("scripts", "config.json"):
+            tested_policy = git_output("rev-parse", f"{tested_sha}:{path}")
+            if any(git_output("rev-parse", f"{sha}:{path}") != tested_policy
+                   for sha in {producer_sha, latest_sha} - {tested_sha}):
+                raise RuntimeError("Regional validation policy changed while the probe was running")
+        input_text = run_git("show", f"{tested_sha}:{DEFAULT_UPSTREAM_PATH}")
+        require_fresh_timestamp(upstream_generated_at(input_text), 18, "Tested Best50 input")
+        if tested_blob != latest_blob:
+            print("Best50 advanced; publishing fresh evidence from the verified frozen manifest.")
+    elif tested_blob != latest_blob:
         raise RuntimeError(
             "STALE LOCAL RESULT: "
             "output/best50.txt changed "
@@ -2048,7 +2058,7 @@ def _publish_regional_once(
     validate_publication_membership(build, status, tested_sha)
 
     ensure_input_still_current(
-        tested_sha
+        tested_sha, frozen_manifest="regional_manifest" in status.get("input", {}),
     )
 
     print()
@@ -2177,10 +2187,10 @@ def _publish_regional_once(
                     "Cannot inspect staged regional changes"
                 )
 
-            # Recheck the global candidate pool immediately
+            # Recheck the input lineage and validation policy immediately
             # before creating the publication commit.
             ensure_input_still_current(
-                tested_sha
+                tested_sha, frozen_manifest="regional_manifest" in status.get("input", {}),
             )
 
             validate_publication_membership(build, status, tested_sha, retention_base_ref=base_ref)
@@ -2517,18 +2527,17 @@ def parse_args():
         ),
     )
 
+    parser.add_argument("--upstream-sha", help="Use the scheduler's immutable origin/main snapshot")
+
     return parser.parse_args()
 
 
 async def async_main() -> int:
     args = parse_args()
 
-    if (
-        args.publish
-        and args.input is not None
-    ):
+    if (args.publish or args.upstream_sha) and args.input is not None:
         raise RuntimeError(
-            "--publish cannot be used with --input; "
+            "--publish and --upstream-sha cannot be used with --input; "
             "publication must be based on the current "
             "origin/main Best50"
         )
@@ -2579,7 +2588,7 @@ async def async_main() -> int:
             upstream_sha,
             upstream_generated,
             input_description,
-        ) = load_upstream_pool()
+        ) = load_upstream_pool(args.upstream_sha)
         input_mode = "origin-main-best50"
 
     if upstream_sha:

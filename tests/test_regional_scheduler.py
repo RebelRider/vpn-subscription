@@ -158,7 +158,7 @@ class SchedulerTests(unittest.TestCase):
 
     def test_input_rejects_nonfinite_timestamp(self):
         runner = mock.Mock()
-        runner.git.side_effect = ["blob", '{"generated_at": NaN}']
+        runner.git.side_effect = ["main-commit", "blob", '{"generated_at": NaN}']
         with self.assertRaisesRegex(RuntimeError, "invalid"):
             scheduler.input_metadata(runner)
 
@@ -407,6 +407,8 @@ class SchedulerTests(unittest.TestCase):
             repo = home / "runtime"
             (repo / "scripts").mkdir(parents=True)
             (repo / "scripts/regional_scheduler.py").write_text("# test")
+            (repo / "scripts/verygood.py").write_text("# test")
+            (repo / "scripts/bestlocal_report.py").write_text("# test")
             plist = home / "Library/LaunchAgents" / f"{installer.LABEL}.plist"
             plist.parent.mkdir(parents=True)
             plist.write_bytes(plistlib.dumps({"EnvironmentVariables": {"EXISTING_AUTH_SETTING": "preserved"}}))
@@ -414,7 +416,11 @@ class SchedulerTests(unittest.TestCase):
                 installer.install(home, repo, Path(sys.executable), load=False)
             run.assert_not_called()
             value = plistlib.loads(plist.read_bytes())
-            self.assertEqual(value["StartInterval"], 300)
+            self.assertEqual(value["StartCalendarInterval"], [{"Minute": minute} for minute in range(0, 60, 5)])
+            for name in ("verygood", "bestlocal-report"):
+                wrapper = home / ".local/bin" / name
+                self.assertEqual(wrapper.stat().st_mode & 0o777, 0o700)
+                self.assertIn(str(repo / "scripts" / (name.replace("-", "_") + ".py")), wrapper.read_text())
             self.assertEqual(value["EnvironmentVariables"]["EXISTING_AUTH_SETTING"], "preserved")
             self.assertTrue(value["RunAtLoad"])
             self.assertEqual(value["Label"], installer.LABEL)
@@ -558,6 +564,26 @@ class CompletedValidationContractTests(unittest.TestCase):
         self.assertEqual(summary["rejection_categories"], {"timeout": 2, "dns": 1, "routing": 1,
             "tls": 2, "configuration": 1, "protocol": 1, "proxy": 1, "browser": 1,
             "services": 1, "latency": 2})
+
+    def test_gate_summary_distinguishes_latency_failure_from_unmeasured_services(self):
+        summary = scheduler.validation_summary({
+            "diagnostics": [{"rejection_reasons": ["insufficient-latency-samples"],
+                             "services": {"chatgpt": {"attempts": 1, "passed": 0, "evidence": [{"outcome": "inconclusive"}]},
+                                          "youtube": {"attempts": 1, "passed": 0, "evidence": [{"outcome": "fail"}]}}}],
+            "input": {"regional_summary": {"discovery": {"github_search": "cooldown"},
+                                          "discovery_candidates": {"first_from_github": 17}}},
+        })
+        self.assertEqual(scheduler.safe_summary(summary), summary)
+        self.assertEqual(summary["latency_gates"], {"insufficient-latency-samples": 1})
+        self.assertEqual(summary["service_gates"], {"chatgpt_inconclusive": 1, "youtube_fail": 1, "instagram_not_tested": 1})
+        self.assertEqual(summary["candidate_counts"], {"first_from_github": 17})
+        self.assertEqual(summary["github_search"], "cooldown")
+
+    def test_only_network_git_commands_require_control_plane(self):
+        for args in (["fetch"], ["-C", "/tmp/runtime", "-c", "a=b", "push"], ["ls-remote", "origin"]):
+            self.assertTrue(scheduler.network_git(args))
+        for args in (["rev-parse", "origin/main"], ["-C", "/tmp/fetch", "show", "HEAD"], ["merge", "--ff-only"]):
+            self.assertFalse(scheduler.network_git(args))
 
 
 class OrphanGitLockRecoveryTests(unittest.TestCase):

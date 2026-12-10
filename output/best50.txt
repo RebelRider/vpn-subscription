@@ -5,15 +5,15 @@
 #ping-type: proxy
 #check-url-via-proxy: https://www.gstatic.com/generate_204
 #subscriptions-sort-type: ping
-# generated: 2026-12-10 12:48:17 UTC
+# generated: 2026-12-10 13:53:24 UTC
 #
 # candidates: 8000
-# parse_valid: 4815
+# parse_valid: 4782
 # exact_duplicates_removed: 0
-# structural_duplicates_removed: 2655
-# first_pass_working: 498
-# final_tested: 498
-# final_stable: 464
+# structural_duplicates_removed: 2625
+# first_pass_working: 502
+# final_tested: 500
+# final_stable: 460
 # published: 50
 # functional_preliminary: gstatic
 # primary_functional: verified HTTPS Cloudflare trace, YouTube204, 1MB payload; service acceptance is authoritative on Mac
@@ -21,53 +21,53 @@
 #
 # Quality-filtered public proxy configurations.
 #
-ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0=@193.151.163.18:19999#US
-ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTprMWRCT21PQjRvcWk3VW1wMzdhMWJR@82.38.31.202:8080#GB
-vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@38.128.66.32:52014?flow=xtls-rprx-vision&fp=random&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&security=reality&sid=d4b7e8c1a9f2b3e5&sni=cloudflare.com&type=tcp#US
-vmess://eyJhZGQiOiIyMy4xNTAuMTUyLjY1IiwiYWlkIjowLCJob3N0IjoiIiwiaWQiOiI1YzA0MGYxZC00NWRiLTQzYmQtOGQ0Ni1lNDk1MGU0MzM3MzUiLCJuZXQiOiJ0Y3AiLCJwYXRoIjoiIiwicG9ydCI6IjEyNzAiLCJwcyI6IlVTIiwic25pIjoieG1maGxweS5jb20iLCJ0bHMiOiJ0bHMiLCJ0eXBlIjoibm9uZSIsInYiOiIyIn0=
-ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTplRGZON1NPRFFjZUlPbUlBYnRKSnRL@198.98.53.130:443#US
-vless://88896e1e-f57f-4756-8b8c-03c957c52638@n-eu-kdcs.cedarloopsync.com:8443?type=tcp&security=reality&flow=xtls-rprx-vision&fp=firefox&pbk=-pP_Mp8kCBEGi61JzGMBpoibEHT8DM2OdYfduztguRc&sid=05f38d9594e5b99b&sni=n-eu-kdcs.cedarloopsync.com#DE
-vless://d65cc14c-f53f-4fe2-b262-97856601319c@45.144.112.55:443?flow=xtls-rprx-vision&fp=random&host=yahoo.com&pbk=e2RLf57Li_-MDZGE9ss1BWPgP54mqRb5PfXhW2jcVVg&security=reality&sid=c39cc7310a&sni=yahoo.com&type=tcp#US
-vless://955ded7d-a6cf-4b4f-bedf-b7f05d8506bc@45.82.65.240:443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=client-jfs99cgk.flyserv.xyz&pbk=EBISh6QAVskJ_nvet-Qio9jS2yqxe9de6GMScYlbjhI&sid=226509f017e4c36d&fp=firefox&type=tcp#NL
-ss://YWVzLTI1Ni1nY206a0RXdlhZWm9UQmNHa0M0@15.204.233.41:8882#US
-vless://48b0e993-c3a4-4f7e-a771-36c64095fb0e@154.40.137.87:443?flow=xtls-rprx-vision&fp=random&pbk=6f45-R8BVMbqU6BUjTTw-edUuD-Ec3IFVu9jlL-f-ng&security=reality&sid=93923204863bd5bd&sni=www.apple.com&type=tcp#US
-vless://ee1075f8-9e83-45d5-969d-8fd7c122d4af@oracle.585456.xyz:443?encryption=none&security=tls&sni=oracle.585456.xyz&type=ws&host=oracle.585456.xyz&path=%2Foracle-ws#US
-ss://MjAyMi1ibGFrZTMtY2hhY2hhMjAtcG9seTEzMDU6OHlPM0FOV2VmdXVHczFsUktYRUNRQTFGRWh4bFdGVjJwcFFNY0JhWm81WT0@47.245.167.223:443#US
-vless://06285b43-b428-4512-9e49-715154406d4a@amws.nl.msemse.ru:443?flow=xtls-rprx-vision&fp=firefox&pbk=5UOYrwJxox0YllW7XaoZf6SCHXrf-FgSHXLlddzX5wY&security=reality&sid=ddd8ad4af8e61f9b&sni=amws.nl.msemse.ru&type=tcp#DE
-vless://14c80e0e-f7ce-4991-94fc-99a1db4a9b1e@159.89.87.21:28190?flow=xtls-rprx-vision&fp=safari&pbk=ZJRnFU-1s1JOnO8E9uZ7b00l1fPEh63fGRbdBANFRno&security=reality&sni=aws.amazon.com&type=tcp#US
-trojan://ca71cf46-cebd-42f1-8c1f-42f60dac6246@sclass-c2.catcat321.com:20003?security=tls&sni=hk.catxstar.com&path=/#US
-vless://301d514e-4aa0-47b0-ba44-a0cb891cd52f@2.59.183.167:443?fp=firefox&pbk=OZVjfQBboTDTBw0baMFqzVPsVUI4FNQmspTEb0b0zW4&security=reality&sid=a1b2c3d4&sni=www.samsung.com&type=tcp#NL
-vless://e894c08a-fecc-46f5-bf03-c95d0274c79d@lesson7.schoolpizorbz.xyz:443?flow=xtls-rprx-vision&fp=firefox&pbk=GOhYUjECeb39wHy3zMCWD60tuP2cV3cbONurnmo5TQE&security=reality&sid=2e3656d5425ca623&sni=lesson7.schoolpizorbz.xyz&type=tcp&encryption=none#US
-vless://49b91402-f8e3-4390-9d7b-b7eddc2684a4@47.84.226.221:443?flow=xtls-rprx-vision&fp=firefox&pbk=gVQsvRtzd77zlvKW4Gk0dAOJNPRa7cfN1-jVe_AJ8Bo&security=reality&sid=e1c483f9d4437d42&sni=www.samsung.com&type=tcp#US
-hy2://a297506d-7144-40dd-95a8-8f36294ca7ba@201.58.184.209:443?sni=de.alderfield.apruxdomain.xyz#DE
+vmess://eyJhZGQiOiIxNjIuMjUxLjYxLjQ2IiwiYWlkIjowLCJob3N0IjoiIiwiaWQiOiI1YzA0MGYxZC00NWRiLTQzYmQtOGQ0Ni1lNDk1MGU0MzM3MzUiLCJuZXQiOiJ0Y3AiLCJwYXRoIjoiIiwicG9ydCI6IjEyNzAiLCJwcyI6IlVTIiwic25pIjoieG1maGxweS5jb20iLCJ0bHMiOiJ0bHMiLCJ0eXBlIjoibm9uZSIsInYiOiIyIn0=
+ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTpvWklvQTY5UTh5aGNRVjhrYTNQYTNB@82.38.31.61:8080#GB
+ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0=@38.91.100.39:19999#US
 vless://b97f0812-31dd-4855-9e6d-c27d235e7637@178.214.125.5:443?encryption=none&flow=xtls-rprx-vision&fp=safari&pbk=ZxCwJxbsZWJYYCPzeWj7_fxJMVhwh4XGfpvjmEIQjHY&security=reality&sid=6172ba9cffe9c22f&sni=7k2mx9qvwp.mail.ru&type=tcp#DE
-vmess://eyJhZGQiOiIxNTQuOS4yNDkuNzciLCJhaWQiOjAsImhvc3QiOiIxNTQuOS4yNDkuNzciLCJpZCI6ImIwODVkOGU2LTQyYzEtNGQyNC05ZDg4LWY1NWVjNWI2ODg0MiIsIm5ldCI6IndzIiwicGF0aCI6Ii9iMDg1ZDhlNiIsInBvcnQiOiIyMDI0NCIsInBzIjoiVVMiLCJzbmkiOiIxNTQuOS4yNDkuNzciLCJ0bHMiOiIiLCJ0eXBlIjoibm9uZSIsInYiOiIyIn0=
-vless://814bd064-544d-4255-a070-5705c03f6da9@67.220.73.204:16016?flow=xtls-rprx-vision&fp=firefox&pbk=k2hPp0tTW0Da-HK94wYpSCLbuK44LfGqC2MSJIM1Ti0&security=reality&sid=48050fab&sni=www.apple.com&type=tcp#US
-vless://63752397-93b6-4508-960e-d02af372e220@153.56.229.81:443?encryption=none&fp=firefox&pbk=ZBj8ykmGgOh2RDDt2Lw-EdhPo_H2mfmTRVGJ2mfTMzI&security=reality&sid=e8295d03424ff37a&sni=4d4f0et.ee5.safetunn.shop&type=tcp#DE
-vless://cda0862a-0f87-4be9-8ed8-1d0c9e382839@164.37.224.245:443?encryption=none&type=grpc&security=reality&sni=961ec0g.nl13.h1clayd.click&fp=edge&pbk=xn7KVKS5MOnsFrYrEeRS04JssBCOxh12rxegaDFyGkA&sid=6d289ff0f47c0aac&serviceName=7d5abcd7d8a1#NL
-vless://188d6799-e350-489d-929a-9a598fdf187f@151.241.173.174:443?flow=xtls-rprx-vision&fp=safari&pbk=z2iQILvRZy1tKmZcpgxDIl8re0M6NikdeJxyGEdUTAU&security=reality&sid=e868a1491c7bbafe&sni=www.apple.com&type=tcp#DE
-vless://fbe22815-0718-4eae-816f-e91c67d15b54@191.217.215.228:2096?fp=ios&path=%2Fcdn%2Fv3%2Flive&security=tls&sni=st3b6e5.rumedia-cdn.com&type=ws#DE
-vless://cda0862a-0f87-4be9-8ed8-1d0c9e382839@195.206.235.74:443?security=reality&encryption=none&pbk=kkCGiCQCKnkozJR1KKCRNtmdBECmThCgI9VSv7iDcWI&headerType=none&type=tcp&sni=f0d7aft.nl13.h1clayd.click&sid=8956c57cb4c4f8d2&fp=chrome#NL
-vless://ae727302-8491-4887-b1c5-559cf7e348bf@84.75.64.153:443?security=reality&sni=619d4dt.pl12.safetunn.shop&fp=firefox&pbk=CXF1K5dmtTlM-8FlEmfwBf8dPAI2LeLiNVSEVbYWID8&sid=3931b14844ada3ca#NL
-vless://688af678-b53f-4759-ac5f-d97b2371527d@185.134.203.106:443?encryption=none&flow=xtls-rprx-vision&type=tcp&security=reality&sni=1.3.3.7&fp=firefox&pbk=fNfokzklCF4l_c8k8PciOCjm5ecNoF_sNLjEtaO-xzI&sid=db04ce8bdb8900f1#DE
-vless://45e66283-51ea-4184-8104-bef27b73b989@a67a39g.us12.safetunn.shop:443?pbk=S7fbBSpzx7IBASkiG15eWBL1yMFD-P40jFsD-VRduxs&security=reality&serviceName=27275890f08a&sid=28b99a1914c6d218&type=grpc&fp=chrome#NL
-vless://cda0862a-0f87-4be9-8ed8-1d0c9e382839@164.37.224.246:443?encryption=none&security=reality&type=grpc&sni=717252g.nl8.h1clayd.click&pbk=PD8Jdlg3xB9QY--jwQjp8PFPzCS8-Oryw6-HWBcHMFU&sid=d3bd772514c87d28&serviceName=204adda7e3da&fp=chrome#NL
-ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTpTV0JKMmVPQ3JMSmtBQUE@136.176.66.193:443#DE
-vless://26843758-24de-4f76-b5d0-624038e353c4@201.8.71.251:443?encryption=none&pbk=3wFF83gtIA0sXj-6GGCAa--oQbSr0MVUj0FBc-0QmiE&security=reality&sid=e572b6579ea525d4&sni=71b840t.de7.h1clayd.click&type=tcp&fp=chrome#DE
-vless://cda0862a-0f87-4be9-8ed8-1d0c9e382839@76574ct.nl8.h1clayd.click:443?encryption=none&pbk=9zW5lTDbs9svY-lzlPp-pq0j2Sr6g031SY0E-3xSHDc&security=reality&sid=2ca59bdc5121f921&sni=76574ct.nl8.h1clayd.click&type=tcp&fp=edge#NL
-ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0@38.114.120.221:19999#GB
-vless://cda0862a-0f87-4be9-8ed8-1d0c9e382839@217.69.174.175:443?encryption=none&security=reality&type=grpc&sni=0592efg.us8.h1clayd.click&fp=firefox&pbk=cO3wYHISTeorXcM8ffaDCDdqZ-olBQL-GyZqb-W7rTk&sid=bd8f712209a9c283&serviceName=99f2107b03f8#DE
+vless://44ae52b9-76fc-444d-8e43-186b4384b80a@free-amsterdam-node-1.cloudwidecdn.com:443?security=reality&alpn=h2,http/1.1&encryption=none&pbk=PryGoq51ilG0eLUPl9i0xCvmk1xpwkyFSr_tG4GNLlU&headerType=none&fp=chrome&type=tcp&flow=xtls-rprx-vision&sni=www.apple.com&sid=1d86d17709852910#NL
+trojan://ca71cf46-cebd-42f1-8c1f-42f60dac6246@157.254.38.210:20003?sni=hk.catxstar.com&type=tcp&security=tls#US
+vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@38.128.66.32:52014?flow=xtls-rprx-vision&fp=chrome&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&security=reality&sid=d4b7e8c1a9f2b3e5&sni=cloudflare.com&type=tcp#US
+vless://49b91402-f8e3-4390-9d7b-b7eddc2684a4@47.84.226.221:443?security=reality&type=tcp&sni=www.samsung.com&fp=chrome&flow=xtls-rprx-vision&sid=e1c483f9d4437d42&pbk=gVQsvRtzd77zlvKW4Gk0dAOJNPRa7cfN1-jVe_AJ8Bo&encryption=none#US
+vless://3d8554fe-5048-49cb-851c-b5f7074dd83b@146.103.43.70:9543?security=reality&flow=xtls-rprx-vision&sni=storage.yandexcloud.net&type=tcp&fp=firefox&pbk=M6Ck7wUfOLhQl4582CBnaXwscPEP6SCpdEkUDzoj4Fc&sid=123abcdf#DE
+ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTpEWlJ5NFEzUUgwalVHZktGbDJqRENa@138.197.89.234:28960#US
+ss://MjAyMi1ibGFrZTMtY2hhY2hhMjAtcG9seTEzMDU6OHlPM0FOV2VmdXVHczFsUktYRUNRQTFGRWh4bFdGVjJwcFFNY0JhWm81WT0@47.245.174.109:443#US
+vless://9c4e1a7b-3f2d-4b8e-9a1c-6d5e4f3a2b10@46.4.48.43:443?type=ws&security=tls&encryption=none&sni=xray-vless.apps.opsily.com&path=%2Fvless&host=xray-vless.apps.opsily.com#DE
+vless://cd78f948-69a7-43e6-b1b3-fa09eba50d5d@83.243.86.189:443?encryption=none&security=reality&sni=www.tradingview.com&fp=chrome&pbk=jfPQXsfvAIZNCDFvW_W3n3Akt6HJv1GD6XaWSApmPGk&sid=3d6eb45b18abfd6a&type=tcp#DE
+ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTp3dHJUeDJMRzRwMWUyMzdKNFR5RFdtOHViUkU3ajZteFBqanRyNEN2TU5xRzIza01mem9pTlNkZ3FmYVRUa0RlOTV3aHp1MndSMTFlZ0Vqd1duNVFnM0FBWU1yS1RDc2o@184.174.69.147:48048#US
+trojan://DEVV-ACON@217.77.8.203:443?fp=firefox&host=pme.acon-script.store&path=%2Facon-trojan-ws&security=tls&sni=pme.acon-script.store&type=ws#US
+vless://c8cd6460-ca0d-4d73-875b-abf6e7cf436e@mild-wolf.nyc.boxd.sh:443?&security=tls&fp=chrome&sni=mild-wolf.nyc.boxd.sh&type=ws&headerType=none&host=mild-wolf.nyc.boxd.sh&path=%2Fapi#US
+vless://50414e45-4c5f-5a45-5553-862713b87b3c@zgz1ane6uczs.r1mitd56-jin0bu.workers.dev:443?encryption=none&security=tls&type=ws&sni=zgz1ane6uczs.r1mitd56-jin0bu.workers.dev&path=/stream/PANEL_ZEUS/862713b87b3c&host=zgz1ane6uczs.r1mitd56-jin0bu.workers.dev#US
+vless://d64cd1db-0720-4139-b366-ad6803ae53e3@35.212.159.236:59098?encryption=none&security=reality&sni=www.tesla.com&fp=chrome&pbk=4Pye4dawmsG6vNoc0Dz_0D958g4JfP_hCT3jlgNOWT4&sid=c7f3a060&type=tcp&headerType=none#US
+ss://MjAyMi1ibGFrZTMtY2hhY2hhMjAtcG9seTEzMDU6Q2cyRHc0T2hkQlpocWJlTzlaVEEzZy9Hay9BdnNyWVpHaEFKZUduUUl4ND0=@18.130.74.52:443#GB
+vless://d65cc14c-f53f-4fe2-b262-97856601319c@82.39.171.12:443?encryption=none&type=tcp&security=reality&flow=xtls-rprx-vision&sni=yahoo.com&pbk=e2RLf57Li_-MDZGE9ss1BWPgP54mqRb5PfXhW2jcVVg&sid=c39cc7310a&fp=firefox#GB
+vless://48ff2b70-e180-582f-8866-d9a2edeed5f5@15.204.97.219:23576?encryption=none&flow=xtls-rprx-vision&security=reality&sni=fuck.rkn&fp=firefox&pbk=1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s&type=tcp&headerType=none#US
+vless://a0cbcae7-53b0-5972-a140-c896694207c2@142.111.17.243:443?security=reality&sni=www.microsoft.com&fp=chrome&pbk=QaUDS7LuBlI9nqp38If1qiSgCJDJfnLiaSOGgs3HyWw&sid=85338d3f6157600a#US
+vless://03dc60cb-a8d4-4226-93fe-0e6cbf77fe5a@uspanel.unixzone.us:30016?path=%2Fusserver&security=none&type=ws#US
+vless://9cb270cb-c2c2-4a1b-bd89-6da68541f51f@104.194.145.26:35546?security=&encryption=none&headerType=&type=tcp#GB
+ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTpTV0JKMmVPQ3JMSmtBQUE@leviko-de8881.shopingggg.ir:443#DE
+vless://e3a5bf36-5607-4fc7-bd56-a11d335e204b@85d9e9g.pl17.hopnode.icu:443?encryption=none&type=grpc&security=reality&fp=firefox&pbk=ZT7jFrVK18lKfTYBoht7frfoK66Uqbt1Venu9wgLn1w&sni=85d9e9g.pl17.hopnode.icu&sid=5cbfeb6eeec6c9d0&serviceName=df97e0be0d84#NL
+vless://2d6b68d0-8376-4338-8225-db1c8226a6eb@212.2.39.52:443?security=reality&sni=8d3887t.nl25.h1clayd.shop&type=tcp&pbk=U7ImjCYEBT1tWOuNwz06qezlLVXsXDkcwVUKfIwV6BM&sid=3c32e1d148f1b29c&fp=chrome#PL
+vless://cda0862a-0f87-4be9-8ed8-1d0c9e382839@77.221.157.45:443?encryption=none&security=reality&type=grpc&sni=961ec0g.nl13.h1clayd.click&pbk=xn7KVKS5MOnsFrYrEeRS04JssBCOxh12rxegaDFyGkA&sid=6d289ff0f47c0aac&serviceName=7d5abcd7d8a1&fp=chrome#DE
+vless://cda0862a-0f87-4be9-8ed8-1d0c9e382839@13.141.37.243:443?encryption=none&pbk=PD8Jdlg3xB9QY--jwQjp8PFPzCS8-Oryw6-HWBcHMFU&security=reality&serviceName=204adda7e3da&sid=d3bd772514c87d28&sni=717252g.nl8.h1clayd.click&type=grpc&fp=chrome#NL
+vless://cda0862a-0f87-4be9-8ed8-1d0c9e382839@91.238.123.9:443?type=tcp&security=reality&fp=chrome&pbk=UoS8qZ74hP_ECcncCz55lzvlcVss3R7VA0WYZE0YQCY&sid=ba2a3dce62b99092&sni=04535dt.us8.h1clayd.click&encryption=none#DE
 vless://cda0862a-0f87-4be9-8ed8-1d0c9e382839@79.182.39.135:443?encryption=none&fp=firefox&pbk=zbz--PMjcIC4Ggr3j-ibDf0fzXRTj0lM_HzjPJyMkVE&security=reality&serviceName=5b79e8a94241&sid=50a749f0eccb628c&sni=15b171g.nl7.h1clayd.click&type=grpc#NL
 vless://bc058e69-0444-4c7b-98da-bd67f0b143da@130.12.242.106:443?flow=xtls-rprx-vision&fp=firefox&pbk=vnjp7zIK2H3CGdjSis_79KXqS6IG-opmpbETPUD-EC8&security=reality&sid=15affa0af66dfc79&sni=deepl.com&type=tcp#NL
-vless://26843758-24de-4f76-b5d0-624038e353c4@79.182.70.192:443?security=reality&encryption=none&pbk=xv6OUZcyzEHXFMTfumuJH-1Rd4NQ0cdmWikek4mm0m4&headerType=none&type=tcp&sni=15d7fft.nl11.h1clayd.click&sid=c71118d9399fb8c2&fp=chrome#NL
-vless://53a44f0c-a480-4042-802c-92e796ed77c9@portal-usa.peregrine-sub.net:25037?security=reality&encryption=none&pbk=m7JF6O88EoPkM45KPMKxVz5mTzH94Mpv-bDH8bcFIxw&headerType=none&type=tcp&flow=xtls-rprx-vision&sni=portal-usa.peregrine-sub.net&sid=c25cd373738c2b47&fp=chrome#NL
-vless://2d0e52a0-2600-46a2-9b98-14ac868ce341@85.117.240.159:443?security=reality&encryption=none&pbk=N9wHuvC1zMMFD704if4BR6IkKfSXDSraM4QvDs6Dk2k&headerType=none&fp=firefox&type=tcp&sni=6d0d3ct.se5.h1clayd.shop&sid=5d790b096b251cd7#DE
-vless://61e05716-d2dd-47e0-914e-8d1eb6e7f952@151.241.173.122:443?flow=xtls-rprx-vision&security=reality&sni=www.apple.com&fp=safari&pbk=IkfL34MRRnevuuUTIL21FaLNPO5YycYiMlSykwu6_FA&sid=4fc5cca298754087#DE
-vless://2d6b68d0-8376-4338-8225-db1c8226a6eb@8d3887t.nl25.h1clayd.shop:443?security=reality&encryption=none&pbk=U7ImjCYEBT1tWOuNwz06qezlLVXsXDkcwVUKfIwV6BM&headerType=none&type=tcp&sni=8d3887t.nl25.h1clayd.shop&sid=3c32e1d148f1b29c&fp=chrome#NL
-vless://301d514e-4aa0-47b0-ba44-a0cb891cd52f@2.59.183.167:443?fp=chrome&pbk=OZVjfQBboTDTBw0baMFqzVPsVUI4FNQmspTEb0b0zW4&security=reality&sni=www.samsung.com&type=tcp#NL
-ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTprMWRCT21PQjRvcWk3VW1wMzdhMWJR@193.29.139.132:8080#NL
-vless://0c68b325-5c39-4b0d-b528-cdab82fc767e@199.19.77.29:443?flow=xtls-rprx-vision&security=reality&sni=6afe6ft.ee1.hopnode.icu&fp=firefox&pbk=8qiB_dtt6ydzp1NL6gz5lv5fhqD3ETXara54NDCUsTU&sid=83ccdf1a74af46f1&encryption=none&type=tcp#PL
+vless://2d0e52a0-2600-46a2-9b98-14ac868ce341@6d0d3ct.se5.h1clayd.shop:443?&security=reality&pbk=N9wHuvC1zMMFD704if4BR6IkKfSXDSraM4QvDs6Dk2k&sid=5d790b096b251cd7&fp=chrome&sni=6d0d3ct.se5.h1clayd.shop&type=tcp&headerType=none&host=6d0d3ct.se5.h1clayd.shop&path=%2F#NL
 vless://9be4a83d-3717-418d-a845-e49147cf7d63@151.241.173.79:443?flow=xtls-rprx-vision&fp=chrome&path=%2F&pbk=2xM5VDhb-h96TPPJ68J9oTt8PI6bBPGT7Alz0N60qlw&security=reality&sid=c0129ed0f372d951&sni=www.apple.com&type=tcp#DE
-ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTpvWklvQTY5UTh5aGNRVjhrYTNQYTNB@82.38.31.157:8080#GB
-vless://d65cc14c-f53f-4fe2-b262-97856601319c@82.39.171.12:443?encryption=none&type=tcp&security=reality&flow=xtls-rprx-vision&sni=yahoo.com&pbk=e2RLf57Li_-MDZGE9ss1BWPgP54mqRb5PfXhW2jcVVg&sid=c39cc7310a&fp=firefox#GB
-ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTprMWRCT21PQjRvcWk3VW1wMzdhMWJR@82.38.31.214:8080#GB
+ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0=@185.176.206.9:19999#GB
+vless://e3a5bf36-5607-4fc7-bd56-a11d335e204b@c2a3fcg.de27.hopnode.icu:443?pbk=l9xUk5kMSafuW-cA6mn1lGqS4cgIL58RP-zv90C3j1s&security=reality&serviceName=7b9452553f64&sid=54a479e84023e8c0&type=grpc&fp=chrome#NL
+ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0=@151.241.19.36:19999#NL
+vless://26843758-24de-4f76-b5d0-624038e353c4@79.182.70.192:443?security=reality&encryption=none&pbk=xv6OUZcyzEHXFMTfumuJH-1Rd4NQ0cdmWikek4mm0m4&headerType=none&type=tcp&sni=15d7fft.nl11.h1clayd.click&sid=c71118d9399fb8c2&fp=chrome#NL
+vless://26843758-24de-4f76-b5d0-624038e353c4@195.206.235.72:443?encryption=none&security=reality&sni=71b840t.de7.h1clayd.click&pbk=3wFF83gtIA0sXj-6GGCAa--oQbSr0MVUj0FBc-0QmiE&sid=e572b6579ea525d4&type=tcp&headerType=none&fp=chrome#NL
+ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0=@142.202.51.22:19999#GB
+vless://1e938e70-de83-4ab3-94dd-7413e5341366@151.241.173.112:443?encryption=none&security=reality&sni=www.apple.com&fp=safari&flow=xtls-rprx-vision&pbk=v5nETViDgQBMLUaX3SDx785goXpunHLMVTVQ-p-fTEk&sid=8a8fb1485bee7c6b&type=tcp#DE
+ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTprMWRCT21PQjRvcWk3VW1wMzdhMWJR@82.38.31.201:8080#GB
+vmess://eyJ2IjpudWxsLCJwcyI6IkdCIiwiYWRkIjoiMTQ5LjcuMTYuMjI4IiwicG9ydCI6MTI3MCwiaWQiOiI1YzA0MGYxZC00NWRiLTQzYmQtOGQ0Ni1lNDk1MGU0MzM3MzUiLCJhaWQiOiIwIiwic2N5IjoiYXV0byIsIm5ldCI6InRjcCIsInR5cGUiOm51bGwsImhvc3QiOiJ4bWZobHB5LmNvbSIsImFscG4iOm51bGwsInBhdGgiOiIvIiwidGxzIjoidGxzIiwic25pIjoieG1maGxweS5jb20iLCJmcCI6bnVsbH0=
+vless://2d6b68d0-8376-4338-8225-db1c8226a6eb@8d3887t.nl25.h1clayd.shop:443?encryption=none&security=reality&sni=8d3887t.nl25.h1clayd.shop&fp=firefox&pbk=U7ImjCYEBT1tWOuNwz06qezlLVXsXDkcwVUKfIwV6BM&sid=3c32e1d148f1b29c&type=tcp&headerType=none&host=8d3887t.nl25.h1clayd.shop&path=%2F#NL
+vmess://eyJ2IjoiMiIsInBzIjoiREUiLCJhZGQiOiIxOTMuMTA4LjExOS44NyIsInBvcnQiOiIxMjcwIiwiaWQiOiI1YzA0MGYxZC00NWRiLTQzYmQtOGQ0Ni1lNDk1MGU0MzM3MzUiLCJhaWQiOiIwIiwic2N5IjoiYXV0byIsIm5ldCI6InRjcCIsInR5cGUiOiIiLCJ0bHMiOiJ0bHMiLCJzbmkiOiJ4bWZobHB5LmNvbSJ9
+ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTprMWRCT21PQjRvcWk3VW1wMzdhMWJR@82.38.31.215:8080#GB
+vless://3d8554fe-5048-49cb-851c-b5f7074dd83b@146.103.43.15:9543?security=reality&flow=xtls-rprx-vision&sni=storage.yandexcloud.net&type=tcp&fp=firefox&pbk=M6Ck7wUfOLhQl4582CBnaXwscPEP6SCpdEkUDzoj4Fc&sid=123abcdf#DE
+vless://2d0e52a0-2600-46a2-9b98-14ac868ce341@85.117.240.159:443?security=reality&encryption=none&pbk=N9wHuvC1zMMFD704if4BR6IkKfSXDSraM4QvDs6Dk2k&headerType=none&fp=firefox&type=tcp&sni=6d0d3ct.se5.h1clayd.shop&sid=5d790b096b251cd7#DE
+vless://44ae52b9-76fc-444d-8e43-186b4384b80a@free-amsterdam-node-1.cloudwidecdn.com:443?flow=xtls-rprx-vision&fp=chrome&pbk=PryGoq51ilG0eLUPl9i0xCvmk1xpwkyFSr_tG4GNLlU&security=reality&sid=1d86d17709852910&sni=www.apple.com&type=tcp#NL
+vless://cda0862a-0f87-4be9-8ed8-1d0c9e382839@717252g.nl8.h1clayd.click:443?type=grpc&security=reality&fp=firefox&pbk=PD8Jdlg3xB9QY--jwQjp8PFPzCS8-Oryw6-HWBcHMFU&sid=d3bd772514c87d28&sni=717252g.nl8.h1clayd.click&serviceName=204adda7e3da#NL

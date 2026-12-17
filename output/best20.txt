@@ -5,15 +5,15 @@
 #ping-type: proxy
 #check-url-via-proxy: https://www.gstatic.com/generate_204
 #subscriptions-sort-type: ping
-# generated: 2026-12-17 12:38:17 UTC
+# generated: 2026-12-17 13:11:21 UTC
 #
 # candidates: 8000
-# parse_valid: 5501
+# parse_valid: 5646
 # exact_duplicates_removed: 0
-# structural_duplicates_removed: 3075
-# first_pass_working: 902
+# structural_duplicates_removed: 2906
+# first_pass_working: 841
 # final_tested: 500
-# final_stable: 497
+# final_stable: 492
 # published: 20
 # functional_preliminary: gstatic
 # primary_functional: verified HTTPS Cloudflare trace, YouTube204, 1MB payload; service acceptance is authoritative on Mac
@@ -21,23 +21,23 @@
 #
 # Quality-filtered public proxy configurations.
 #
-ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0@95.215.201.18:19999#US
-vmess://eyJ2IjpudWxsLCJwcyI6IlVTIiwiYWRkIjoiMjMuMTUwLjE1Mi42NSIsInBvcnQiOjEyNzAsImlkIjoiNWMwNDBmMWQtNDVkYi00M2JkLThkNDYtZTQ5NTBlNDMzNzM1IiwiYWlkIjoiMCIsInNjeSI6ImF1dG8iLCJuZXQiOiJ0Y3AiLCJ0eXBlIjpudWxsLCJob3N0IjoiIiwiYWxwbiI6bnVsbCwicGF0aCI6Ii8iLCJ0bHMiOiJ0bHMiLCJzbmkiOiJ4bWZobHB5LmNvbSIsImZwIjpudWxsfQ==
-ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTpvWklvQTY5UTh5aGNRVjhrYTNQYTNB@82.38.31.49:8080#GB
-vless://53a44f0c-a480-4042-802c-92e796ed77c9@216.219.92.181:25323?security=reality&encryption=none&pbk=MV2M8Vs3Gkznnm9OZXaPzkqU04IgY6j-a6bJBTy6Hl4&headerType=none&fp=chrome&type=tcp&flow=xtls-rprx-vision&sni=cdn-usa.peregrine-sub.net&sid=9b4f3c3936a17085#US
-vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@92.113.194.7:52014?flow=xtls-rprx-vision&fp=random&host=cloudflare.com&path=%2F&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&security=reality&sid=d4b7e8c1a9f2b3e5&sni=cloudflare.com&type=tcp#US
-vless://cd4d6821-8096-4f63-b853-9e587d72dadc@0dbe20t.pl9.pellwick.top:443?fp=chrome&pbk=NZUxn8OHbUou4yBh1fE0XN1F2n6qjxYRh0P1AvUtDhM&security=reality&sid=a0b179dd8354b7b2&sni=0dbe20t.pl9.pellwick.top&type=tcp#NL
-vless://d65cc14c-f53f-4fe2-b262-97856601319c@45.144.112.55:443?security=reality&encryption=none&pbk=e2RLf57Li_-MDZGE9ss1BWPgP54mqRb5PfXhW2jcVVg&headerType=none&type=tcp&flow=xtls-rprx-vision&sni=yahoo.com&sid=c39cc7310a&fp=chrome#US
+ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0=@23.150.152.38:19999#US
+vmess://eyJ2IjpudWxsLCJwcyI6IlVTIiwiYWRkIjoiOTIuMTEzLjE5NC44IiwicG9ydCI6MTI3MCwiaWQiOiI1YzA0MGYxZC00NWRiLTQzYmQtOGQ0Ni1lNDk1MGU0MzM3MzUiLCJhaWQiOiIwIiwic2N5IjoiYXV0byIsIm5ldCI6InRjcCIsInR5cGUiOm51bGwsImhvc3QiOm51bGwsImFscG4iOm51bGwsInBhdGgiOiIvIiwidGxzIjoidGxzIiwic25pIjoieG1maGxweS5jb20iLCJmcCI6bnVsbH0=
+vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@92.113.194.7:52014?flow=xtls-rprx-vision&fp=firefox&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&security=reality&sid=d4b7e8c1a9f2b3e5&sni=cloudflare.com&type=tcp#US
+ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTprMWRCT21PQjRvcWk3VW1wMzdhMWJR@82.38.31.213:8080#GB
+vless://800d3c1e-695b-44b7-b742-f85f39c873da@ci.cloudof1.ir:2053?encryption=none&security=none&type=tcp#DE
+vless://2384f245-659d-45d0-8bd5-b2fed30217c5@185.23.19.159:8443?encryption=none&flow=xtls-rprx-vision&type=tcp&security=reality&sni=files.cdn.foggate.net&pbk=1Dz77rEcluHBLYioWoK4YFTdqkNQcf09qmn96vSZbD4&sid=1b531275a1560ce5&fp=firefox#NL
+vless://a33f9fb8-51bb-46d0-8d3a-6b54fdc15943@207.244.243.12:443?flow=xtls-rprx-vision&fp=random&host=www.cloudflare.com&path=%2F&pbk=7pnL_m6XftDfRH5Lue-2zI1a0XWg-xcQd5F8m5lqChg&security=reality&sid=d5f348390b201e86&sni=www.cloudflare.com&type=tcp#US
 trojan://42611d09-569f-4d3b-ab8b-6114e41e2aa1@us01.node.qixi.best:443?type=ws&path=%2Fdownload&host=us01.node.qixi.best&security=tls&sni=us01.node.qixi.best&fp=firefox#US
-hysteria2://04920673-035c-410d-94e4-5b1469d3fb6f@91.211.27.231:42848?sni=171.22.183.158#PL
-vless://5d35fcae-4237-4793-a486-9d10288e2e88@173.249.207.201:443?flow=xtls-rprx-vision&fp=chrome&path=%2F&pbk=0W0qZu1-eOksQDK3kM8pcea-UzJNR4hRBY0XkPLNy2E&security=reality&sid=d1c51c91c8878dc1&sni=aws.amazon.com&type=tcp#US
-trojan://ca71cf46-cebd-42f1-8c1f-42f60dac6246@sclass-c2.catcat321.com:20003?security=tls&sni=hk.catxstar.com#US
-hysteria2://cf4bb54a-7b88-4edf-962b-8068c7ecfffa@217.60.94.247:443?sni=dc1.evilnet.lat#DE
-hysteria2://9acefc01-f649-42f8-a09e-9d62414f140b@146.103.102.187:443?sni=docs.blog-forme.ru#NL
-vless://c9bd36f2-b3a8-4fc7-a3bd-6a4597d8eacd@82.24.145.222:443?encryption=none&type=tcp&security=reality&sni=e842det.lv1.hopnode.icu&pbk=7EdAyo2noqBOpvAUkbE8mhYDHUzSmO_d0_tI5VpWbDw&sid=0b33dbeefa773325&fp=firefox#NL
-vless://e3861ee2-1512-496c-bd5f-c49ca2608776@91.98.98.152:443?flow=xtls-rprx-vision&type=tcp&headerType=none&security=reality&fp=chrome&sni=www.asus.com&pbk=GWAB1Wid-gJl3-jfLmi_2Ab4qv_2pPEJZlnK2hNQczk&sid=158e0d07275f5969#DE
-vless://5e310fae-5cf6-4643-b6a2-953717cd35e8@144.31.63.56:8444?security=reality&encryption=none&pbk=aV7fW5RmH-i6HzOiqnFlMwV_ZgfuutMpeWWfEaJBsTM&headerType=none&fp=chrome&type=tcp&flow=xtls-rprx-vision&sni=anima.ragnarok-it.ru&sid=565fe1#DE
-vless://cda0862a-0f87-4be9-8ed8-1d0c9e382839@79.182.70.232:443?encryption=none&fp=firefox&pbk=l-GzBDuNuhnjxoRlZqKvT7jAt_sbVAxhGFsAttO5kXs&security=reality&sid=361d0dd59c70516f&sni=5d0319t.nl7.h1clayd.click&type=tcp#NL
-vless://cda0862a-0f87-4be9-8ed8-1d0c9e382839@13.141.36.10:443?encryption=none&pbk=zbz--PMjcIC4Ggr3j-ibDf0fzXRTj0lM_HzjPJyMkVE&security=reality&serviceName=5b79e8a94241&sid=50a749f0eccb628c&sni=15b171g.nl7.h1clayd.click&type=grpc&fp=chrome#NL
-ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTprMWRCT21PQjRvcWk3VW1wMzdhMWJR@193.29.139.223:8080#NL
-ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0@89.222.112.208:19999#NL
+vmess://eyJ2IjoiMiIsInBzIjoiVVMiLCJhZGQiOiIxMDcuMTcyLjMuMjM0IiwicG9ydCI6Ijg0NDMiLCJpZCI6ImYwNWFhOGY3LTJkZWEtNDFkOC1hYmJlLTQyNWRlMGVjYTdkZCIsImFpZCI6IjAiLCJzY3kiOiJhdXRvIiwibmV0Ijoid3MiLCJ0eXBlIjoibm9uZSIsImhvc3QiOiIiLCJwYXRoIjoiLzYwOWY5OGViNWU0ODc1MzQiLCJ0bHMiOiIiLCJzbmkiOiIiLCJhbHBuIjoiIiwiZnAiOiIifQ==
+vmess://eyJhZGQiOiIxMDcuMTcyLjE4LjEzMiIsImFpZCI6IjAiLCJob3N0IjoiIiwiaWQiOiIyY2VkZGM2OS0wZjFhLTQ0YjItYjdiMy1mZDY2NzRjM2ZjNTkiLCJuZXQiOiJodHRwIiwicGF0aCI6Ii8zeCIsInBvcnQiOiI1MjA4MCIsInBzIjoiVVMiLCJ0bHMiOiIiLCJ0eXBlIjoibm9uZSIsInYiOiIyIn0=
+ss://YWVzLTI1Ni1nY206MTIzNDU2@47.74.49.154:5555#US
+vless://9015f0bc-2053-4ca1-9b9b-a018b97b32d2@144.31.125.60:443?alpn=h3&flow=xtls-rprx-vision&fp=chrome&pbk=SVgtyuD9khylgHuB0treGekxVSHPOS-wPZTNHUf6zj8&security=reality&sid=85c86a9863&sni=www.intel.com&type=tcp#DE
+ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTpRQ1hEeHVEbFRUTUQ3anRnSFVqSW9q@193.29.139.212:8080#NL
+vless://133de355-2ceb-44f0-a9c8-f25e2f157ca7@gr4.yndx-game.com:443?encryption=none&flow=xtls-rprx-vision&type=tcp&security=tls&sni=gr4.yndx-game.com&fp=firefox&alpn=h2%2Chttp%2F1.1#DE
+vless://b5cf5381-8586-4e87-b015-df65c5020354@j638lm50.denditop.site:443?encryption=none&flow=xtls-rprx-vision&type=tcp&security=tls&sni=j638lm50.denditop.site&fp=firefox#DE
+ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTo2ZGFMcVYzQWpVYjM=@108.181.124.226:443#NL
+vless://003be168-dcbe-4039-84c3-4af09cf9935e@46.202.82.139:8443?encryption=none&flow=xtls-rprx-vision&type=tcp&security=reality&sni=v1-dy.ixigua.com&pbk=CuZT-xRS29IIEmZieEulZroAP8-_c_0fEyZqk253QTM&sid=c9aeca4f&fp=safari#GB
+vless://64c05afc-ce81-4ba0-b697-afa04da1427e@195.72.166.251:443?encryption=none&flow=xtls-rprx-vision&pbk=RKDT6fVgcZS8Qfzhv5rbeHRIflA3UTKD_HNLJyOoUwk&security=reality&sid=25349b36802f&sni=www.lloydsbankinggroup.com&type=tcp&fp=chrome#GB
+hysteria2://d4ca9415f0eac7897472e1e5b86d2e96@promo.betust.net:443?sni=promo.betust.net&alpn=h3#NL
+vless://53a44f0c-a480-4042-802c-92e796ed77c9@169.40.37.218:25330?security=reality&encryption=none&pbk=-F6NAsel9IcUOersJdLwRnQ8C-nQaae9lsFofHkfOE8&headerType=none&fp=chrome&type=tcp&flow=xtls-rprx-vision&sni=35752dr.es1.hopnode.icu&sid=d5ecb7f638c7d229#DE
